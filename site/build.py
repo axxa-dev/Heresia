@@ -510,10 +510,12 @@ def expand_placeholders(text: str, ctx: dict, where: str) -> str:
         if kind == "shot":
             return shot_figure(ctx["shots"][args[0]], eager="eager" in args[1:], caption="nocaption" not in args[1:])
         if kind == "brand-hero":
+            if where != f"src/{BRAND_PAGE}" or args:
+                raise ValueError(f"{where}: the brand composition belongs only on the Brand page")
             if not ctx["hero"]:
                 return ""
             width, height = ctx["hero"]
-            path = "brand/hero.png" if args == ["home"] else "hero.png"
+            path = "hero.png"
             return (f'<figure class="brand-hero"><img src="{path}" width="{width}" height="{height}" '
                     'alt="Heresia Brand Studio composition"><figcaption>Brand Studio composition · '
                     f'<a href="{path}" download>Download hero PNG</a></figcaption></figure>')

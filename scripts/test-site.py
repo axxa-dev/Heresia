@@ -22,11 +22,17 @@ class Links(HTMLParser):
         self.links = []
         self.canonical = None
         self.headings = 0
+        self.composition = False
+        self.demo = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'a':
             self.links.append(attrs['href'])
+        if tag == 'img' and urlsplit(attrs.get('src', '')).path.split('/')[-1] == 'hero.png':
+            self.composition = True
+        if attrs.get('id') == 'window-model':
+            self.demo = True
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical = attrs['href']
         if tag == 'h1':
@@ -60,6 +66,16 @@ class Website(unittest.TestCase):
         self.assertNotIn('<b>One</b>', html)
         self.assertIn('Tool &lt;b&gt;One&lt;/b&gt;', html)
         self.assertNotIn('heresia://', render(None))
+
+    def test_brand_composition_never_replaces_or_precedes_the_interactive_home(self):
+        output = self.tmp / 'site'
+        site['build'](output, None)
+        for name in site['PAGES']:
+            with self.subTest(page=name):
+                document = Links()
+                document.feed((output / name).read_text(encoding='utf-8'))
+                self.assertEqual(document.demo, name == 'index.html')
+                self.assertEqual(document.composition, name == 'brand/index.html' and site['HERO'].exists())
 
     def test_verified_listing_replaces_the_preview_without_promoting_other_entries(self):
         listing = dict(self.entry, plugin='virustotal', name='Reviewed package')
