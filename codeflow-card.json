@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "at": "2026-12-13T20:44:39.142Z",
+      "sha": "d1123f2eac64ea595d9f5ab0cb30e85caf990325",
+      "pr": null,
+      "actor": null,
+      "files": 345,
+      "functions": 4061,
+      "loc": 121045,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 80,
+          "lines": 96377
+        },
+        {
+          "ext": "py",
+          "pct": 7,
+          "lines": 8132
+        },
+        {
+          "ext": "html",
+          "pct": 5,
+          "lines": 6244
+        },
+        {
+          "ext": "js",
+          "pct": 3,
+          "lines": 3299
+        },
+        {
+          "ext": "json",
+          "pct": 3,
+          "lines": 3198
+        }
+      ],
+      "dead": 37,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 70,
+      "avgCoupling": 12.5,
+      "securityIssues": 2,
+      "patterns": 8,
+      "duplicates": 14,
+      "layerViolations": 568,
+      "connections": 4308,
+      "avgFnLines": 15.3,
+      "longestFn": 16,
+      "testFiles": 15,
+      "testRatio": 4.3,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 224
+        },
+        {
+          "name": "scripts",
+          "count": 40
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": "docs",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "C",
+      "score": 71,
+      "topBlast": {
+        "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+        "direct": 170,
+        "transitive": 256,
+        "total": 426
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+          "direct": 170,
+          "transitive": 256,
+          "total": 426
+        },
+        {
+          "path": "assets/concept/task-manager.html",
+          "direct": 168,
+          "transitive": 256,
+          "total": 424
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 142,
+          "transitive": 256,
+          "total": 398
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:17.742Z",
+      "sha": "941a41e357b20fac6c7a8dc77b5a2e1dc5cb2a15",
+      "pr": null,
+      "actor": null,
+      "files": 345,
+      "functions": 4061,
+      "loc": 121045,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 80,
+          "lines": 96377
+        },
+        {
+          "ext": "py",
+          "pct": 7,
+          "lines": 8132
+        },
+        {
+          "ext": "html",
+          "pct": 5,
+          "lines": 6244
+        },
+        {
+          "ext": "js",
+          "pct": 3,
+          "lines": 3299
+        },
+        {
+          "ext": "json",
+          "pct": 3,
+          "lines": 3198
+        }
+      ],
+      "dead": 37,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 70,
+      "avgCoupling": 12.5,
+      "securityIssues": 2,
+      "patterns": 8,
+      "duplicates": 14,
+      "layerViolations": 568,
+      "connections": 4308,
+      "avgFnLines": 15.3,
+      "longestFn": 16,
+      "testFiles": 15,
+      "testRatio": 4.3,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 224
+        },
+        {
+          "name": "scripts",
+          "count": 40
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": "docs",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "C",
+      "score": 71,
+      "topBlast": {
+        "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+        "direct": 170,
+        "transitive": 256,
+        "total": 426
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+          "direct": 170,
+          "transitive": 256,
+          "total": 426
+        },
+        {
+          "path": "assets/concept/task-manager.html",
+          "direct": 168,
+          "transitive": 256,
+          "total": 424
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 142,
+          "transitive": 256,
+          "total": 398
+        }
+      ]
+    }
+  ]
+}
