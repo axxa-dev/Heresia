@@ -1,10 +1,75 @@
-# Heresia
+<p align="center">
+  <img src="../assets/hero/hero.png" alt="Heresia showing processor load and temperature beside the native workspaces, with example data" width="100%">
+</p>
 
-<img src="../assets/hero/hero.png" alt="Heresia workbench: CPU utilization and temperature with example data, alongside Apps, Services and Containers." width="100%">
+<h1 align="center">Heresia · Watch what runs. Question it.</h1>
 
-Working codename for a GPU-first desktop resource monitor and process investigation workbench. Rust 2024, Freya and Skia. Vulkan is the default on Linux and Windows; Metal is the default on macOS. Software is an explicit choice on all three platforms; OpenGL is also available on Linux and Windows. Naming remains open. A private, unpublished development prerelease; every component is version 0.1.0.
+<p align="center">
+  A native Rust task manager for Linux, Windows and macOS.<br>
+  Follow an application down to a process, inspect its executable and see which resources it uses.
+</p>
 
-## Run
+<p align="center">
+  <strong>Active development · Not a supported release · Apache-2.0</strong><br><br>
+  <a href="#install">Install</a> ·
+  <a href="#start-building">Build</a> ·
+  <a href="#how-it-fits-together">Architecture</a> ·
+  <a href="#extend-without-forking-the-app">Extensions</a> ·
+  <a href="#cli">CLI</a> ·
+  <a href="../docs/README.md">Documentation</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
+
+---
+
+## Install
+
+There is no public binary release. With access to the source, [build the desktop](#start-building) and try the read-only demo before inspecting a live system.
+
+| Platform | Default graphics | What to expect |
+| :--- | :--- | :--- |
+| **Linux** | Vulkan | Wayland or X11. OpenGL and Software are explicit alternatives. |
+| **Windows** | Vulkan | Software has run in a test VM. GPU rendering still needs native verification. |
+| **macOS** | Metal | Development target. Interactive rendering has not been verified. |
+
+## Inside the workbench
+
+| Find the process | Follow the activity | Check the context |
+| :--- | :--- | :--- |
+| Expand an app to see its process trees. Switch to a flat list for individual PIDs. | Pin quick graphs and compare one-minute histories. Missing samples appear as gaps. | Inspect a local executable without running it. Check services and local containers in their own workspaces. |
+
+> [!IMPORTANT]
+> Monitoring needs no elevated privileges. An unavailable reading is not zero, and a missing reputation report is not a clean verdict. No extension is bundled.
+
+<details>
+<summary><strong>Workspace metadata and rendering</strong></summary>
+
+
+Heresia is a GPU-first desktop resource monitor and process investigation workbench. Rust 2024, Freya and Skia. Vulkan is the default on Linux and Windows; Metal is the default on macOS. Software is an explicit choice on all three platforms; OpenGL is also available on Linux and Windows. A private, unpublished development prerelease; every component is version 0.1.0.
+
+</details>
+
+## How it fits together
+
+The window renders snapshots. A separate owner handles live sampling and supervises workers. The CLI can also run without loading the desktop toolkit.
+
+```mermaid
+flowchart LR
+    Window[Freya window] -->|commands| Owner[Desktop owner]
+    Owner -->|snapshots| Window
+    Owner --> Core[System sampling and history]
+    CLI[CLI] --> Core
+    CLI -->|live requests| Owner
+    Owner --> Host[Permission checks and service bus]
+    Host <-->|bounded messages| Worker[Extension worker]
+    Worker --> Guest[WASM or native extension]
+```
+
+[Architecture guide](../docs/architecture.md) · [API contracts](../docs/api/README.md) · [Interactive map and website](../docs/development.md#website-and-architecture-map)
+
+## Start building
+
+### Desktop development
 
 Requires Rust 1.96 or newer and a native desktop/display. Vulkan and OpenGL also require a suitable GPU driver. No administrator/root access is needed for normal monitoring. Some OS process fields may be inaccessible.
 Extensions are built separately and need the Rust `wasm32-unknown-unknown` target (`rustup target add wasm32-unknown-unknown`); the application build does not include any extension.
@@ -24,6 +89,8 @@ The Linux user deploy script registers the application in the desktop menu under
 The programs live directly in `~/.local/lib/heresia/`; the installer verifies the full SHA-256 of every file before replacing any of them.
 
 Vulkan requires a surface-compatible hardware adapter; OpenGL rejects recognized software driver strings but does not offer a portable device-class query. Software uses Skia on the CPU. The requested renderer must initialize successfully; there is no automatic fallback between backends.
+
+### Using the desktop
 
 The titlebar groups **Apps**, **Performance**, **Services**, and **Containers**, with **Settings** and the window controls on the right. Drag any visible tab, including an extension page, to move it, or use its right-click menu. Drag a built-in tab’s divider to set its width. The order and widths are saved without switching views. A free part of the titlebar starts a native window move; dragging an edge or the corner grip hands resizing to the compositor.
 
@@ -58,13 +125,16 @@ cargo run --release --locked -p heresia-app -- benchmark --processes 10000 --fra
 
 `inspect` parses at most 64 MiB; `hash` streams regular files of any size. Both are local read-only operations. Static imports indicate declarations, not observed API calls. W+X sections and the EICAR test marker are evidence, not malware verdicts. On-disk executable bytes are not a scan of live process memory or injected code. Hashing occurs on explicit request, not on every monitoring refresh.
 
+<details>
+<summary><strong>Settings, process grouping and sensor readings</strong></summary>
+
 Settings opens over the current workspace. Interface scaling previews live while dragging and commits on release; percentage presets and Reset apply immediately. Preferences save automatically after a 500 ms quiet period; **Save preferences** flushes immediately. Window close waits for pending writes, and failed writes retain edits with retry feedback. A subsequent explicit close after an error can leave without trapping the window. Preference saves preserve independently committed Performance, navigation and provider state. The main header can sit at the top or bottom. In **Keyboard shortcuts**, add up to three shortcuts per action; select an existing shortcut to replace it, press Backspace to remove it, or Escape to cancel recording. Under `[keybinds]`, single strings and arrays of strings are supported; an empty string unbinds the action. F5 requests a sample even while paused. Right-click an Apps or Performance tab for related tools; executable inspection and Extensions are workspaces, not settings pages. Column menus control visibility and order; the graph icon controls the pinned mini-graphs.
 
 In **Appearance**, the interface and text scale together by default. Turn on **Scale text separately** to resize text without changing the interface scale. **Reduce motion** makes transitions immediate.
 
 In **Keyboard shortcuts**, enable outside-app shortcuts for supported single chords. Cold launch is separate: on GNOME, **Desktop shortcut → Register with the desktop** registers the Open Heresia binding (Ctrl+Shift+Esc by default) if it is free. This does not require a background Heresia process. Other Linux desktops can bind the launcher in their own settings; Windows reserves Ctrl+Shift+Esc for Task Manager.
 
-The standard visible column order is Name, PID, CPU %, GPU %, GPU memory, Memory, Threads, I/O · interval, State, Publisher, columns added by enabled extensions, Uptime. Separate Read/Write and Parent PID columns remain optional. Settings and header menus follow the current table order. The original uncustomized fourteen-column layout migrates once; custom layouts remain unchanged, and Reset columns restores the standard.
+The default Apps columns are Name, PID, Memory, CPU %, GPU %, GPU memory, Threads, I/O · interval, Uptime and Publisher. Contributed columns initially follow Publisher. Drag any of them into place or use the Columns menu. Read, Write and Parent PID are optional. Reset columns restores the default layout.
 
 **Apps** lists active registered desktop applications, including tray-only applications, not every installed program. In tree view each application occupies its own named row above its associated process trees. A UI process and a separate daemon can appear as siblings when desktop registration or a live application scope ties both to the same application. An OS child remains beneath its real parent. Expand the application row, then select a specific PID for the inspector or process actions. Flat view still shows actual processes only.
 
@@ -88,6 +158,10 @@ In tree mode, an application's root row shows the CPU/GPU sum of its distinct li
 
 The native device page and quick graphs consume the same toolkit-independent `heresia_core::performance` catalog, history and command types. Quick graphs can select any exposed metric; byte values use automatic units or explicit MiB/GiB. Sensors are attached to their physical device where the OS exposes ownership. Different-unit series have separate labeled axes.
 
+</details>
+
+### Performance commands
+
 `performance` prints a JSON catalog and the shared saved preferences. `--history` collects a fresh CLI history; it does not retrieve the running GUI's in-memory samples. Repeated `--command` arguments form one atomic configuration transaction. `--expected-revision` optionally rejects stale writers. Use the same `--config` file as the GUI to update its preferences; the GUI checks for external changes approximately once per second when no local edit/save is pending.
 
 ```sh
@@ -102,7 +176,21 @@ heresia details 1234 --kind general
 
 Discover device/metric IDs from the catalog instead of assuming hardware names. Selection commands also activate the Performance page. Hiding or dropping a device saves its layout without clearing metric history; Done closes the inline editor. Ordinary appearance/table changes use debounced autosave. Schema 2 migrates legacy quick-graph flags once into the shared Performance preferences. The inspector and `details` use the same process-details provider and argument redaction; process disappearance or PID reuse is reported rather than attaching stale metadata.
 
-## Extensions
+## Extend without forking the app
+
+```mermaid
+flowchart LR
+    Package[Extension package] --> Review[Review license and notice]
+    Review --> Installed[Installed with no grants]
+    Installed --> Permissions[Choose permissions]
+    Permissions --> Enable[Enable worker]
+    Enable --> Items[Columns, actions and panels]
+    Enable -->|separate opt-in| Pages[Workspace pages]
+```
+
+**Store** lists verified packages when a trust key is configured. **Settings → Extensions** also accepts local packages through a separate review. Neither installing a package nor opening a Store link grants access.
+
+### Extensions
 
 Extensions can add and control parts of the application: header workspaces, side panels on any view (left or right), process-table columns, process context-menu entries, inspector tabs, status-bar segments, settings sections and notifications. With the `app-control` capability a plugin can also replace or hide host elements (for example the Devices panel, a process column or a whole view), move panels between views and edges, and run host commands. The full contract is in the [API reference](../docs/api/README.md).
 
@@ -118,7 +206,16 @@ Installed executables and native libraries require Linux with Bubblewrap and use
 
 ### Building an extension
 
-Copy `templates/hello-guest/` to `plugins/<id>/` (git-ignored; each extension is its own Cargo project), then stage it with `python3 scripts/package-plugin.py plugins/<id>` and install the staged folder as above. The Test extension (`plugins/test`) exercises every placement and host service; VirusTotal (`plugins/virustotal`) is an ordinary WASM extension. See [development](../docs/development.md#extensions).
+Copy `templates/hello-guest/` to `plugins/<id>/` (git-ignored; each extension is its own Cargo project), then stage it with `python3 scripts/package-plugin.py plugins/<id>` and install the staged folder as above. Local working copies are not part of this checkout. See [development](../docs/development.md#extensions) for the standalone workflow.
+
+To review a staged local WASM package without immediately installing it:
+
+```sh
+heresia plugin-install ./my-extension --review-in-app
+heresia plugin-pending
+```
+
+The source review branch is `extensions`. A submission changes only `extension/<id>/` and does not create a Store release. See the [submission and approval process](../docs/extension-store.md).
 
 ### VirusTotal
 
@@ -132,27 +229,49 @@ The **Containers** workspace shows Docker and Podman through their local sockets
 
 `runtime-smoke.py --containers` drives a private engine fixture through the native workspace and local HTTP transport without touching real workloads.
 
-## Engineering
+## Explore the workspace
+
+| You want to… | Start here |
+| :--- | :--- |
+| Understand the processes and data flow | [Architecture](../docs/architecture.md) |
+| Write an extension | [Guest SDK and APIs](../docs/api/README.md) · [Starter project](../templates/hello-guest/) |
+| Build the desktop or preview the website | [Development](../docs/development.md) · [Website](../docs/development.md#website-and-architecture-map) |
+| Check coverage and known limits | [QA strategy](../docs/qa-strategy.md) · [Engineering log](../docs/engineering-log.md) |
+| Contribute or report a security issue | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
+| Review recent changes | [Development changelog](CHANGELOG.md) |
+
+<details>
+<summary><strong>Workspace components</strong></summary>
+
 
 - `crates/heresia-core`: reusable headless sampling, owned worker, static evidence, local container engine client.
 - `crates/heresia-api`: plugin API v2 contract and Rust guest SDK, without host dependencies; extensions depend only on it.
-- `crates/heresia-plugins`: plugin host (service supervisor, grant enforcement, host services, example plugin).
+- `crates/heresia-plugins`: plugin host (service supervisor, grant enforcement, host services).
 - `crates/heresia-plugin-runtime`: bounded WASM interpreter and native shared-library ABI for the supervised workers.
 - `crates/heresia-app`: toolkit-independent app runtime, CLI, package installation and approval, and local plugin control.
 - `crates/heresia-ui`: native Freya window and workbench; consumes the app runtime and API. On Linux it starts a headless owner which supervises the WASM workers.
-- [Documentation index](../docs/README.md): architecture, API reference, development and test strategy.
-- [CodeFlow card workflow](workflows/codeflow-card.yml): generates a static source-structure report. The [published card](https://github.com/DarkPhilosophy/Heresia/blob/codeflow-card/codeflow-card.svg) appears after a maintainer publishes the first report; it is not a performance or security verdict.
+- `crates/heresia-render`: CPU rasterization of extension canvases in the worker.
+- `crates/heresia-store-fetch`: separate downloader for Store and release metadata.
+- `crates/heresia-diag`: optional Linux diagnostics helper.
+- [CodeFlow card workflow](workflows/codeflow-card.yml): generates a source-structure report, not a performance or security verdict.
 - [Architecture map workflow](workflows/architecture-map.yml): generates a versioned map from the source. Open **Architecture** in `./website.sh` to explore a bundled snapshot without GitHub access.
+
+</details>
+
+## Verification and security maintenance
 
 `./dev.sh desktop` builds the desktop in debug mode; `./dev.sh desktop --out NEW_DIRECTORY` stages an optimized bundle without installing it. `deploy` builds the same optimized bundle unless given `--stage`; `--check` performs preflight only. The installer verifies the entire bundle before replacing installed files. `python3 scripts/test-dev.py` exercises the staging guard and installer with isolated fixtures.
 
 ```sh
-cargo fmt --all
+cargo fmt --all --check
 ./check.sh             # same as cargo xtask gate
 cargo xtask bench      # separate, judged CPU benchmark
 ```
 
 The gate requires `cargo-audit`, `cargo-deny` and `cargo-nextest`. The Linux job runs the full gate; Windows and macOS run nextest and doctests. A workflow file is not evidence that CI has run. `cargo xtask bench` measures CPU-only Freya UI layout and process projection, not GPU presentation, scanout, cold startup or input latency. On Linux, `scripts/runtime-smoke.py --binary <binary> --renderer vulkan --capture` verifies a real GPU window and a nonblank compositor frame in an isolated session. Use `--renderer opengl` for the other GPU API.
+
+<details>
+<summary><strong>Performance acceptance and dependency audit</strong></summary>
 
 For Linux native performance acceptance, run `python3 scripts/desktop-benchmark.py --binary <release-binary>`
 and optionally use `--baseline <base-release-binary>` to alternate the two releases on the same machine.
@@ -168,6 +287,8 @@ its worker in a disposable profile. The scenario requires real process cells fro
 the guest; it does not use an installed plugin, API key, or network connection.
 
 The dependency audit (`cargo audit --deny warnings` and `cargo deny check`) passes with no advisory suppressed. The three zbus 5 maintenance advisories (RUSTSEC-2026-0370, RUSTSEC-2026-0371 and RUSTSEC-2026-0372) that the accessibility chain once brought are gone because nothing links zbus 5 any more: the accessibility adapters and `mundy` use Peersus's zbus 6 ports under `vendor/`, and the Wayland frame uses the maintained title renderer (`vendor/winit`), so the unmaintained `ttf-parser` (RUSTSEC-2026-0192) is not built. That is a statement about the lockfile on the day it was run; run the gate again for today.
+
+</details>
 
 ## Scope boundaries
 

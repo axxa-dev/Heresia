@@ -1,12 +1,11 @@
 <main id="main" class="document">
 <p class="eyebrow">Install / build from source</p>
-<h1>Build it.<br>There is no download yet.</h1>
-<p class="intro">Heresia 0.1.0 is a development prerelease. Build it from source; there is no public binary release yet.</p>
+<h1>Build and run Heresia</h1>
+<p class="intro">Heresia 0.1.0 is a development prerelease for Linux, Windows and macOS. These instructions are for people with access to the private source repository.</p>
 
 <section class="get-card" aria-labelledby="status-title">
-<span class="tag">DEVELOPMENT PRERELEASE · 0.1.0</span>
-<h2 id="status-title">Not released.</h2>
-<p>Identify a build by its source commit and artifact digest. The version alone is not enough. This site does not distribute a desktop installer.</p>
+<h2 id="status-title">No public installer yet</h2>
+<p>Identify a build by its source commit and artifact digest. The version alone is not enough. Start with the <a href="#demo">read-only demo</a> to explore the window without accessing live processes.</p>
 </section>
 
 <section aria-labelledby="requirements-title">
@@ -40,7 +39,7 @@
 
 <section aria-labelledby="cli-title">
 <h2 id="cli-title">The command line</h2>
-<p>These commands do not load the graphics toolkit. Everything they read is local, and Heresia does not transmit any of it.</p>
+<p>Inspecting a file, computing a hash and taking a snapshot are local operations. Store refreshes and downloads use the network when configured. Commands that open a page or request an extension action talk to the desktop; they cannot approve the action for you.</p>
 <div class="table-wrap" role="region" aria-labelledby="cli-table-title" tabindex="0"><table>
 <caption id="cli-table-title">Commands (after <code>./target/release/heresia</code>)</caption>
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
@@ -85,10 +84,10 @@
 <section aria-labelledby="notready-title">
 <h2 id="notready-title">What is not ready</h2>
 <ul>
-<li>No release, no installer, no package and no public download.</li>
+<li>No public release or desktop download. The source checkout includes the build tools, not third-party extensions.</li>
 <li>Neither GPU renderer has been verified on Windows.</li>
 <li>The <a href="store.html">Store</a> distinguishes development previews from verified listings. <a href="extensions.html#flow-title">Local installation</a> does not require the Store.</li>
-<li>The name is a working name; the project's README says naming remains open.</li>
+<li>Extensions are separate packages. The desktop runs without any installed. See the <a href="architecture.html">architecture map</a> for the boundary between the app and each worker.</li>
 <li>The project's own dependency audit (<code>cargo audit</code> and <code>cargo deny</code>) passes with no advisory suppressed. That is a statement about the lockfile on the day it was run, not a promise: a new advisory is found by running it again.</li>
 </ul>
 <p>Read the <a href="privacy.html">privacy and security notes</a> before pointing it at a machine that matters.</p>

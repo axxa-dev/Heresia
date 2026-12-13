@@ -76,7 +76,7 @@
     {
       "id": "no-telemetry-readonly",
       "page": "index.html, privacy.html, install.html",
-      "claim": "The application does not elevate privileges, install drivers, send telemetry, upload files or run an extension the user has not approved; monitoring is read-only; no extension is bundled.",
+      "claim": "Monitoring is read-only and never uploads files. An approved extension needs separate confirmation to upload an executable. No extension is bundled.",
       "sources": [
         {
           "file": "docs/architecture.md",
@@ -84,7 +84,7 @@
         },
         {
           "file": "docs/architecture.md",
-          "quote": "The application does not elevate privileges, install drivers, send telemetry, upload files or run an extension the user has not approved. No extension is bundled"
+          "quote": "The application does not elevate privileges, install drivers, send telemetry or run an extension the user has not approved. Monitoring never uploads files. An approved extension can request a separate, single-use executable upload after explicit confirmation. No extension is bundled"
         }
       ]
     },
@@ -1081,7 +1081,7 @@
     },
     {
       "id": "ext-virustotal",
-      "page": "extensions.html",
+      "page": "extensions.html, store.html, index.html",
       "claim": "The VirusTotal lookup is an ordinary separately installed extension: reputation column, process-menu entry and inspector tab; key attached by the host; automatic lookups off by default with a shared daily budget; upload needs separate single-use confirmation within two minutes; missing reports are not shown as clean.",
       "sources": [
         {
@@ -1678,17 +1678,17 @@
       ]
     },
     {
-      "id": "working-name",
-      "page": "install.html",
-      "claim": "The README calls Heresia a working codename and says naming remains open.",
+      "id": "install-independent-extensions",
+      "page": "install.html, store.html",
+      "claim": "The desktop is complete without extensions. Preview listings are not evidence of a published release.",
       "sources": [
         {
-          "file": ".github/README.md",
-          "quote": "Working codename for a GPU-first desktop resource monitor and process investigation workbench."
+          "file": "docs/architecture.md",
+          "quote": "No extension is bundled"
         },
         {
-          "file": ".github/README.md",
-          "quote": "Naming remains open."
+          "file": "docs/extension-store.md",
+          "quote": "A development preview on the website is not a published release."
         }
       ]
     },

@@ -5,8 +5,8 @@
 <button class="w-icon" type="button" data-act="quick" aria-label="Quick graphs" aria-pressed="false">{{glyph graph}}</button>
 </div>
 <div class="appwin-tabs" role="tablist" aria-label="Views of the application">
-<button class="w-tab" type="button" role="tab" id="w-tab-apps" aria-controls="w-view-apps" aria-selected="true" data-view="apps">{{glyph apps}}<span class="w-tab-name">Apps</span></button>
 <button class="w-tab" type="button" role="tab" id="w-tab-performance" aria-controls="w-view-performance" aria-selected="false" tabindex="-1" data-view="performance">{{glyph performance}}<span class="w-tab-name">Performance</span></button>
+<button class="w-tab" type="button" role="tab" id="w-tab-apps" aria-controls="w-view-apps" aria-selected="true" data-view="apps">{{glyph apps}}<span class="w-tab-name">Apps</span></button>
 <button class="w-tab" type="button" role="tab" id="w-tab-services" aria-controls="w-view-services" aria-selected="false" tabindex="-1" data-view="services">{{glyph services}}<span class="w-tab-name">Services</span></button>
 <button class="w-tab" type="button" role="tab" id="w-tab-containers" aria-controls="w-view-containers" aria-selected="false" tabindex="-1" data-view="containers">{{glyph containers}}<span class="w-tab-name">Containers</span></button>
 </div>
@@ -36,7 +36,7 @@
 <div class="w-scroll">
 <table class="w-table w-apps" aria-label="Processes grouped by application">
 <caption class="visually-hidden">Processes, under the application they belong to</caption>
-<thead><tr><th scope="col">Name</th><th scope="col" class="w-num w-col-pid">PID</th><th scope="col" class="w-num">CPU %</th><th scope="col" class="w-num w-col-gpu">GPU %</th><th scope="col" class="w-num w-col-gpumem">GPU memory</th><th scope="col" class="w-num w-col-mem">Memory</th><th scope="col" class="w-num w-col-threads">Threads</th></tr></thead>
+<thead><tr><th scope="col">Name</th><th scope="col" class="w-num w-col-pid">PID</th><th scope="col" class="w-num w-col-mem">Memory</th><th scope="col" class="w-num w-col-cpu">CPU %</th><th scope="col" class="w-num w-col-gpu">GPU %</th><th scope="col" class="w-num w-col-gpumem">GPU memory</th><th scope="col" class="w-num w-col-threads">Threads</th></tr></thead>
 <tbody id="w-rows"></tbody>
 </table>
 <p class="w-empty" id="w-empty" hidden></p>

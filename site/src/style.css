@@ -73,14 +73,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .skip:focus{transform:none}
 
 /* Store: the catalog is server-rendered, including the no-JavaScript view. */
-.catalog-search{display:grid;gap:.45rem;margin-top:1.75rem;max-width:38rem;color:var(--muted)}
-.catalog-search input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:.7rem;padding:.85rem 1rem;width:100%}
-.catalog-entry{border:1px solid var(--line-strong);border-radius:1rem;background:var(--panel);padding:clamp(1rem,3vw,2rem);margin-block:1.25rem;overflow-wrap:anywhere}
-.catalog-entry h3{margin-block:.65rem;font-size:1.6rem}
-.catalog-entry .tag{color:var(--mint)}
+.catalog-search{display:grid;grid-template-columns: minmax(0,2fr) minmax(14rem,1fr) minmax(12rem,1fr);gap:1rem;margin-top:1.75rem;color:var(--muted)}
+.catalog-search label{display:grid;gap:.45rem;min-width:0;font-size:.95rem;font-weight:600}
+.catalog-search input,.catalog-search select{font:inherit;font-weight:400;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:.7rem;padding:.8rem;width:100%;min-width:0;min-height:3.25rem}
+.catalog-search :is(input,select):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.catalog-heading{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:2.25rem 0 1.25rem}
+.store .catalog-heading h2{margin:0}
+.store #catalog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;max-width:none;align-items:start}
+.catalog-entry{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border:1px solid var(--line-strong);border-radius:1rem;background:var(--panel);padding:clamp(1rem,3vw,2rem);overflow-wrap:anywhere}
+.store .catalog-entry h3{margin-block:.65rem;font-size:1.6rem}
+.catalog-entry .tag{font:700 .8rem/1.5 var(--mono);color:var(--mint)}
 .catalog-entry .preview-label{color:var(--amber)}
+.catalog-entry details{width:100%;min-width:0;margin:0 0 1.25rem;padding:.75rem 0;border-block:1px solid var(--line-strong)}
+.catalog-entry details p{margin:1rem 0 0}
 .catalog-entry code{white-space:normal;overflow-wrap:anywhere}
 .catalog-search[hidden],.catalog-entry[hidden]{display:none}
+@media(max-width:48rem){.catalog-search{grid-template-columns:1fr 1fr}.catalog-search label:first-child{grid-column:1/-1}}
+@media(max-width:32rem){.catalog-search{grid-template-columns:1fr;gap:.65rem}}
 
 /* ---- Type ---- */
 h1{font-size:clamp(2.875rem,1.2rem + 7vw,6.5rem);line-height:.96;letter-spacing:-.05em;font-weight:760}

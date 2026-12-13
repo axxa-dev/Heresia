@@ -1,7 +1,7 @@
 <main id="main" class="document">
 <p class="eyebrow">Extension API / v2</p>
 <h1>Programs Heresia hosts.<br>Not code it trusts.</h1>
-<p class="intro">An extension is a folder with a manifest and a WebAssembly module. It does its own work in its own process; Heresia hosts it, draws what it declares, and checks every call against what you granted.</p>
+<p class="intro">An extension is a folder with a manifest and a program, preferably a WebAssembly module. It does its own work in its own process; Heresia hosts it, draws what it declares, and checks every call against what you granted.</p>
 <p class="notice"><strong>Development contracts.</strong> The manifest schema, module ABI, service routes and local control channel are not a stable external SDK yet. Heresia bundles no extension and works without any.</p>
 
 <section class="wide" id="store" aria-labelledby="store-title">
@@ -114,7 +114,7 @@ file = "example.wasm"</code></pre></figure>
 
 <section aria-labelledby="example-title">
 <h2 id="example-title">VirusTotal · Reputation for running processes</h2>
-<p>The project's own example of a real extension is a VirusTotal lookup. It is installed separately like any other and adds a reputation column, a process-menu entry and an inspector tab. It asks the host for an executable's SHA-256 and sends HTTPS only to its declared VirusTotal origins, and the host attaches the API key from the credential store, so the extension never receives the key or the file bytes. Automatic column lookups are off by default and share a daily budget with manual ones. Manual hash lookups ask for confirmation and never authorize a file transfer. An upload needs a separate confirmation for that process, is single-use and expires after two minutes, and a missing report is never shown as clean. Heresia has no code specific to it.</p>
+<p><a href="store.html#extension-virustotal">VirusTotal</a> is a separate WASM extension. It adds a Reputation column, a process-menu entry and an inspector tab. Drag the column between built-in columns or use the Columns menu; the desktop remembers its position. It asks the host for an executable's SHA-256 and sends HTTPS only to its declared VirusTotal origins, and the host attaches the API key from the credential store, so the extension never receives the key or the file bytes. Automatic column lookups are off by default and share a daily budget with manual ones. Manual hash lookups ask for confirmation and never authorize a file transfer. An upload needs a separate confirmation for that process, is single-use and expires after two minutes, and a missing report is never shown as clean. Heresia has no code specific to it.</p>
 <p>After installing the separate package, review process data, executable access, private storage and the views you want. To go online, review network access and enter your own key in <strong>Settings → Extensions</strong>, never on the command line. The inspector explains what is missing. Do not upload sensitive files.</p>
 <p class="fine">VirusTotal is a service of its owner, mentioned here as an example; it implies no endorsement of Heresia by it and none of it by Heresia.</p>
 </section>

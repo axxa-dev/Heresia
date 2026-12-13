@@ -71,7 +71,6 @@ DEMO_FILES = (DEMO_CSS, DEMO_JS)
 DEMO_SCREENS = ("apps", "performance", "services", "containers", "actions")  # what HeresiaWindow.show() understands
 
 KOFI_URL = "https://ko-fi.com/DarkPhilosophy"  # the application's own link (settings_view/about/support.rs, docs/support.md)
-AUTHOR_URL = "https://github.com/DarkPhilosophy"  # as NOTICE gives it
 APACHE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
 INTER_URL = "https://github.com/rsms/inter"
 FONTSOURCE_URL = "https://fontsource.org/fonts/inter"
@@ -434,7 +433,7 @@ def llms(site_url: str) -> str:
              "performance graphs, services, local containers, and extensions that ask first. Free software (Apache-2.0), in "
              "development; there is no download yet.", "", "## Pages", ""]
     lines += [f"- [{label}]({base}{page_path(name)}): {PAGES[name][2]}" for name, (label, _, _) in PAGES.items()]
-    lines += ["", "## Source", "", f"- [Heresia on GitHub]({AUTHOR_URL}/Heresia): the source code (Apache-2.0), issues and releases."]
+    lines += ["", "## Source", "", "The source repository is private during development. There is no public desktop release yet."]
     return "\n".join(lines) + "\n"
 
 
@@ -479,18 +478,22 @@ def catalog_markup(path: Path | None) -> str:
                     or type(size) is not int or not 1 <= size <= 128 * 1024 * 1024):
                 raise ValueError("Invalid or duplicate Store listing")
             entries[plugin] = (
-                f'<article class="catalog-entry" data-extension id="extension-{plugin}">'
-                f'<span class="tag">WebAssembly · {version}</span><h3>{e(title)}</h3><p>{e(desc)}</p>'
-                f'<p class="fine">ID: {plugin} · {size:,} bytes<br>SHA-256: <code>{digest}</code></p>'
+                f'<article class="catalog-entry" data-extension="verified" data-size="{size}" id="extension-{plugin}">'
+                f'<span class="tag">Verified listing · WebAssembly · {version}</span><h3>{e(title)}</h3><p>{e(desc)}</p>'
+                f'<p class="fine">ID: {plugin} · {size:,} bytes</p>'
+                f'<details><summary>Package integrity</summary><p>SHA-256: <code>{digest}</code></p>'
+                '<p>The desktop checks the signed approval and package independently before installation.</p></details>'
                 f'<a class="button primary" href="heresia://store/{plugin}">Open in Heresia</a></article>')
     if "virustotal" not in entries:
         entries["virustotal"] = (
-            '<article class="catalog-entry" data-extension id="extension-virustotal">'
+            '<article class="catalog-entry" data-extension="preview" id="extension-virustotal">'
             '<span class="tag preview-label">Development preview · not a Store download</span>'
-            '<h3>VirusTotal</h3><p>See a Reputation column in Apps, a process menu and an inspector tab. '
+            '<h3>VirusTotal</h3><p>Add a Reputation column to Apps, a process menu action and an inspector tab. '
             'Read cached reports offline or look up a running executable by its SHA-256 digest.</p>'
-            '<p>Automatic lookups are off by default. Upload is a separate action that shares the file with a third party. '
-            'A missing report is not a clean verdict.</p>'
+            '<p class="fine">ID: virustotal · WebAssembly</p>'
+            '<details><summary>Access and data sharing</summary><p>Automatic lookups are off by default. '
+            'Online checks need Network access and your own API key. A lookup shares a hash, not the file. '
+            'Uploading the executable needs a separate confirmation. A missing report is not a clean verdict.</p></details>'
             '<a class="text-link" href="extensions.html#example-title">Review access and setup →</a></article>')
     return "\n".join(entries[key] for key in sorted(entries))
 

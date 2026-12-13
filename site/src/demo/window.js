@@ -535,10 +535,10 @@
     nameCell.append(name);
     tr.append(nameCell);
     tr.append(cell(String(process.pid), "w-num w-col-pid"));
-    tr.append(cell(process.cpu.toFixed(2), "w-num"));
+    tr.append(cell(bytes(process.memory), "w-num w-col-mem"));
+    tr.append(cell(process.cpu.toFixed(2), "w-num w-col-cpu"));
     tr.append(cell(empty((value) => value.toFixed(2), process.gpu), "w-num w-col-gpu"));
     tr.append(cell(empty(bytes, process.gpuMemory), "w-num w-col-gpumem"));
-    tr.append(cell(bytes(process.memory), "w-num w-col-mem"));
     tr.append(cell(String(process.threads), "w-num w-col-threads"));
     return tr;
   }
@@ -563,10 +563,10 @@
     nameCell.append(name);
     tr.append(nameCell);
     tr.append(cell("—", "w-num w-col-pid"));
-    tr.append(cell(cpu.toFixed(2), "w-num"));
+    tr.append(cell(bytes(memory), "w-num w-col-mem"));
+    tr.append(cell(cpu.toFixed(2), "w-num w-col-cpu"));
     tr.append(cell(`${gpu.toFixed(2)}${gap ? " +" : ""}`, "w-num w-col-gpu"));
     tr.append(cell(bytes(gpuMemory), "w-num w-col-gpumem"));
-    tr.append(cell(bytes(memory), "w-num w-col-mem"));
     tr.append(cell(String(threads), "w-num w-col-threads"));
     return tr;
   }
@@ -610,6 +610,7 @@
         for (const process of background) rowsBody.append(processRow(process, 0));
       }
     }
+    orderCells(rowsBody);
     const total = inApp.length + background.length;
     appsEmpty.hidden = total > 0;
     appsEmpty.textContent = query ? "No matching processes. Edit or clear the filter." : "No processes in this list.";
@@ -1125,6 +1126,7 @@
       tr.append(cell(service.description, "w-col-desc"));
       serviceRows.append(tr);
     }
+    orderCells(serviceRows);
     serviceEmpty.hidden = list.length > 0;
     serviceEmpty.textContent = state.query ? "No matching services. Edit or clear the service filter." : "No services in this scope. Select another scope or refresh the list.";
     const note = $("#w-service-note");
@@ -1165,6 +1167,7 @@
       tr.append(cell(container.state, container.state === "running" ? "w-state-ok" : "w-state-bad"));
       containerRows.append(tr);
     }
+    orderCells(containerRows);
     containerEmpty.hidden = list.length > 0;
     containerEmpty.textContent = state.query ? "No matching containers. Edit or clear the filter." : "No containers in this filter. Select another engine or refresh the list.";
     const note = $("#w-container-note");
@@ -1456,6 +1459,92 @@
 
   // ---------------------------------------------------------------------------------------------------- the views and their tabs
   const tabs = $$(".appwin-tabs .w-tab");
+
+  // Use measured slots, not the translated faces, while the pointer is captured.
+  // This is a disposable model: keep the order across re-renders but never write preferences.
+  const headerRows = $$(".w-table thead tr");
+  for (const row of headerRows) {
+    [...row.cells].forEach((cell, index) => {
+      cell.dataset.column = index;
+      cell.tabIndex = 0;
+      cell.title = "Drag to move, or use Alt + Left / Right";
+    });
+  }
+  function orderCells(body) {
+    const order = [...body.closest("table").tHead.rows[0].cells].map(th => Number(th.dataset.column));
+    if (order.every((index, i) => index === i)) return;
+    for (const row of body.rows) {
+      const cells = [...row.cells];
+      if (cells.length === order.length) row.append(...order.map(index => cells[index]));
+    }
+  }
+  function moveItem(source, target) {
+    if (!target || source === target) return;
+    const strip = source.parentElement;
+    const before = [...strip.children].indexOf(source) > [...strip.children].indexOf(target);
+    strip.insertBefore(source, before ? target : target.nextSibling);
+    if (source.matches(".w-tab")) tabs.splice(0, tabs.length, ...strip.children);
+    else if (strip.closest(".w-apps")) renderApps();
+    else if (strip.closest(".w-services")) renderServices();
+    else renderContainers();
+    say("Moved " + source.textContent.trim() + (before ? " before " : " after ") + target.textContent.trim() + ".");
+  }
+  let drag = null;
+  let suppressClick = false;
+  function finishMove(commit) {
+    if (!drag) return;
+    const { source, target, slots, pointer, active } = drag;
+    drag = null;
+    if (source.hasPointerCapture(pointer)) source.releasePointerCapture(pointer);
+    for (const { item } of slots) {
+      item.classList.remove("w-lifted", "w-insert-before", "w-insert-after");
+      item.style.removeProperty("transform");
+    }
+    if (active && commit) moveItem(source, target);
+  }
+  root.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    suppressClick = false;
+    const source = event.target.closest(".w-tab, .w-table thead th");
+    if (!source) return;
+    const slots = [...source.parentElement.children].filter(item => item.offsetWidth)
+      .map(item => ({ item, box: item.getBoundingClientRect() }));
+    if (slots.length < 2) return;
+    source.setPointerCapture(event.pointerId);
+    drag = { source, slots, x: event.clientX, y: event.clientY, pointer: event.pointerId };
+  });
+  root.addEventListener("pointermove", event => {
+    if (!drag || drag.pointer !== event.pointerId) return;
+    const { source, slots } = drag;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.active && Math.hypot(dx, dy) < 5) return;
+    drag.active = suppressClick = true;
+    const top = slots[0].box.top, bottom = slots[0].box.bottom;
+    const inside = event.clientY >= top - 15 && event.clientY <= bottom + 15 &&
+      event.clientX >= slots[0].box.left - 10 && event.clientX <= slots.at(-1).box.right + 10;
+    const to = inside ? slots.findIndex(({box}, i) => i === slots.length - 1 || event.clientX < (box.right + slots[i+1].box.left) / 2) : -1;
+    const from = slots.findIndex(({item}) => item === source);
+    drag.target = slots[to]?.item;
+    source.classList.add("w-lifted");
+    source.style.transform = "translate(" + dx + "px, " + Math.max(-6, Math.min(6, dy)) + "px)";
+    slots.forEach(({item}, index) => {
+      item.classList.toggle("w-insert-before", index === to && to < from);
+      item.classList.toggle("w-insert-after", index === to && to > from);
+    });
+  });
+  root.addEventListener("pointerup", event => { if (drag?.pointer === event.pointerId) finishMove(true); });
+  root.addEventListener("lostpointercapture", event => { if (drag?.pointer === event.pointerId) finishMove(false); });
+  window.addEventListener("blur", () => finishMove(false));
+  root.addEventListener("click", event => {
+    if (suppressClick && event.detail) { event.stopImmediatePropagation(); event.preventDefault(); }
+    suppressClick = false;
+  }, true);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && drag) {
+      event.preventDefault(); event.stopImmediatePropagation(); finishMove(false);
+    }
+  }, true);
+
   const panels = $$(".w-view");
   const findBar = $("#w-find");
   const findBox = $("#w-find-box");
@@ -1811,6 +1900,14 @@
 
   root.addEventListener("keydown", (event) => {
     const tab = event.target.closest(".w-tab");
+    const movable = tab || event.target.closest(".w-table thead th");
+    if (movable && event.altKey && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+      event.preventDefault();
+      const shown = [...movable.parentElement.children].filter(item => item.offsetWidth);
+      moveItem(movable, shown[shown.indexOf(movable) + (event.key === "ArrowLeft" ? -1 : 1)]);
+      movable.focus({ preventScroll: true });
+      return;
+    }
     if (tab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
       event.preventDefault();
       const at = tabs.indexOf(tab);

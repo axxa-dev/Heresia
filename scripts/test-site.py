@@ -61,6 +61,17 @@ class Website(unittest.TestCase):
         self.assertIn('Tool &lt;b&gt;One&lt;/b&gt;', html)
         self.assertNotIn('heresia://', render(None))
 
+    def test_verified_listing_replaces_the_preview_without_promoting_other_entries(self):
+        listing = dict(self.entry, plugin='virustotal', name='Reviewed package')
+        self.catalog.write_text(json.dumps(dict(status='verified', problems=[], listings=[listing])))
+        page = Links()
+        page.feed(site['catalog_markup'](self.catalog))
+        self.assertEqual(page.links, ['heresia://store/virustotal'])
+        self.catalog.write_text(json.dumps(dict(status='verified', problems=[], listings=[])))
+        empty = Links()
+        empty.feed(site['catalog_markup'](self.catalog))
+        self.assertEqual(empty.links, ['extensions.html#example-title'])
+
     def test_public_page_addresses_work_without_redirects_even_beside_asset_directories(self):
         stage = self.tmp / 'public'
         origin = 'https://example.invalid'

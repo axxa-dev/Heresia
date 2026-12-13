@@ -2,7 +2,7 @@
 
 ## Product
 
-A native desktop resource and process monitor, software diagnostic tool and investigation workbench for Linux, Windows and macOS. Rust 2024; Freya/Skia desktop; a headless desktop owner and isolated extensions behind one plugin contract. Monitoring is read-only. The built-in Containers workspace asks for confirmation of the exact target before each lifecycle command. The application does not elevate privileges, install drivers, send telemetry, upload files or run an extension the user has not approved. No extension is bundled: Test and VirusTotal are separate packages installed like any other.
+A native desktop resource and process monitor, software diagnostic tool and investigation workbench for Linux, Windows and macOS. Rust 2024; Freya/Skia desktop; a headless desktop owner and isolated extensions behind one plugin contract. Monitoring is read-only. The built-in Containers workspace asks for confirmation of the exact target before each lifecycle command. The application does not elevate privileges, install drivers, send telemetry or run an extension the user has not approved. Monitoring never uploads files. An approved extension can request a separate, single-use executable upload after explicit confirmation. No extension is bundled: Test and VirusTotal are separate packages installed like any other.
 
 ## Decisions
 

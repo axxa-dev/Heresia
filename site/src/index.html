@@ -5,7 +5,7 @@
 <p class="eyebrow"><span class="dot"></span>Resource monitor · process workbench · in development</p>
 <h1 id="hero-title">Watch what runs. <br><em>Question</em> it.</h1>
 </div>
-<div class="actions"><a class="button primary" href="install.html">How to run it</a><a class="text-link" href="#apps">See what it does <span aria-hidden="true">↓</span></a></div>
+<div class="actions"><a class="button primary" href="install.html">Build from source</a><a class="text-link" href="#apps">See what it does <span aria-hidden="true">↓</span></a><a class="text-link" href="store.html">Browse the Store</a></div>
 </div>
 <div class="hero-pulse">{{pulse hero}}</div>
 {{brand-hero home}}
@@ -91,10 +91,11 @@ heresia details 1234 --kind general   <span class="c"># the inspector's data: bo
 <section id="extensions" class="section reveal" aria-labelledby="extensions-title">
 <div class="feature flip">
 <div class="feature-copy">
-<p class="eyebrow">05 / Extensions</p>
+<p class="eyebrow">05 / Store</p>
 <h2 id="extensions-title">Add what you need. Grant only what it asks.</h2>
 <p>Extensions are separate programs, WebAssembly by preference, that add workspaces, side panels, process columns, menu entries, inspector tabs, status segments, settings sections and notifications. Heresia starts with none installed and bundles none.</p>
 <p>Installing one grants nothing and starts nothing. You read the permissions it asks for, worded by Heresia and not by the extension, and grant exactly the ones you choose. Every call it makes is checked against that saved choice.</p>
+<p>For example, the <a href="store.html#extension-virustotal">VirusTotal extension</a> adds a Reputation column. Drag it beside a process name or PID. A hash lookup and a file upload are separate actions.</p>
 <p><a class="text-link" href="store.html">Browse the Store <span aria-hidden="true">→</span></a> · <a href="extensions.html">Extension API and local packages</a></p>
 {{capability-chips}}
 </div>
@@ -106,7 +107,7 @@ heresia details 1234 --kind general   <span class="c"># the inspector's data: bo
 <div class="section-heading">
 <p class="eyebrow">06 / What it does not do</p>
 <h2 id="private-title">No telemetry. No elevation.<br>No surprises.</h2>
-<p>Heresia does not send telemetry, upload files, elevate privileges, install drivers or run an extension you have not approved. Normal monitoring needs no administrator or root access, and where the system withholds a field, the field stays unavailable.</p>
+<p>Monitoring never uploads files. Heresia does not send telemetry, elevate privileges, install drivers or run an unapproved extension. Normal monitoring needs no administrator or root access, and where the system withholds a field, the field stays unavailable.</p>
 </div>
 <ul class="cards">
 <li class="card"><h3>Reads, does not report</h3><p>No account names, process environments or window text are collected. Preferences are saved on your computer, and the secrets of extensions are kept in the system's credential store, not in preferences.</p></li>
@@ -133,7 +134,9 @@ heresia details 1234 --kind general   <span class="c"># the inspector's data: bo
 <section class="section reveal" aria-labelledby="next-title">
 <div class="section-heading"><p class="eyebrow">08 / Around the app</p><h2 id="next-title">One app.<br>Nothing hidden around it.</h2></div>
 <ul class="explore-grid">
-<li><a class="explore-card" href="extensions.html"><span class="explore-kicker">EXTENSIONS</span><strong>Programs Heresia hosts.</strong><span>What an extension can add, the permissions it asks for, and the isolation around it.</span></a></li>
+<li><a class="explore-card" href="store.html"><span class="explore-kicker">STORE</span><strong>Browse extensions.</strong><span>Compare verified packages and development previews before deciding what to install.</span></a></li>
+<li><a class="explore-card" href="extensions.html"><span class="explore-kicker">EXTENSION API</span><strong>Build an extension.</strong><span>Choose placements, declare permissions and test a local package.</span></a></li>
+<li><a class="explore-card" href="architecture.html"><span class="explore-kicker">ARCHITECTURE</span><strong>Follow a request.</strong><span>Explore the window, desktop owner and extension workers on the interactive map.</span></a></li>
 <li><a class="explore-card" href="install.html"><span class="explore-kicker">INSTALL</span><strong>Build it from source.</strong><span>There is no download yet. The requirements, the commands and a read-only demo.</span></a></li>
 <li><a class="explore-card" href="privacy.html"><span class="explore-kicker">PRIVACY</span><strong>What it reads. What it keeps.</strong><span>What stays on your computer, what can leave it, and the limits of both.</span></a></li>
 <li><a class="explore-card" href="support.html"><span class="explore-kicker">SUPPORT</span><strong>Supported by choice.</strong><span>A voluntary tip buys nothing and unlocks nothing. Everything stays free.</span></a></li>
@@ -150,7 +153,7 @@ heresia details 1234 --kind general   <span class="c"># the inspector's data: bo
 <li><strong>Extensions can send data.</strong> An extension you grant network and executable access can send data to its declared destinations. Review its permissions and each explicit action before you approve them.</li>
 <li><strong>No warranty.</strong> Heresia is free software under the Apache License 2.0, provided on an "as is" basis, without warranties or conditions of any kind. Its authors are not liable for lost data, damage or any other consequence of using it.</li>
 </ul>
-<div class="calm-box"><h3>What it does not collect</h3><p>No telemetry, no analytics, no ads. Heresia collects no account names, process environments or window text, and it uploads no files. Configured builds fetch public Store and release data. Approved extensions with the Network grant can contact only their declared origins. Preferences and diagnostic files stay on your computer.</p></div>
+<div class="calm-box"><h3>What it does not collect</h3><p>No telemetry, no analytics, no ads. Heresia collects no account names, process environments or window text, and monitoring never uploads files. Uploading an executable through an extension requires a separate confirmation. Configured builds fetch public Store and release data. Approved extensions with the Network grant can contact only their declared origins. Preferences and diagnostic files stay on your computer.</p></div>
 <p class="disclaimer-end">The license text is the binding statement; if anything here conflicts with it, the license governs. More in the <a href="privacy.html">privacy and security notes</a>.</p>
 </section>
 </main>

@@ -119,7 +119,11 @@
 .w-table .w-col-gpumem{width:96px}
 .w-table .w-col-mem{width:88px}
 .w-table .w-col-threads{width:64px}
-.w-apps th:nth-child(3),.w-apps td:nth-child(3){width:64px}
+.w-table .w-col-cpu{width:64px}
+.appwin :is(.w-tab,.w-table thead th){touch-action:pan-y;user-select:none;cursor:grab}
+.appwin .w-lifted{position:relative;z-index:4;cursor:grabbing;background:var(--w-panel);outline:2px solid var(--accent);outline-offset:-2px;opacity:.88}
+.appwin .w-insert-before{box-shadow:inset 3px 0 var(--accent)}
+.appwin .w-insert-after{box-shadow:inset -3px 0 var(--accent)}
 .appwin.is-compact th,.appwin.is-compact td{height:24px}
 
 /* ---- Quick graphs: pinned beside the view, as the application pins them ---- */

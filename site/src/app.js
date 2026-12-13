@@ -10,17 +10,37 @@ const parts = [];
 parts.push(() => {
   const query = document.getElementById("catalog-query");
   if (!query) return;
-  const cards = [...document.querySelectorAll("[data-extension]")];
+  const list = document.getElementById("catalog-list");
+  const kind = document.getElementById("catalog-kind");
+  const sort = document.getElementById("catalog-sort");
+  const cards = [...list.querySelectorAll("[data-extension]")].map(card => ({
+    card, text: card.textContent.toLowerCase(), name: card.querySelector("h3").textContent,
+    size: card.dataset.size ? Number(card.dataset.size) : Infinity,
+  }));
   const filter = () => {
     const terms = query.value.toLowerCase().trim().split(/\s+/);
-    for (const card of cards) {
-      const text = card.textContent.toLowerCase();
-      card.hidden = !terms.every(term => text.includes(term));
+    let count = 0;
+    for (const {card, text} of cards) {
+      card.hidden = (kind.value && card.dataset.extension !== kind.value) || !terms.every(term => text.includes(term));
+      if (!card.hidden) count++;
     }
-    document.getElementById("catalog-empty").hidden = cards.some(card => !card.hidden);
+    document.getElementById("catalog-empty").hidden = count !== 0;
+    document.getElementById("catalog-count").textContent = count + " of " + cards.length + " shown";
   };
-  query.parentElement.hidden = false;
+  const order = () => {
+    cards.sort((a, b) => (sort.value === "size" && a.size - b.size) || a.name.localeCompare(b.name, "en"));
+    list.append(...cards.map(entry => entry.card));
+  };
+  query.closest(".catalog-search").hidden = false;
   query.addEventListener("input", filter);
+  kind.addEventListener("change", filter);
+  sort.addEventListener("change", order);
+  document.getElementById("catalog-reset").addEventListener("click", () => {
+    query.value = kind.value = "";
+    filter();
+    query.focus();
+  });
+  order();
   filter();
 });
 

@@ -1,6 +1,16 @@
 name: Website preview artifact
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'assets/**'
+      - 'website.sh'
+      - 'scripts/gen-architecture-map.py'
+      - 'scripts/test-site.py'
+      - '.github/README.md'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +36,7 @@ jobs:
           set -euo pipefail
           python3 -B site/build.py --claims
           config="$RUNNER_TEMP/site-profile/settings.toml"
+          python3 -B scripts/test-site.py
           mkdir -p "$RUNNER_TEMP/site-profile"
           status=$(target/debug/heresia --config "$config" store | python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')
           catalog=()
