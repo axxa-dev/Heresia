@@ -1,0 +1,85 @@
+api_version = 2
+id = "virustotal"
+name = "VirusTotal"
+version = "0.1.0"
+description = "Looks up SHA-256 hashes of running executables. A separate, explicitly confirmed Upload action sends the selected file for analysis."
+capabilities = ["process-data", "process-column", "process-menu", "inspector-tab", "status", "notifications", "network", "executable-read", "storage"]
+process_demand = true
+
+[network]
+origins = ["https://www.virustotal.com", "https://virustotal.com", "https://bigfiles.virustotal.com"]
+
+[[imports]]
+provider = "heresia"
+service = "files"
+version = 1
+methods = ["sha256"]
+
+[[imports]]
+provider = "heresia"
+service = "http"
+version = 1
+methods = ["request"]
+
+[[imports]]
+provider = "heresia"
+service = "storage"
+version = 1
+methods = ["get", "put", "list"]
+
+[[imports]]
+provider = "heresia"
+service = "time"
+version = 1
+methods = ["now", "sleep"]
+
+[[actions]]
+id = "lookup"
+label = "Look up on VirusTotal"
+confirm = "Look up this executable? If an API key is configured, only its SHA-256 hash is sent to VirusTotal."
+executable = "hash"
+
+[[actions]]
+id = "upload"
+label = "Upload to VirusTotal"
+confirm = "Upload this executable to VirusTotal for analysis? The file is shared with VirusTotal and its security partners and may become available to them. Do not upload private or confidential files."
+executable = "upload"
+
+[[settings]]
+key = "api_key"
+label = "API key"
+kind = { type = "text", secret = true, max_length = 128 }
+help = "Needed for online results and uploads. Saved in the system keyring (never in preferences). Without it the plugin shows results already in its local cache."
+
+[[settings]]
+key = "fill_column"
+label = "Fill the Reputation column online"
+kind = { type = "toggle" }
+default = false
+help = "With a key, look up visible executables automatically within the free-tier budget (4 per minute, 500 per day)."
+
+[[items]]
+id = "reputation"
+placement = "process-column"
+title = "Reputation"
+width = 110
+
+[[items]]
+id = "menu"
+placement = "process-menu"
+title = "VirusTotal"
+elements = [
+  { k = "button", text = "Look up on VirusTotal", action = "lookup" },
+  { k = "button", text = "Upload to VirusTotal for analysis", action = "upload" },
+]
+
+[[items]]
+id = "details"
+placement = "inspector-tab"
+title = "Reputation"
+elements = [{ k = "text", text = "Select a process.", weak = true }]
+
+[service]
+kind = "wasm"
+abi = 1
+file = "virustotal.wasm"

@@ -1,0 +1,3 @@
+VirusTotal reputation integration for Heresia, Apache-2.0. The standalone WebAssembly extension uses Heresia's generic host services. It never receives the API key or executable bytes. It hashes approved process executables locally, consults its private cache, and sends only SHA-256 hashes for ordinary online lookups. Automatic lookups require turning them on in plugin settings.
+
+Sending a file is separate. Each upload requires explicit confirmation for the selected process. Files may be shared with VirusTotal's security partners. Do not submit private or confidential files. This package does not imply affiliation with VirusTotal or acceptance of its terms.
