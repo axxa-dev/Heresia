@@ -1,0 +1,80 @@
+<main id="main" class="document">
+<p class="eyebrow">Transparency / what it reads, what it keeps</p>
+<h1>It reads your system.<br>It does not report on you.</h1>
+<p class="intro">A process monitor sees a great deal by nature. These notes say what Heresia reads, what it keeps, what can leave your computer and when, what this website does, and what none of that proves.</p>
+<p class="notice"><strong>In active development.</strong> This page describes the project's documentation and source as they are. It is not a legal review or a certification, and nothing in it promises behavior the project has not demonstrated.</p>
+
+<section class="glance" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">At a glance</h2>
+<div class="glance-list">
+<article><h3>Monitoring is read-only</h3><p>Heresia does not elevate privileges, install drivers, send telemetry, upload files or run an extension you have not approved. Acting on a process, service or container is a separate step that asks first.</p></article>
+<article><h3>Reads are bounded and masked</h3><p>Command lines are read only when you ask, within fixed bounds, with sensitive values masked. No account names, process environments or window text are collected.</p></article>
+<article><h3>Network access is limited</h3><p>A configured Store and updater fetch public catalog and release data. An installed and approved extension can make HTTPS calls only to declared origins after you grant it Network access.</p></article>
+</div>
+</section>
+
+<section aria-labelledby="reads-title">
+<h2 id="reads-title">What it reads</h2>
+<ul>
+<li><strong>Process metadata visible to the current user.</strong> Names, identity (PID plus start time), resource use, executable path and, on Linux, desktop registrations, window ownership and GPU accounting from the system's own interfaces. Where the system withholds a field it stays unavailable.</li>
+<li><strong>Command lines, on request.</strong> Routine identification reads only the interpreter and the first script-path argument, never later ones. Choosing General details reads a command line bounded to 32 KiB and 128 arguments; sensitive option values and private positional arguments are masked before they are shown, and these details are not part of snapshot exports.</li>
+<li><strong>Files, only when you point it at one.</strong> <code>inspect</code> and <code>hash</code> read a local file you name, and hashing happens on explicit request, not on every refresh. Executable bytes on disk are not a scan of live process memory.</li>
+<li><strong>Publisher, from package metadata.</strong> Looked up in the background from installed application and package metadata, without selecting a process or reading its command line. It is provenance, not signature verification.</li>
+<li><strong>Containers and services, locally.</strong> Containers through the local sockets or named pipes of Docker and Podman; services through the system's own service manager. No registry credentials, remote endpoints, image pulls, exec or deletion are used.</li>
+</ul>
+</section>
+
+<section aria-labelledby="keeps-title">
+<h2 id="keeps-title">What it keeps on your computer</h2>
+<ul>
+<li><strong>Preferences</strong> in a settings file, saved automatically after a short pause.</li>
+<li><strong>Extension packages and your decisions about them:</strong> approvals bound to the package's digest, and the permissions you saved.</li>
+<li><strong>Secrets of extensions</strong> in the operating system's credential store (Secret Service on Linux, Credential Manager on Windows), never in preferences. An extension is told only whether a secret is set.</li>
+<li><strong>A local trail of diagnostics:</strong> typed event names and elapsed times. Extension text, paths and process data never enter it.</li>
+<li><strong>Local diagnostics reports.</strong> The window can write a short text report if it panics or a frame stalls. On Linux, optional crash capture (off by default in Settings → Diagnostics) adds minidumps of crashes in the window or desktop backend and can capture a stalled window frame. Minidumps hold thread stacks and the memory they point into; share them only with someone you trust. Reports stay in the profile's owner-only <code>diagnostics</code> folder. The Diagnostics page lists and deletes them. Nothing is uploaded automatically.</li>
+</ul>
+</section>
+
+<section aria-labelledby="leaves-title">
+<h2 id="leaves-title">What can leave your computer</h2>
+<ul>
+<li><strong>Distribution requests, only in configured builds.</strong> The Store and updater fetch bounded public catalog and release assets. These requests do not send system inventory, preferences, or diagnostic files.</li>
+<li><strong>HTTPS from extensions you granted.</strong> An extension with the Network grant can send HTTPS requests to the exact origins its manifest declares, and nowhere else. Secrets are added by the host and never reach the extension. An upload of an executable needs a separate confirmation for that process and works once. Review each extension's permissions and each explicit action before approving them.</li>
+<li><strong>What you do yourself:</strong> sharing a snapshot you saved, or following a link on this site.</li>
+</ul>
+</section>
+
+<section aria-labelledby="control-title">
+<h2 id="control-title">The local control channel</h2>
+<p>On Linux the command line talks to a running desktop over a same-user local connection. It is not a network API, and another process running as the same user is inside that boundary. The live owner holds the settings profile for its lifetime, so offline edits are refused while it is held.</p>
+</section>
+
+<section aria-labelledby="site-title">
+<h2 id="site-title">This website</h2>
+<p>The site is static files. It has no analytics, advertising, tracking pixels, forms, embedded checkout or cookies, and it loads no code, fonts or images from anyone else: every file comes from the site itself. One thing is kept in your browser: if you use the theme button, your choice of light or dark is saved in this browser's local storage so that the next page matches. It is never sent anywhere, and without the button the page follows your system setting.</p>
+<p>The links to Ko-fi and to the credits' home pages are followed only when you click them. The web host that serves this site, when one is chosen, receives ordinary requests and may log network addresses, times, requested files and browser details; none has been chosen for this preview, so no host-specific statement is made here.</p>
+<p>The <a href="architecture.html">architecture map</a> loads its bundled snapshot from this site. Only if you ask it to check for a newer map does it fetch public data from GitHub, without cookies or a referrer. A failed check leaves the bundled map available.</p>
+</section>
+
+<section aria-labelledby="support-title">
+<h2 id="support-title">Voluntary support and payment providers</h2>
+<p>The support link opens <a href="https://ko-fi.com/DarkPhilosophy" rel="external noopener noreferrer">Ko-fi</a> in your browser, and only after a deliberate press. Opening the application's About page does not contact Ko-fi or any payment provider. Heresia contains no payment SDK, account, secret, webhook, embedded widget, analytics or payment state, and it never handles card details; the provider handles payment under its own terms. See <a href="support.html">Support</a>.</p>
+</section>
+
+<section aria-labelledby="limits-title">
+<h2 id="limits-title">Limits of all of this</h2>
+<ul>
+<li>Nothing in the project's documentation claims an independent security audit, and none should be assumed.</li>
+<li>Declarations grant nothing, but grants limit only what the host does for an extension, not operating-system rights. Package identity, labels and a matching digest are not proof that code is safe.</li>
+<li>Native extension code is fenced by a sandbox on Linux only; there is none for native extensions on Windows. WebAssembly extensions have a separate bounded interpreter.</li>
+<li>The same-user channel is not isolation from other processes of the same user.</li>
+<li>Windows evidence is limited to CI checks and a disposable VM with Software rendering and the sign-in shortcut. It does not verify all the behavior on this page.</li>
+<li>The project's dependency audit (<code>cargo audit</code> and <code>cargo deny</code>) passes with no advisory suppressed. That is a statement about the lockfile on the day it was run, not a promise: a new advisory is found by running it again.</li>
+</ul>
+</section>
+
+<section aria-labelledby="report-title">
+<h2 id="report-title">Before sending a report</h2>
+<p>No public channel for security reports has been published yet. The project's policy is to report privately, with the affected platform and revision and a synthetic example, and never to put credentials, keys, real process lists, command lines, private captures or unredacted logs and dumps in a public place.</p>
+</section>
+</main>

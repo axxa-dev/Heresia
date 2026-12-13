@@ -1,0 +1,112 @@
+name: CodeFlow card
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Update the codeflow-card branch after generation
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: codeflow-card
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ vars.CI_AVREA_ENABLED == 'true' && 'avrea-ubuntu-24.04-2-vcpu' || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: braedonsaunders/codeflow
+          ref: b70af01cfd1a1cec4b02075b124fdd1ec8cc33be
+          path: codeflow
+          persist-credentials: false
+      - name: Restore card history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          mkdir card
+          ref=refs/heads/codeflow-card
+          git_hub() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
+          status=0
+          git_hub -C source ls-remote --exit-code --refs origin "$ref" >/dev/null || status=$?
+          case "$status" in
+            0) git_hub -C source fetch --depth 1 --no-tags origin "$ref"
+               git -C source show FETCH_HEAD:codeflow-card.json > card/codeflow-card.json ;;
+            2) ;; # No publication yet.
+            *) exit "$status" ;;
+          esac
+      - name: Draw the card without credentials or repository writes
+        working-directory: codeflow
+        env:
+          INPUT_EXCLUDE: 'vendor/**, *.lock, assets/concept/**, site/shots/**, target/**, plugins/**'
+          INPUT_OUTPUT: ${{ github.workspace }}/card/codeflow-card.svg
+          INPUT_STATE: ${{ github.workspace }}/card/codeflow-card.json
+          INPUT_STYLE: compact
+          INPUT_THEME: auto
+          INPUT_RECEIPTS: 'false'
+        run: |
+          set -euo pipefail
+          env -u GITHUB_ACTOR -u GITHUB_EVENT_PATH -u GITHUB_TOKEN -u GH_TOKEN \
+            GITHUB_ACTIONS=false GITHUB_WORKSPACE="$GITHUB_WORKSPACE/source" node card/index.js
+          test -s "$INPUT_OUTPUT" && test -s "$INPUT_STATE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codeflow-card
+          path: |
+            card/codeflow-card.svg
+            card/codeflow-card.json
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'DarkPhilosophy/Heresia'
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: codeflow-card
+          path: card
+      - name: Update only the generated branch (fast-forward)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          ref=refs/heads/codeflow-card
+          for file in codeflow-card.svg codeflow-card.json; do
+            test -s "card/$file" && test ! -L "card/$file"
+          done
+          git init --quiet --initial-branch codeflow-card publication
+          git -C publication remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git_hub() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
+          status=0
+          git_hub -C publication ls-remote --exit-code --refs origin "$ref" >/dev/null || status=$?
+          case "$status" in
+            0) git_hub -C publication fetch --depth 1 --no-tags origin "$ref"
+               git -C publication switch --quiet --detach FETCH_HEAD ;;
+            2) ;;
+            *) exit "$status" ;;
+          esac
+          cp -- card/codeflow-card.svg card/codeflow-card.json publication/
+          git -C publication add -- codeflow-card.svg codeflow-card.json
+          git -C publication -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message "CodeFlow card for ${GITHUB_SHA}"
+          git_hub -C publication push origin "HEAD:$ref"

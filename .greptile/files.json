@@ -1,0 +1,9 @@
+{
+  "files": [
+    { "path": "AGENTS.md", "description": "Architecture contract: component ownership, extension agnosticism, isolation, quotas, validation rules" },
+    { "path": "docs/architecture.md", "description": "Component overview and data flow" },
+    { "path": "docs/api/manifests.md", "description": "Validated manifest, permissions and opt-in workspace page contract", "scope": ["extension/**", "crates/heresia-api/**"] },
+    { "path": "docs/api/module-abi.md", "description": "WASM ABI, runtime and size boundaries", "scope": ["extension/**", "crates/heresia-plugin-runtime/**", "crates/heresia-plugins/**"] },
+    { "path": "docs/api/host-services.md", "description": "Versioned service bus routes, privileges and quotas", "scope": ["crates/heresia-api/**", "crates/heresia-plugins/**", "crates/heresia-app/src/plugin_host/**"] }
+  ]
+}

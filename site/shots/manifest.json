@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "about": "Every picture of the application on this site is listed here and nowhere else: file -> alt text and caption. The pages name a picture by its id, and the hero names a screen of its interactive model; build.py refuses an unknown id, a missing file or an unknown screen. To refresh after the interface changes: capture new PNGs under the same capture names, run `python3 site/tools/make-shots.py --from DIR [--from DIR ...]`, then `python3 site/build.py`. Only captures of example data (`heresia --demo`), of a built-in fixture or of a disposable profile belong here; never a real process list, path, host name or credential.",
+  "data": {
+    "demo": "heresia --demo: a read-only preview with synthetic example data; nothing is read from the machine",
+    "fixture": "scripts/runtime-smoke.py against a private container-engine fixture in a disposable profile",
+    "disposable-profile": "a UI check script run against a disposable profile (the project's Test extension, or an icon fixture); cropped to the Settings dialog so that no window behind it is shown"
+  },
+  "shots": [
+    {
+      "id": "apps",
+      "file": "apps.webp",
+      "capture": "demo-expanded.png",
+      "from": "demo",
+      "crop": null,
+      "alt": "Heresia's Apps view on example data: an application row, Example Studio, expanded into two process trees (studio-ui with studio-renderer, studio-daemon with studio-indexer), above a group of background processes.",
+      "caption": "Apps, expanded: the application row sums its members, and a + after a GPU figure marks a total with a missing reading. Example data from heresia --demo."
+    },
+    {
+      "id": "performance",
+      "file": "performance.webp",
+      "capture": "demo-device-selected.png",
+      "from": "demo",
+      "crop": null,
+      "alt": "Heresia's Performance view on example data: a device list on the left (CPU, memory, NVMe and SATA disks, network, GPU) and, for the selected NVMe device, an active-time graph, a read and write speed graph, and a table of live measurements.",
+      "caption": "Performance: one page per device, one minute of history, and separately labelled axes for series in different units. Example data."
+    },
+    {
+      "id": "devices",
+      "file": "devices.webp",
+      "capture": "demo-devices-quick.png",
+      "from": "demo",
+      "crop": null,
+      "alt": "The Apps table with the Devices panel open on its left: small live graphs for CPU, memory, disks, network and GPU, each with its current value.",
+      "caption": "The Devices panel opens beside any view and keeps the page you are on; choosing a device opens its Performance page. Example data."
+    },
+    {
+      "id": "containers",
+      "file": "containers.webp",
+      "capture": "demo-containers.png",
+      "from": "demo",
+      "crop": null,
+      "alt": "Heresia's Containers view on example data: Docker and Podman both connected, with two example containers listed by name, image, engine and state.",
+      "caption": "Containers: Docker and Podman through their local sockets, filterable by engine. Example data."
+    },
+    {
+      "id": "confirm",
+      "file": "confirm.webp",
+      "capture": "container-confirmation.png",
+      "from": "fixture",
+      "crop": null,
+      "alt": "The Containers view with a confirmation dialog in front: Restart container? fixture-running, Podman. Processes inside the container can be terminated after five seconds. Cancel is the focused choice; Restart is drawn as the destructive one.",
+      "caption": "Every container, process and extension action asks first and names the exact target; the destructive choice is never the default. Capture against a private engine fixture."
+    },
+    {
+      "id": "search",
+      "file": "search.webp",
+      "capture": "demo-search-open.png",
+      "from": "demo",
+      "crop": null,
+      "alt": "The window header with the Search field open and the text builder typed; the Containers list is filtered to the one matching container.",
+      "caption": "Search (Ctrl+F) filters the page you are on; Escape clears it. Example data."
+    },
+    {
+      "id": "ext-install",
+      "file": "ext-install.webp",
+      "capture": "install-warning.png",
+      "from": "disposable-profile",
+      "crop": [100, 77, 980, 680],
+      "alt": "Settings, Extensions: an install notice for a package outside the store, step 1 of 3, with Cancel and a Hold to agree button.",
+      "caption": "Installing an extension from outside a store starts with a notice and a deliberate hold. It grants nothing and starts nothing. Capture with the project's Test extension."
+    },
+    {
+      "id": "ext-card",
+      "file": "ext-card.webp",
+      "capture": "installed-awaiting-permissions.png",
+      "from": "disposable-profile",
+      "crop": [100, 77, 980, 680],
+      "alt": "Settings, Extensions: the Test extension listed as WebAssembly and user-installed with no worker running, with Enable, Manifest, Uninstall and Review permissions buttons and a switch for each page it offers.",
+      "caption": "Installed does not mean allowed: the extension waits for its permissions to be reviewed, and every page it offers has its own switch, off by default."
+    },
+    {
+      "id": "ext-permissions",
+      "file": "ext-permissions.webp",
+      "capture": "permissions-expanded.png",
+      "from": "disposable-profile",
+      "crop": [100, 77, 980, 680],
+      "alt": "Settings, Permissions: Permissions for Test, 16 requested, not approved, with a switch and a host-written description for each permission.",
+      "caption": "Permissions are worded by Heresia, not by the extension, and saving them does not start it."
+    },
+    {
+      "id": "about",
+      "file": "about.webp",
+      "capture": "about-top.png",
+      "from": "demo",
+      "crop": [100, 92, 980, 678],
+      "alt": "Settings, About: the Heresia icon and name, the line Watch what runs. Question it., version 0.1.0 and Apache-2.0, a short description and the notice text.",
+      "caption": "Settings, About: the identity, the licence and notice text, a risk notice, dependency credits and the optional support link."
+    }
+  ],
+  "screens": [
+    {
+      "screen": "apps",
+      "kicker": "APPS",
+      "title": "Processes, under their app.",
+      "text": "Each application is a named row above its own process trees.",
+      "hue": "accent"
+    },
+    {
+      "screen": "performance",
+      "kicker": "PERFORMANCE",
+      "title": "Every device, a minute back.",
+      "text": "Graphs with gaps where a reading was not available.",
+      "hue": "mint"
+    },
+    {
+      "screen": "services",
+      "kicker": "SERVICES",
+      "title": "What runs behind the apps.",
+      "text": "System and user scope, search and refresh; listing changes nothing.",
+      "hue": "amber"
+    },
+    {
+      "screen": "containers",
+      "kicker": "CONTAINERS",
+      "title": "Docker and Podman, locally.",
+      "text": "Through their local sockets; nothing remote.",
+      "hue": "coral"
+    },
+    {
+      "screen": "actions",
+      "kicker": "ACTIONS",
+      "title": "Every action asks first.",
+      "text": "The exact target is named; the destructive choice is never the default.",
+      "hue": "violet"
+    }
+  ]
+}

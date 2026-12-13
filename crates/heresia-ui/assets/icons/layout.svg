@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Edit/layout-three.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm) that glyph.rs substitutes. -->
+  <rect x="6" y="6" width="36" height="36" rx="3" fill="#7AD6C5" fill-opacity="0.35" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <path d="M6 22L42 22" stroke="#F2A65A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M29 22V6" stroke="#EE7B64" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M26 6H32" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6 19V25" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M42 19V25" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

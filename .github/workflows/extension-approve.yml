@@ -1,0 +1,116 @@
+name: Approve and publish an extension
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Reviewed extension's exact manifest ID
+        required: true
+        type: string
+      source:
+        description: Exact reviewed commit on the extensions branch (40 lowercase hex digits)
+        required: true
+        type: string
+      digest:
+        description: Exact package digest from the successful submission review (64 lowercase hex digits)
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: extension-approval
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && github.repository == 'DarkPhilosophy/Heresia'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/extensions
+          fetch-depth: 0
+          path: submitted
+          persist-credentials: false
+      - name: Install the pinned guest test runner
+        run: cargo install cargo-nextest --version 0.9.140 --locked
+      - name: Build explicitly reviewed source without publishing authority
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          SOURCE: ${{ inputs.source }}
+          RUSTUP_AUTO_INSTALL: '1'
+        run: |
+          set -euo pipefail
+          [[ $PLUGIN =~ ^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,95}$ && ${PLUGIN,,} != heresia ]]
+          [[ $SOURCE =~ ^[0-9a-f]{40}$ ]]
+          git -C submitted merge-base --is-ancestor "$SOURCE" HEAD
+          git -C submitted archive "$SOURCE" -- "extension/$PLUGIN" | tar -xf -
+          python3 scripts/package-plugin.py "extension/$PLUGIN" --check --out "$RUNNER_TEMP/package"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reviewed-extension-package
+          path: ${{ runner.temp }}/package
+          if-no-files-found: error
+          retention-days: 3
+  approve:
+    needs: package
+    if: github.ref == 'refs/heads/main' && github.repository == 'DarkPhilosophy/Heresia'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: extension-publisher
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: reviewed-extension-package
+          path: ${{ runner.temp }}/package
+      - name: Verify the exact submitted package as data before signing
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          REVIEW_DIGEST: ${{ inputs.digest }}
+          RUSTUP_AUTO_INSTALL: '1'
+        run: |
+          set -euo pipefail
+          [[ $PLUGIN =~ ^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,95}$ && ${PLUGIN,,} != heresia ]]
+          [[ $REVIEW_DIGEST =~ ^[0-9a-f]{64}$ ]]
+          cargo run --locked -p heresia-app --bin heresia -- plugin-install "$RUNNER_TEMP/package/$PLUGIN" > "$RUNNER_TEMP/review.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          review = json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / 'review.json').read_text())
+          if review['id'] != os.environ['PLUGIN'] or review['verified_store']:
+              raise SystemExit('The package does not match the reviewed extension')
+          if review['accept'] != os.environ['REVIEW_DIGEST']:
+              raise SystemExit('The rebuilt package differs from the submitted bytes; repeat validation and review')
+          PY
+      - name: Sign only the verified staged package
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          SOURCE: ${{ inputs.source }}
+          SIGNING_KEY: ${{ secrets.HERESIA_STORE_SIGNING_KEY }}
+          RUSTUP_AUTO_INSTALL: '1'
+        run: |
+          set -euo pipefail
+          [[ $PLUGIN =~ ^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,95}$ && ${PLUGIN,,} != heresia ]]
+          [[ $SOURCE =~ ^[0-9a-f]{40}$ && -n $SIGNING_KEY ]]
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/store-signing.XXXXXXXX")
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$SIGNING_KEY" | base64 --decode > "$key"
+          unset SIGNING_KEY
+          cargo xtask store-approve --package "$RUNNER_TEMP/package/$PLUGIN" --source "$SOURCE" --key "$key" --out "$RUNNER_TEMP/signed"
+      - name: Publish one immutable extension version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/signed"
+          tag=$(python3 -c 'import json,sys; print("extension/{plugin}/v{version}".format_map(json.load(open(sys.argv[1]))))' "$work/approval.json")
+          gh release create "$tag" "$work"/* --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --title "$tag" --notes 'Reviewed extension package and its signed approval.'

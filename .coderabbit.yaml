@@ -1,0 +1,45 @@
+language: en-US
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - '^extension$'
+  path_filters:
+    - '!**/target/**'
+    - '!**/Cargo.lock'
+    - '!vendor/**'
+    - '!.backup/**'
+  path_instructions:
+    - path: '**'
+      instructions: |
+        Review concrete behavior, security and contract defects only. Use the architecture described
+        in AGENTS.md and docs/architecture.md as evidence. Skip style preferences and scope expansion.
+        Check real callers, explicit errors, meaningful regression tests and truthful platform claims.
+    - path: 'crates/heresia-api/**'
+      instructions: |
+        Keep the extension contract independent of the host, toolkit, OS and provider details.
+        Check frame and manifest bounds, versioned service routes, and actual consumers of new capabilities.
+    - path: 'crates/heresia-plugins/**'
+      instructions: |
+        Treat all guest input as untrusted at every boundary. Keep permission, size, rate and concurrency
+        checks intact. A failing guest is stopped in isolation; its input must not panic or stall the window.
+        No credential text in guest processes, events, logs, accessibility or clipboard.
+    - path: 'crates/heresia-ui/**'
+      instructions: |
+        app/ owns toolkit-independent UI state; window/ renders with Freya. Keep optional extension UI
+        data-driven and page visibility behind the native disabled-by-default switch. Do not hardcode a provider.
+    - path: 'extension/**'
+      instructions: |
+        Review the package manifest, declared permissions, runnable guest and LICENSE/NOTICE. Reject
+        dependencies on unpublished host internals, built artifacts in submissions and unsupported claims.
+    - path: '.github/workflows/**'
+      instructions: |
+        Read the workflow trust boundaries. No secrets on an untrusted PR runner, broad write tokens,
+        unsigned fallbacks, or approval paths that install or grant trust without the intended maintainer review.
+chat:
+  auto_reply: true
