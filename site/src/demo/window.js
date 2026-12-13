@@ -1462,7 +1462,7 @@
 
   // Use measured slots, not the translated faces, while the pointer is captured.
   // This is a disposable model: keep the order across re-renders but never write preferences.
-  const headerRows = $$(".w-table thead tr");
+  const headerRows = $$(".w-apps thead tr, .w-services thead tr, .w-containers thead tr");
   for (const row of headerRows) {
     [...row.cells].forEach((cell, index) => {
       cell.dataset.column = index;
@@ -1505,7 +1505,7 @@
   root.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0 || drag) return;
     suppressClick = false;
-    const source = event.target.closest(".w-tab, .w-table thead th");
+    const source = event.target.closest(".w-tab, th[data-column]");
     if (!source) return;
     const slots = [...source.parentElement.children].filter(item => item.offsetWidth)
       .map(item => ({ item, box: item.getBoundingClientRect() }));
@@ -1900,7 +1900,7 @@
 
   root.addEventListener("keydown", (event) => {
     const tab = event.target.closest(".w-tab");
-    const movable = tab || event.target.closest(".w-table thead th");
+    const movable = tab || event.target.closest("th[data-column]");
     if (movable && event.altKey && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
       event.preventDefault();
       const shown = [...movable.parentElement.children].filter(item => item.offsetWidth);
