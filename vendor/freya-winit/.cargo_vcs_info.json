@@ -1,0 +1,6 @@
+{
+  "git": {
+    "sha1": "cd0ae4f6feb0ea70c9c0fe0abd976502882889b8"
+  },
+  "path_in_vcs": "crates/freya-winit"
+}

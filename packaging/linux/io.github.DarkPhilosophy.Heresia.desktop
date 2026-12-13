@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Heresia
+Comment=Monitor processes and system resources
+Exec=heresia %u
+MimeType=x-scheme-handler/heresia;
+Icon=io.github.DarkPhilosophy.Heresia
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.DarkPhilosophy.Heresia
+Categories=System;Monitor;

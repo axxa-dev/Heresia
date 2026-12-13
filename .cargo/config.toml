@@ -1,0 +1,7 @@
+[alias]
+xtask = "run --quiet --package xtask --"
+
+[env]
+# Build the renderer (Skia) from source, never from a prebuilt archive. The vendored bindings patch its
+# Fontconfig font manager, which only a source build compiles; see vendor/freya-skia-bindings/PATCHES.md.
+FORCE_SKIA_BUILD = { value = "1", force = true }

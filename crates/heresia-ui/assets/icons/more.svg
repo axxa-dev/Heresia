@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Base/more.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: three role-coloured dots #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm) that glyph.rs substitutes. -->
+  <circle cx="10" cy="24" r="4.5" fill="#7AD6C5" />
+  <circle cx="24" cy="24" r="4.5" fill="#F2A65A" />
+  <circle cx="38" cy="24" r="4.5" fill="#EE7B64" />
+</svg>

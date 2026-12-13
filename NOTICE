@@ -1,0 +1,38 @@
+Heresia
+Copyright 2026 DarkPhilosophy
+
+This product includes software developed by DarkPhilosophy
+(https://github.com/DarkPhilosophy).
+
+Anyone who redistributes Heresia, or a work derived from it, in source or
+object form must include a readable copy of the relevant attribution notices
+in a NOTICE file, in accompanying source or documentation, or in a display
+where such notices normally appear (Apache License 2.0, section 4(d)).
+
+The name "Heresia", its logo and its icon are not licensed for use as the name
+or mark of a derived product (Apache License 2.0, section 6).
+
+Third-party components retain their own licenses and notices. Third-party
+notices are shown in the application under Settings → About.
+
+The interface glyphs in crates/heresia-ui/assets/icons are derived from
+IconPark (https://github.com/bytedance/IconPark), revision
+8dc132da4c85671ba6a5962c87aa2bdafbf158e9.
+Copyright 2019-present Bytedance Inc. Licensed under the Apache License 2.0.
+The glyphs were adapted to the application's theme and role colors. See
+crates/heresia-ui/assets/IconPark-LICENSE for the license text.
+
+The interface typeface in crates/heresia-ui/assets/fonts is Quicksand
+(https://github.com/andrew-paglinawan/QuicksandFamily).
+Copyright 2011 The Quicksand Project Authors, with Reserved Font Name
+"Quicksand". Licensed under the SIL Open Font License, Version 1.1. See
+crates/heresia-ui/assets/fonts/OFL.txt for the license text.
+
+The public website uses Inter, Copyright 2016 The Inter Project Authors
+(https://github.com/rsms/inter), under the SIL Open Font License, Version 1.1.
+See site/fonts/OFL-Inter.txt and site/fonts/SOURCE.txt. The application does
+not use Inter.
+
+The public website's architecture viewer incorporates Floorplan fragments
+from revision 94f81b463b7617e06d873ac71323ce71644c8399.
+Copyright 2026 Hayden Smith, MIT License; see site/architecture/floorplan-MIT.txt.

@@ -1,0 +1,82 @@
+name: Architecture map data
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified snapshot to the architecture-map branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-map
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ vars.CI_AVREA_ENABLED == 'true' && 'avrea-ubuntu-24.04-2-vcpu' || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify the checkout and build the audited public data
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B scripts/test-gen-architecture-map.py
+          python3 -B scripts/gen-architecture-map.py --data-only publication
+          python3 -B scripts/gen-architecture-map.py --check-data publication/map.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: architecture-map
+          path: publication/map.json
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'DarkPhilosophy/Heresia'
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: architecture-map
+          path: artifact
+      - name: Update only the map data branch, without rewriting history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          ref=refs/heads/architecture-map
+          test -s artifact/map.json && test ! -L artifact/map.json
+          git init --quiet --initial-branch architecture-map publication
+          git -C publication remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git_hub() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
+          status=0
+          git_hub -C publication ls-remote --exit-code --refs origin "$ref" >/dev/null || status=$?
+          case "$status" in
+            0) git_hub -C publication fetch --depth 1 --no-tags origin "$ref"
+               git -C publication switch --quiet --detach FETCH_HEAD ;;
+            2) ;;
+            *) exit "$status" ;;
+          esac
+          cp -- artifact/map.json publication/map.json
+          git -C publication add -- map.json
+          if git -C publication diff --cached --quiet; then exit 0; fi
+          git -C publication -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message "Architecture map for ${GITHUB_SHA}"
+          git_hub -C publication push origin "HEAD:$ref"

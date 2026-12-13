@@ -1,0 +1,131 @@
+<main id="main" class="document">
+<p class="eyebrow">Extension API / v2</p>
+<h1>Programs Heresia hosts.<br>Not code it trusts.</h1>
+<p class="intro">An extension is a folder with a manifest and a program, preferably a WebAssembly module. It does its own work in its own process; Heresia hosts it, draws what it declares, and checks every call against what you granted.</p>
+<p class="notice"><strong>Development contracts.</strong> The manifest schema, module ABI, service routes and local control channel are not a stable external SDK yet. Heresia bundles no extension and works without any.</p>
+
+<section class="wide" id="store" aria-labelledby="store-title">
+<h2 id="store-title"><a href="store.html">Store</a> or local package?</h2>
+<p>In <strong>Settings → Extensions</strong>, installed packages and Store listings share a single list. A Store listing describes the published version, not the origin of a local copy with the same ID. Search by name, ID or description.</p>
+<p>The Store needs a configured verification key. Without it, you can still <a href="#flow-title">review and install a local package</a>. A Store link only selects a listing; it cannot install it or grant access.</p>
+</section>
+
+<section class="wide" aria-labelledby="adds-title">
+<h2 id="adds-title">What an extension can add</h2>
+<p>Extensions describe pages, tabs, cards, buttons and statuses as data in the same toolkit-neutral form, whichever way they run. The host checks placements and actions against the admitted package, and the window draws admitted items with native controls. Nothing an extension adds is named in the application itself.</p>
+<div class="table-wrap" role="region" aria-labelledby="placements-title" tabindex="0"><table>
+<caption id="placements-title">Placements</caption>
+<thead><tr><th scope="col">Placement</th><th scope="col">Where it appears</th><th scope="col">Grant</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>workspace</code></th><td>A tab in the main navigation, and only after you switch that page on in Settings.</td><td><code>workspace</code></td></tr>
+<tr><th scope="row"><code>side-panel</code></th><td>A panel at either edge of any view.</td><td><code>side-panel</code></td></tr>
+<tr><th scope="row"><code>device-card</code></th><td>A selectable card, with its details, in Performance.</td><td><code>device-card</code></td></tr>
+<tr><th scope="row"><code>process-column</code></th><td>A column of the process table.</td><td><code>process-column</code></td></tr>
+<tr><th scope="row"><code>process-menu</code></th><td>Entries in a process's context menu; the action receives that process.</td><td><code>process-menu</code></td></tr>
+<tr><th scope="row"><code>inspector-tab</code></th><td>A tab in the process inspector, following the selection.</td><td><code>inspector-tab</code></td></tr>
+<tr><th scope="row"><code>status</code></th><td>A segment of the status strip, optionally for chosen views only.</td><td><code>status</code></td></tr>
+<tr><th scope="row"><code>settings-section</code></th><td>The extension's own section in Settings → Extensions.</td><td><code>settings-section</code></td></tr>
+</tbody></table></div>
+<p>With <code>hosted-page</code> and <code>canvas</code> a workspace page can also receive local input and viewport events and replace a bounded canvas of rectangles, lines and circles, without any code being loaded into the window. A canvas must be declared in the manifest; consent to a plain page does not authorize a canvas added later. With <code>app-control</code> an extension can replace or hide host elements such as the Devices panel, a process column or a whole view, move panels between views and edges, and run host commands.</p>
+</section>
+
+<section class="wide" aria-labelledby="perms-title">
+<h2 id="perms-title">Permissions, in the host's words</h2>
+<p>These are the labels and prompts Heresia itself writes. A package cannot substitute its own permission text. Declarations grant nothing: installing, approving the exact package bytes, granting permissions and enabling are separate steps, and a workspace page also needs its own switch in Settings. Grants limit what the host does for an extension; they do not limit operating-system rights.</p>
+{{capabilities}}
+</section>
+
+<section class="wide" aria-labelledby="services-title">
+<h2 id="services-title">Host services</h2>
+<p>Everything an extension cannot do for itself it asks the host for, through a reserved provider named <code>heresia</code>. They are the same four generic services for every extension: an extension that needs HTTPS, executable hashing, private storage or timers uses them like any other, and the application has no code specific to one extension. Each call needs an exact import in the manifest and only the grants listed for that method.</p>
+{{host-methods}}
+<ul class="facts">
+<li><strong>HTTPS, to declared origins only.</strong> The manifest lists one to eight exact origins, without wildcard hosts or IP literals. The host makes GET, POST and PUT requests without a proxy and follows no redirects.</li>
+<li><strong>Secrets stay with the host.</strong> A secret setting lives in the operating system's credential store. The extension is told only whether it is set, and can use it only through a binding in a request to a declared origin. A response that echoes the bound value is refused.</li>
+<li><strong>Hashing returns a hash.</strong> The host hashes the executable of a process it handed to the extension and returns the SHA-256 and the size, never the bytes. A hash confirmation cannot authorize upload. Only an action declared for upload can request it for that process; the authority is single-use and expires after 120 seconds.</li>
+<li><strong>Private storage.</strong> Each extension gets its own namespace of JSON values, at most 512 KiB per value, 8 MiB and 256 keys in all, with revisions for compare-and-set writes. Uninstalling removes it.</li>
+<li><strong>Limits on everything.</strong> Per extension, HTTP allows 2 simultaneous jobs and 30 starts a minute, every job has a 30-second deadline, and a request over a limit is refused with a fixed text that does not say whether the resource exists.</li>
+<li><strong>Extension to extension.</strong> Only along routes both sides declare, and only when you granted <code>service-bridge</code> to both.</li>
+</ul>
+</section>
+
+<section class="wide" aria-labelledby="isolation-title">
+<h2 id="isolation-title">Isolation</h2>
+<div class="diagram">{{svg isolation}}{{svg isolation-narrow}}</div>
+<ul class="facts">
+<li><strong>The window never loads guest code.</strong> Each worker generation has its own supervised transport, and a permission change retires the running generation instead of altering its authority in place.</li>
+<li><strong>WebAssembly gets almost nothing.</strong> A module runs in its own worker process through a bounded interpreter. It can call only <code>receive</code> and <code>send</code>; no WASI or other system imports are linked. A module is limited to 8 MiB, its memory to 64 MiB and its run to a fuel budget. The canvas worker checks every display list before it reaches the window.</li>
+<li><strong>Native code is possible, and fenced.</strong> A native library or executable lacks the interpreter's isolation. On Linux it runs only inside a Bubblewrap sandbox with a read-only copy of the package, private scratch space, and no host home, network or desktop session; if the sandbox cannot be established, Heresia refuses to run it. Sandboxing native extensions on Windows is not implemented.</li>
+<li><strong>A failing extension is stopped on its own.</strong> The design rule is that an extension cannot stop, block, slow or disconnect the application, and what it sends is treated as untrusted. Oversized frames, floods and malformed traffic are stopped without reaching the host queue, and the test strategy lists which of these have tests.</li>
+<li><strong>Approval is bound to the package.</strong> It covers a digest of the whole package, resources and scripts included, so any change needs a new review. The digest proves integrity, not the identity of the publisher and not safety.</li>
+</ul>
+</section>
+
+<section class="wide" aria-labelledby="flow-title">
+<h2 id="flow-title">Install, review, enable</h2>
+<ol class="steps">
+<li><h3>Install: read it, then hold</h3>
+<p>In <strong>Settings → Extensions</strong> choose <strong>Install local extension…</strong> and select the package folder or its <code>heresia-plugin.toml</code>. Read the outside-store notice to the end and hold <strong>Hold to agree</strong> for 2.5 seconds, then review the license and the notice and choose <strong>Accept TOS</strong>. Nothing is granted and nothing starts.</p>
+<p>For a local WASM package prepared with <code>--review-in-app</code>, choose <strong>Review and install…</strong> on the pending card. The same warning, license and notice apply. Pending is not installed or verified by the Store.</p>
+{{shot ext-install}}</li>
+<li><h3>Review the permissions</h3>
+<p>In <strong>Settings → Permissions</strong> expand the extension to see what it asks for and which service routes it declares. <strong>Save permissions</strong> stores exactly your choices (an empty set is valid) and does not start the extension.</p>
+{{shot ext-permissions}}</li>
+<li><h3>Enable it</h3>
+<p>In <strong>Settings → Extensions</strong>, <strong>Enable</strong> starts the approved package. <strong>Disable</strong> stops it without forgetting your approval; <strong>Uninstall</strong> stops it, archives the package and removes its private storage. Each page an extension offers appears only after its own switch is on, and neither the extension nor the command line can turn it on.</p>
+{{shot ext-card}}</li>
+</ol>
+<p>The same steps exist on the command line, with the same review:</p>
+<figure class="term"><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Command line</span></figcaption><pre><code>heresia plugin-install ./my-extension     <span class="c"># preview: id, digest, license, notice, warning</span>
+heresia plugin-install ./my-extension --review-in-app  <span class="c"># queue for review in Settings, without installing</span>
+heresia plugin-pending                    <span class="c"># queued, not installed</span>
+heresia plugin-install ./my-extension --accept DIGEST --accept-outside-store-risk
+heresia plugins                           <span class="c"># installed: requested permissions, saved grants</span>
+heresia approve-plugin ID --program INSTALLED_DIGEST  <span class="c"># digest from plugins, not the preview</span>
+heresia grant ID --allow storage          <span class="c"># replaces the grant set; none given revokes all</span>
+heresia enable-plugin ID</code></pre></figure>
+</section>
+
+<section aria-labelledby="build-title">
+<h2 id="build-title">Build one</h2>
+<p>Rust guests depend only on <code>heresia-api</code>, the contract crate, which has no host dependencies. Copy the template into <code>plugins/&lt;id&gt;/</code>, set the ID in <code>heresia-plugin.toml</code> and the package name in <code>Cargo.toml</code>, then stage it. Extensions are separate programs: the application build neither includes nor builds them. They need the <code>wasm32-unknown-unknown</code> Rust target.</p>
+<figure class="term" data-copy><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Stage a package</span></figcaption><pre><code>rustup target add wasm32-unknown-unknown
+mkdir -p plugins
+cp -r templates/hello-guest plugins/hello-guest
+python3 scripts/package-plugin.py plugins/hello-guest</code></pre></figure>
+<p>A package is a folder named for the manifest ID with the manifest, the module, and a <code>LICENSE</code> and a <code>NOTICE</code> (non-blank UTF-8 files of at most 48 KiB each). The shape of a manifest, assembled from the manifest reference and not a tested package:</p>
+<figure class="term"><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>heresia-plugin.toml · shape only</span></figcaption><pre><code>api_version = 2
+id = "example.guest"
+name = "Example"
+version = "0.1.0"
+capabilities = ["storage"]
+
+[[imports]]
+provider = "heresia"
+service = "storage"
+version = 1
+methods = ["get", "put", "delete", "list"]
+
+[service]
+kind = "wasm"
+abi = 1
+file = "example.wasm"</code></pre></figure>
+</section>
+
+<section aria-labelledby="example-title">
+<h2 id="example-title">VirusTotal · Reputation for running processes</h2>
+<p><a href="store.html#extension-virustotal">VirusTotal</a> is a separate WASM extension. It adds a Reputation column, a process-menu entry and an inspector tab. Drag the column between built-in columns or use the Columns menu; the desktop remembers its position. It asks the host for an executable's SHA-256 and sends HTTPS only to its declared VirusTotal origins, and the host attaches the API key from the credential store, so the extension never receives the key or the file bytes. Automatic column lookups are off by default and share a daily budget with manual ones. Manual hash lookups ask for confirmation and never authorize a file transfer. An upload needs a separate confirmation for that process, is single-use and expires after two minutes, and a missing report is never shown as clean. Heresia has no code specific to it.</p>
+<p>After installing the separate package, review process data, executable access, private storage and the views you want. To go online, review network access and enter your own key in <strong>Settings → Extensions</strong>, never on the command line. The inspector explains what is missing. Do not upload sensitive files.</p>
+<p class="fine">VirusTotal is a service of its owner, mentioned here as an example; it implies no endorsement of Heresia by it and none of it by Heresia.</p>
+</section>
+
+<section aria-labelledby="limits-title">
+<h2 id="limits-title">Limits worth knowing</h2>
+<ul>
+<li>The contracts change with the project: there is no compatibility promise with earlier versions while it is in development.</li>
+<li>A package from outside a store comes with an unverified-source notice; its author and contents have not been reviewed by anyone.</li>
+<li>Windows has no native-extension sandbox, and the live command channel of a running desktop exists on Linux only.</li>
+<li>Losing the reply to a command leaves its outcome unknown: check the current state before repeating anything with side effects.</li>
+</ul>
+</section>
+</main>

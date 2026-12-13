@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="@CSP@">
+<title>Heresia — Brand Studio V5</title>
+<!-- V5 editor adapted from earlier work by DarkPhilosophy, copyright 2026, Apache-2.0. Workbench markup and glyphs come from this project's official demo. -->
+<style id="art-css">
+@font-face{font-family:Quicksand;src:url('@FONT@') format('truetype');font-weight:300 700}
+.art,.art *{box-sizing:border-box}.art{position:relative;overflow:hidden;isolation:isolate;font:500 18px/1.35 Quicksand,system-ui,sans-serif;color:var(--ink);background:var(--canvas-bg,transparent)}.layer{position:absolute;transform-origin:center;line-height:1.3}.layer svg{display:block}.layer .asset-svg{height:100%;width:100%}.art .lockup{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1}.art .brandline{display:flex;align-items:center;white-space:nowrap}.art .brandmark{width:1.6923em;height:1.6923em;flex:none}.art .brandword{font-weight:700;letter-spacing:-.02em;margin-left:-.15385em}.art .edition{font:500 .385em/1.3 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted)}.art .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.3}.art .headline{font-weight:700;letter-spacing:-.04em;line-height:1.04}.art .mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;font-weight:500}.art .accent{color:var(--accent);font-style:italic;font-weight:700}.art .tags{display:flex;flex-wrap:wrap;gap:.6em}.art .tags span{border:1px solid var(--line);border-radius:.35em;padding:.55em .85em;font:inherit;white-space:nowrap}
+.art .feature-card,.art .platform-badge{width:100%;height:100%;color:var(--ink)}
+/* V5: each card item is its own positioned HTML element. */
+.art .feature-card.v5-card,.art .platform-badge.v5-card{position:relative;display:block;padding:0;overflow:visible;white-space:normal}
+.art .v5-card .component{position:absolute;display:block;margin:0;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;transform-origin:center}
+.art .v5-card .component svg{width:100%;height:100%;display:block}
+.art .v5-card .component-icon{display:grid;place-items:center;line-height:1}
+.art .v5-card .component-title{letter-spacing:-.02em}
+.art .v5-card .component-kicker{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.09em;text-align:right}
+.art .v5-card .component-detail{line-height:1.3}
+.art .v5-card .component-label{white-space:nowrap;line-height:1.1}
+.art .accent{color:var(--calm)}
+.art .rule{height:2px;width:100%;background:currentColor}
+.art .signal{width:100%;height:100%;color:inherit;overflow:visible}
+.art .trace-head{opacity:0}
+@media(prefers-reduced-motion:no-preference){.art.is-live .trace-head{opacity:1;stroke-dasharray:13 587;animation:signal-scan 4.8s linear infinite}}
+@keyframes signal-scan{from{stroke-dashoffset:30}to{stroke-dashoffset:-600}}
+.official-workbench{position:absolute;inset:0 auto auto 0;width:1180px;height:760px;transform-origin:top left;pointer-events:none;--sans:Quicksand,system-ui,sans-serif;--mono:ui-monospace,monospace;--ease:ease-out;--shadow:none;--line-strong:#344450;--accent:#74c5ee;--accent-ink:#031019;--mint:#7ad6c5;--amber:#f2a65a;--violet:#bf98dc;--coral:#ee7b64;--focus:#74c5ee;--dot-amber:#e3a83c;--dot-green:#4fa37c;--dot-coral:#e06a6a}
+.official-workbench[data-window-theme=dark]{--line-strong:#4e6778}
+.official-workbench[data-window-theme=light]{--line-strong:#b4c7d9;--accent:#0b6aa0;--accent-ink:#fff;--mint:#0e806e;--amber:#a95a09;--violet:#7b4fa8;--coral:#c6442d;--focus:#0b6aa0;--dot-amber:#c98a1d;--dot-green:#3f9369;--dot-coral:#d04a47}
+.official-workbench .window-frame{width:100%;height:100%;margin:0}
+.official-workbench .appwin{height:100%;border-radius:18px}
+.official-workbench :is([hidden],.visually-hidden){display:none!important}
+.official-workbench .glyph{width:18px;height:18px}
+.official-workbench .glyph .fm{fill:var(--mint)}.official-workbench .glyph .fa{fill:var(--amber)}.official-workbench .glyph .fc{fill:var(--coral)}
+.official-workbench .glyph .sm{stroke:var(--mint)}.official-workbench .glyph .sa{stroke:var(--amber)}.official-workbench .glyph .sc{stroke:var(--coral)}
+.art .component-icon .fm{fill:var(--calm)}.art .component-icon .fa{fill:var(--warn)}.art .component-icon .fc{fill:var(--accent)}
+.art .component-icon .sm{stroke:var(--calm)}.art .component-icon .sa{stroke:var(--warn)}.art .component-icon .sc{stroke:var(--accent)}
+
+</style>
+<style id="demo-css">
+@DEMO_CSS@
+</style>
+<style>
+:root{color-scheme:dark;--ui:#101214;--panel:#17191c;--line:#2b2e31;--muted:#a1a7ad;--ink:#f2efe8;--accent:#7ad6c5;--focus:#74c5ee}*{box-sizing:border-box}body{margin:0;background:var(--ui);color:var(--ink);font:13px/1.45 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:#202327;border:1px solid #34383c;border-radius:6px;padding:8px 10px;white-space:nowrap}button:hover{background:#2c3034}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #74c5ee;outline-offset:2px}input,select,textarea{min-width:0;width:100%;background:#101214;border:1px solid #373a3e;border-radius:5px;padding:7px}input[type=checkbox]{width:auto;accent-color:#7ad6c5}input[type=color]{height:34px;padding:3px}textarea{resize:vertical;min-height:60px}label{display:grid;gap:5px;font-size:11px;color:var(--muted)}.topbar{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 17px;border-bottom:1px solid var(--line);background:#151719}.identity{display:flex;align-items:center;gap:10px;min-width:210px}.identity svg{width:35px;height:35px}.identity b{display:block;font-size:15px;font-weight:650}.identity small{color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.08em}.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.primary{background:#7ad6c5;border-color:#7ad6c5;color:#17191b;font-weight:700}.primary:hover{background:#f5a18d}.workspace{height:calc(100dvh - 90px);display:grid;grid-template-columns:228px minmax(0,1fr) 288px;min-height:420px}.side{background:var(--panel);overflow:auto;min-width:0}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.section{padding:15px;border-bottom:1px solid var(--line)}.section h2{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:#a1a7ad;font-weight:650;margin:0 0 11px;display:flex;align-items:center;justify-content:space-between}.section h3{font-size:13px;margin:0 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fields .full{grid-column:1/-1}.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.row>*{flex:1}.layerlist{display:grid;gap:4px}.layerrow{display:grid;grid-template-columns:19px minmax(0,1fr) 24px 24px;align-items:center;gap:3px;border:1px solid transparent;border-radius:6px;padding:6px 3px;cursor:pointer}.layerrow:hover{background:#23262a}.layerrow.active{background:#2a2929;border-color:#725047}.layerrow .lname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layerrow .glyph{color:#a1a7ad;text-align:center}.layerrow button{padding:2px;height:24px;font-size:12px;background:transparent;border:0}.layerrow.off{opacity:.5}.layerrow[draggable=true]{cursor:grab}.center{display:flex;flex-direction:column;min-width:0;min-height:0;background:#0c0e10}.canvasbar{padding:11px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.canvasbar small{color:var(--muted);font:11px ui-monospace,monospace}.canvasbar select{width:auto;padding:5px}.canvasbar .row{flex:none}.canvasbar .row>*{flex:none}.canvasbar #preview{min-width:130px}.viewport{flex:1;overflow:auto;display:grid;place-items:safe center;padding:28px;min-height:0}.stage-wrap{position:relative;flex:none;outline:1px solid #42474b;background-color:#303336;background-image:conic-gradient(#3a3e41 25%,#303336 0 50%,#3a3e41 0 75%,#303336 0);background-size:20px 20px}.stage-wrap.dark{background:#000;background-image:none}.stage-wrap.light{background:#f9f7f3;background-image:none}.stage{position:absolute;left:0;top:0;transform-origin:top left}.stage .art{width:100%;height:100%}.stage .layer{cursor:move;touch-action:none}.stage .layer.locked{cursor:not-allowed}.stage .layer>*{pointer-events:none}.stage .layer.selected{outline:2px solid #74c5ee;outline-offset:2px}.stage .layer.selected .handle{pointer-events:auto;position:absolute;width:var(--handle,12px);height:var(--handle,12px);bottom:0;right:0;transform:translate(50%,50%);border:1px solid #fff;background:#74c5ee;cursor:nwse-resize;touch-action:none}.stage .layer:not(.selected) .handle,.stage .layer.locked .handle{display:none}.previewnote{padding:9px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.statusbar{height:28px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;color:#a1a7ad;border-top:1px solid var(--line);font-size:11px}.muted{color:var(--muted);font-size:11px}.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.swatch{border:1px solid #434649;border-radius:5px;overflow:hidden}.swatch i{height:28px;display:block}.swatch small{display:block;padding:3px 2px;font:9px ui-monospace,monospace;text-align:center}.assetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.assetbtn{display:grid;place-items:center;padding:7px 3px;gap:4px;min-width:0;white-space:normal}.assetbtn svg{width:100%;max-width:48px;height:auto}.assetbtn small{font-size:9px}.file{display:none}.danger{color:#7ad6c5}.check{display:flex;align-items:center;gap:6px}.check input{flex:none}.togglebtn{padding:4px 8px}.selected-label{font-weight:650;overflow-wrap:anywhere}.footerlinks{display:grid;gap:5px}.footerlinks a{color:#a9c9e8}.mobiletip{display:none}@media(max-width:900px){.workspace{grid-template-columns:180px minmax(0,1fr) 235px}.topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:10px}.workspace{height:calc(100dvh - 110px)}.section{padding:10px}.identity{min-width:0}.toolbar{gap:4px}}@media(max-width:680px){.workspace{height:auto;display:flex;flex-direction:column}.center{order:-1;height:55vh;min-height:300px}.left,.right{border:0;overflow:visible}.topbar{position:sticky;top:0;z-index:10}.viewport{padding:14px}.statusbar{height:auto;min-height:28px}.mobiletip{display:block}.layerlist{grid-template-columns:1fr 1fr}.toolbar button{font-size:11px;padding:6px}.section{padding:12px}}
+.stage .layer{user-select:none;-webkit-user-select:none}
+.stage .layer .inline-text,.stage .layer .component{pointer-events:auto;cursor:move}
+.stage .layer .component *{pointer-events:none}
+.stage .layer .component.part-selected{outline:1px dashed #7ad6c5;outline-offset:2px}
+.stage .layer .inline-editing{user-select:text;-webkit-user-select:text;cursor:text;pointer-events:auto;touch-action:auto;outline:2px solid #7ad6c5;outline-offset:3px;min-width:24px;min-height:1em;white-space:pre-wrap;overflow:visible}
+.stage .layer .inline-editing *{pointer-events:auto}
+.stage .layer.locked .inline-text,.stage .layer.locked .component{cursor:not-allowed}
+.part-select{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}.part-select button{flex:1;padding:6px;font-size:11px}.part-select button.active{border-color:#7ad6c5;color:#7ad6c5}.part-fields{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.part-fields h3{margin:0 0 9px;font-size:12px;color:var(--ink)}
+#demo-renderer{position:fixed;left:-3000px;top:0;width:1180px;height:760px;border:0;pointer-events:none}
+.layer[data-workbench] .official-workbench{pointer-events:none}
+.stage .layer:has(.signal):not(.selected){pointer-events:none}
+.stage .layer[data-workbench]{overflow:visible}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="identity"><div id="ui-mark"></div><div><b>Heresia / Brand Studio</b><small>V5 · TRANSPARENT COMPOSITION</small></div></div><div class="toolbar"><button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Shift+Z" disabled="">Redo</button><button id="new">Reset</button><button id="load">Open JSON</button><button id="save" title="Save current schema locally and download JSON (Ctrl+S)">Save current schema</button><button id="restore-schema" title="Restore your last explicitly saved schema">Restore saved</button><button id="export-studio">Save studio</button><button id="export-html">Export HTML</button><button class="primary" id="export-png" disabled>Export hero.png</button></div></header>
+<div class="workspace"><aside class="side left"><section class="section"><h2>Composition</h2><label>Template<select id="preset"><option value="featuregrid">Workbench / 1800 × 760</option><option value="wide">README / 1800 × 650</option><option value="ultrawide">Ultra-wide / 2400 x 600</option><option value="social">Social preview / 1280 x 640</option><option value="landscape">Landscape / 1600 x 900</option><option value="square">Square / 1080 x 1080</option><option value="wordmark">Brand lockup / 1400 × 420</option><option value="blank">Blank / 1800 x 650</option></select></label><p class="muted">Templates replace the current composition. Undo is available.</p><div class="fields"><label>Width (px)<input type="number" id="cw" min="200" max="4096"></label><label>Height (px)<input type="number" id="ch" min="200" max="4096"></label></div><label class="check" style="margin-top:10px"><input type="checkbox" id="transparent"> Transparent canvas</label></section><section class="section"><h2>Layers <span id="count">0</span></h2><div id="layers" class="layerlist"></div><div class="row" style="margin-top:9px"><button id="up" title="Move forward" disabled="">Up</button><button id="down" title="Move backward" disabled="">Down</button><button id="duplicate" disabled="">Copy</button><button class="danger" id="delete" disabled="">Del</button></div><label style="margin-top:12px">Add layer<select id="addtype"><option value="text">Text</option><option value="headline">Headline</option><option value="brand">Official wordmark</option><option value="icon">Official asset</option><option value="workbench">Official Workbench</option><option value="signal">Signal trace</option><option value="badges">Labels</option><option value="platform">Technology badge</option><option value="feature">Feature card</option><option value="line">Rule</option></select></label><button id="add" style="width:100%;margin-top:7px">+ Add layer</button></section><section class="section"><h2>Original SVGs</h2><div id="assets" class="assetgrid"></div><p class="muted">Select an asset to add a layer. Exact SVG downloads in Properties.</p></section></aside>
+<main class="center"><div class="canvasbar"><small id="dimensions">1800 × 760 px · transparent</small><div class="row"><label class="check" title="Display a guide without changing export"><input type="checkbox" id="guides"> Guides</label><label class="check"><input type="checkbox" id="motion" checked> Pulse</label><select id="preview"><option value="dark">Dark preview</option><option value="light">Light preview</option><option value="checker">Transparency grid</option></select><select id="zoom"><option value="fit">Fit</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div></div><div id="viewport" class="viewport"><div id="stagewrap" class="stage-wrap dark"><div id="stage" class="stage"><div id="art" class="art"></div><svg id="guide-lines" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none"><g stroke="#8cbee9" stroke-width=".18" stroke-dasharray="1 1" fill="none"><rect x="5" y="5" width="90" height="90"></rect><path d="M50 0V100M0 50H100"></path></g></svg></div></div></div><div class="previewnote">Double-click text to edit inline. Drag a card part to move it; drag the card background (or Shift-drag a part) to move the entire card. Ctrl+Enter saves text, Esc cancels. Preview background and moving pulse are never exported.</div></main>
+<aside class="side right">
+  <section class="section"><h2>Brand system</h2><label>Official theme<select id="theme"><option value="dark">Dark / AMOLED</option><option value="light">Light / Paper</option></select></label><label class="check" style="margin-top:9px"><input type="checkbox" id="brandlock"> Brand lock</label><p class="muted">Locks the official palette, mark proportions, and Quicksand type family. Position, size and composition remain editable.</p><div class="swatches" id="swatches"></div><div class="fields" id="custom-theme" style="margin-top:10px"></div></section>
+  <section class="section"><h2>Properties</h2><div id="inspector"></div></section>
+  <section class="section"><h2>Source &amp; export</h2><p class="muted">The Workbench layer uses the official website demo, with example data and selectable screens. Typography, cards, icons and traces stay editable. The preview does not embed a screenshot.</p><p class="muted">Artwork, glyphs and typography as credited in NOTICE. Editor by DarkPhilosophy, Apache-2.0.</p></section>
+</aside></div>
+<footer class="statusbar"><span id="status" role="status">Loading the official Workbench model…</span><span>Local editor · no uploads</span></footer><input class="file" type="file" id="file" accept="application/json,.json">
+<script id="project-data" type="application/json">@PROJECT@</script>
+<script id="workbench-source" type="application/json">@WORKBENCH@</script>
+<script id="workbench-capture" type="text/plain">
+addEventListener('error', event => parent.postMessage({brandError:event.message}, '*'));
+@DEMO_BOOT@
+setTimeout(() => {
+  const screens = {};
+  for (const theme of ['dark', 'light']) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('.official-workbench').dataset.windowTheme = theme;
+    screens[theme] = {};
+    for (const name of @DEMO_SCREENS@) {
+      HeresiaWindow.show(name);
+      if (HeresiaWindow.screen() !== name) throw Error('Unexpected Workbench screen ' + name);
+      const view = document.querySelector('[data-appwin]').cloneNode(true);
+      // The promo composition presents Performance first; the application keeps its own tab order.
+      const appTab = view.querySelector('.appwin-tabs [data-view="apps"]');
+      const performanceTab = view.querySelector('.appwin-tabs [data-view="performance"]');
+      if (appTab && performanceTab) appTab.before(performanceTab);
+      view.querySelectorAll('noscript,[hidden]').forEach(node => node.remove());
+      for (const node of [view, ...view.querySelectorAll('*')]) {
+        if (node.namespaceURI === 'http://www.w3.org/1999/xhtml') node.removeAttribute('id');
+        for (const attr of ['tabindex','contenteditable','aria-labelledby','aria-describedby','aria-controls']) node.removeAttribute(attr);
+      }
+      screens[theme][name] = view.outerHTML;
+    }
+  }
+  parent.postMessage({brandWorkbench:screens}, '*');
+}, 0);
+</script>
+<script id="studio-assets" type="application/json">@ASSETS@</script>
+<script>
+'use strict';
+const ASSETS = JSON.parse(document.getElementById('studio-assets').textContent).marks;
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), uid=()=>Math.random().toString(36).slice(2,10), clone=x=>JSON.parse(JSON.stringify(x)), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), num=(x,d=0)=>Number.isFinite(+x)?+x:d;
+let selected=null,scale=1,history=[],future=[],state,gesture=null,selectedPart=null,partOwner=null,editing=null,checkpoint=null;
+const APP_EDITION = 'THE PROCESS WORKBENCH';
+const TOKENS = {
+  dark: {paper:'#000000',ink:'#f7f1e3',panel:'#0b1016',line:'#293641',accent:'#74c5ee',muted:'#a7b5bf',calm:'#7ad6c5',blue:'#8ecaff',warn:'#f2a65a'},
+  light: {paper:'#f2f8ff',ink:'#202d3b',panel:'#ffffff',line:'#b4c7d9',accent:'#0b6aa0',muted:'#475264',calm:'#08766a',blue:'#175aa0',warn:'#9e4c16'},
+};
+const uiAssets = JSON.parse($('studio-assets').textContent);
+const screenNames = ['apps','performance','services','containers','actions'];
+const layerTypes = ['text','headline','brand','icon','workbench','signal','badges','line','feature','platform'];
+const names = {text:'Text',headline:'Headline',brand:'Brand lockup',icon:'Official asset',workbench:'Official Workbench',signal:'Signal trace',badges:'Labels',line:'Rule',feature:'Feature card',platform:'Technology badge'};
+const glyph = {text:'T',headline:'T',brand:'◉',icon:'◈',workbench:'▣',signal:'∿',badges:'▤',line:'—',feature:'▦',platform:'◇'};
+const featureIcons = Object.keys(uiAssets.glyphs);
+const techNames = ['rust','linux','windows','macos','desktop','license'];
+const technology = {
+  rust:'<path d="M5 3h9a5 5 0 0 1 1 10l5 8h-4l-4-8H8v8H4V3m4 3v4h5a2 2 0 0 0 0-4Z"/>',
+  linux:'<path d="M12 2c-3 0-5 3-5 6 0 2-2 4-3 6-2 4 0 7 3 6 3 2 7 2 10 0 3 1 5-2 3-6-1-2-3-4-3-6 0-3-2-6-5-6Zm-3 9 3 2 3-2c2 1 3 4 2 6-1 3-9 3-10 0-1-2 0-5 2-6Zm1-5a1 1 0 1 1 0 2 1 1 0 1 1 0-2Zm4 0a1 1 0 1 1 0 2 1 1 0 1 1 0-2Z"/>',
+  windows:'<path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/>',
+  // Simple Icons Apple mark, also used by the reference studio.
+  macos:'<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>',
+  desktop:'<path d="M2 3h20v14H2zm3 3v8h14V6zm5 12h4v2h4v2H6v-2h4z"/>',
+  license:'<path d="M5 2h10l4 4v16H5zm2 2v16h10V8h-4V4zm2 7h6v2H9zm0 4h6v2H9z"/>',
+};
+function ico(name){return uiAssets.glyphs[name] || uiAssets.glyphs.apps;}
+function techIcon(name){return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${technology[name]}</svg>`;}
+let workbenchStates = {};
+
+function layer(type, opts = {}) {
+  return {id:uid(), type, name:names[type], x:80,y:80,w:400,h:100,angle:0,opacity:100,visible:true,locked:false,
+    size:24,weight:500,color:'ink',text:'New text',accent:'',mono:false,asset:'mark-dark',screen:'apps',edition:true,
+    featureIcon:'apps',title:'Apps',detail:'Follow the processes behind an app.',kicker:'CORE',surface:true,
+    tech:'rust',parts:{},radius:type==='platform'?8:13,borderWidth:1.2,borderColor:'line',fillColor:'panel',editionText:APP_EDITION,...opts};
+}
+const lines = (name,text,x,y,w,h,size,extra={}) => layer('text',{name,text,x,y,w,h,size,...extra});
+const mono = (name,text,x,y,w,size=14,color='accent') => lines(name,text,x,y,w,36,size,{mono:true,color});
+const signal = (x,y,w,h) => layer('signal',{x,y,w,h,color:'calm',opacity:80});
+const windowLayer = (x,y,w,screen='apps',opts={}) => layer('workbench',{name:'Workbench / '+screen,x,y,w,h:Math.round(w*760/1180),screen,...opts});
+const features = [
+  ['performance','Performance','Follow CPU, memory, disk and GPU.','blue'],
+  ['apps','Apps','See the process tree behind each app.','calm'],
+  ['services','Services','Read native service state by scope.','warn'],
+  ['containers','Containers','Inspect local Docker and Podman workloads.','accent'],
+];
+function feature(index,x,y,w=277,h=120) {
+  const [featureIcon,title,detail,color] = features[index];
+  return layer('feature',{name:'Card / '+title,featureIcon,title,detail,color,x,y,w,h,size:22,kicker:`0${index+1} / BUILT IN`});
+}
+function badges(x,y,available=560) {
+  const gap=10;
+  const items=[['rust','Rust'],['linux','Linux'],['windows','Windows'],['macos','macOS'],['license','Apache-2.0']];
+  const w=Math.min(104,Math.floor((available-gap*(items.length-1))/items.length));
+  return items.map(([tech,text],i)=>layer('platform',{
+    name:text+' badge',x:x+i*(w+gap),y,w,h:41,size:tech==='license'?12:14,tech,text,
+  }));
+}
+function identity(x,y,w,heading=70){
+  return [layer('brand',{name:'Approved wordmark',x:x-9,y:y-27,w,h:104,size:58}),
+    signal(x,y+108,w-14,32),
+    mono('Editorial eyebrow','NATIVE TASK MANAGER  /  IN DEVELOPMENT',x,y+166,w,14),
+    layer('headline',{name:'Motto',x:x-3,y:y+208,w,h:heading*2.2,size:heading,weight:700,text:'Watch what runs.\nQuestion it.',accent:'Question it.'}),
+    lines('Description','A native workbench for processes, system resources and their evidence.',x,y+226+heading*2,w-40,98,26,{color:'muted'}),
+    ...badges(x,y+338+heading*2,w),
+    mono('Status','OPEN SOURCE  /  NO TELEMETRY',x,y+402+heading*2,w,13,'muted'),
+  ];
+}
+const presets = {
+  featuregrid: [1800,760,() => [
+    ...identity(10,85,560).map(item=>({...item,x:Math.max(item.x,10)})),
+    mono('Workbench marker','THE WORKBENCH  /  EXAMPLE DATA',602,91,830,15),
+    windowLayer(600,132,865,'performance',{name:'Official Workbench'}),
+    lines('Feature section title','Read the system.',1494,88,296,40,32,{weight:700}),
+    mono('Feature section caption','FOUR NATIVE WORKSPACES',1495,135,295,12,'muted'),
+    ...features.map((_,i)=>feature(i,1493,174+i*128,297)),
+  ]],
+  wide: [1800,650,() => [...identity(43,34,620),mono('Model caption','PERFORMANCE  /  EXAMPLE DATA',716,22,1000,15),windowLayer(715,54,903,'performance'),signal(1615,522,158,42)]],
+  ultrawide: [2400,600,() => [
+    ...identity(45,11,644,64),mono('Model caption','SYSTEM PERFORMANCE  /  EXAMPLE DATA',757,38,1050,15),windowLayer(755,74,782,'performance'),
+    lines('Feature section title','Inspect what matters.',1596,76,730,60,44,{weight:700}),
+    ...features.map((_,i)=>feature(i,1597+(i%2)*357,170+Math.floor(i/2)*144,337,130)),
+  ]],
+  social: [1280,640,() => [
+    ...identity(27,27,530,60),mono('Workbench caption','EXAMPLE DATA  /  APPS',570,74,680,14),windowLayer(570,111,683,'apps'),
+    signal(574,569,672,35),
+  ]],
+  landscape: [1600,900,() => [
+    ...identity(44,68,548,68),mono('Workbench caption','SYSTEM PERFORMANCE  /  EXAMPLE DATA',627,87,900,14),windowLayer(625,126,927,'performance'),
+    ...features.map((_,i)=>feature(i,43+i*385,749,360,120)),
+  ]],
+  square: [1080,1080,() => [
+    layer('brand',{x:24,y:26,w:800,h:130,size:60}),signal(35,158,1000,34),
+    layer('headline',{name:'Motto',x:33,y:218,w:1010,h:97,size:62,weight:700,text:'Watch what runs. Question it.',accent:'Question it.'}),
+    lines('Description','A native workbench for processes, system resources and their evidence.',37,307,1000,46,24,{color:'muted'}),
+    ...badges(37,374),windowLayer(35,453,1010,'apps'),
+  ]],
+  wordmark: [1400,420,() => [layer('brand',{x:387,y:82,w:650,h:230,size:128}),signal(405,323,550,48)]],
+  blank: [1800,650,() => []],
+};
+function makePreset(name) {
+  const [w,h,make] = presets[name];
+  return {product:'heresia',version:5,w,h,theme:'dark',brandLock:true,transparent:true,custom:{},layers:make(),preset:name};
+}
+
+function inner(l) {
+  switch(l.type) {
+    case 'feature': return featureMarkup(l);
+    case 'platform': return platformMarkup(l);
+    case 'icon': return assetSvg(l.asset,l.id);
+    case 'brand': return `<div class="lockup"><div class="brandline"><div class="brandmark">${assetSvg(state.theme==='light'?'mark-light':'mark-dark',l.id)}</div><span class="brandword">eresia</span></div>${l.edition?`<div class="edition inline-text" data-field="editionText">${esc(l.editionText)}</div>`:''}</div>`;
+    case 'workbench': {
+      const theme=state.theme, clone=workbenchStates[theme]?.[l.screen];
+      return clone?`<div class="official-workbench" data-window-theme="${theme}" style="transform:scale(${l.w/1180})" inert aria-hidden="true"><div class="window-frame">${clone}</div></div>`:'';
+    }
+    case 'signal': {
+      const trace='M0 30H73L80 33L88 27L97 30H172L178 33L185 23L194 40L206 4L218 54L229 18L238 33L248 30H407L413 32L419 26L425 30H560';
+      return `<svg class="signal" viewBox="0 0 560 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="${trace}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".76" vector-effect="non-scaling-stroke"/><path class="trace-head" d="${trace}" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="600"/></svg>`;
+    }
+    case 'line': return '<div class="rule"></div>';
+    case 'badges': return `<div class="tags ${l.mono?'mono':''}">${l.text.split('|').map((t,i)=>`<span class="inline-text" data-field="text" data-index="${i}">${esc(t.trim())}</span>`).join('')}</div>`;
+    default: return textMarkup(l);
+  }
+}
+
+function tokens(){return {...TOKENS[state.theme],...(!state.brandLock?state.custom:{})}}
+function snapshot(){return clone(state)}function push(){history.push(snapshot());if(history.length>60)history.shift();future=[]}function persist(){try{localStorage.setItem('heresia-brand-studio-source-v5',JSON.stringify(state))}catch{}$('undo').disabled=!history.length;$('redo').disabled=!future.length}
+function change(fn,full=true){push();fn();render(full);persist()}function say(t){$('status').textContent=t}
+function assetSvg(name,suffix){const s=(ASSETS[name]||ASSETS['mark-dark']).svg;return s.replace(/\bid="([^"]+)"/g,(_,id)=>`id="${suffix}-${id}"`).replace(/url\(#([^)]+)\)/g,(_,id)=>`url(#${suffix}-${id})`).replace('<svg ','<svg class="asset-svg" ')}
+function textMarkup(l){let s=esc(l.text);if(l.accent){let a=esc(l.accent);s=s.replace(a,`<em class="accent">${a}</em>`)}return `<div data-field="text" class="inline-text text ${l.type==='headline'?'headline':''} ${l.mono?'mono':''}" style="font-weight:${l.weight}">${s}</div>`}
+const partKeys=l=>l.type==='feature'?['icon','title','detail','kicker']:l.type==='platform'?['icon','label']:[];
+const partNames={icon:'Icon',title:'Title',detail:'Description',kicker:'Category',label:'Label'};
+const partField={title:'title',detail:'detail',kicker:'kicker',label:'text'};
+const tokenOptions=['ink','accent','muted','calm','blue','paper','line','panel','warn'];
+function partDefaults(l,k){
+ const pad=17, fs=l.size;
+ const base={x:0,y:0,w:100,h:30,size:fs,weight:500,color:'ink',opacity:100,angle:0,visible:true};
+ if(l.type==='feature'){
+  if(k==='icon')return {...base,x:pad,y:12,w:25,h:25,color:l.color};
+  if(k==='kicker')return {...base,x:Math.max(54,l.w-121),y:17,w:103,h:17,size:11,color:'muted'};
+  if(k==='title')return {...base,x:pad,y:42,w:Math.max(20,l.w-34),h:30,size:fs,weight:700};
+  if(k==='detail')return {...base,x:pad,y:72,w:Math.max(20,l.w-34),h:Math.max(20,l.h-75),size:Math.round(fs*.77),color:'muted'};
+ }
+ if(l.type==='platform'){
+  if(k==='icon')return {...base,x:8,y:Math.max(0,(l.h-18)/2),w:18,h:18,color:'ink'};
+  if(k==='label')return {...base,x:32,y:Math.max(0,(l.h-fs*1.1)/2),w:Math.max(18,l.w-38),h:fs*1.4,size:fs,weight:700};
+ }
+ return base;
+}
+function partData(l,k){return {...partDefaults(l,k),...(l.parts?.[k]||{})}}
+function setPart(l,k,key,value){l.parts??={};l.parts[k]??={};l.parts[k][key]=value}
+function partStyle(p){return `left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;font-size:${p.size}px;font-weight:${p.weight};color:var(--${p.color},var(--ink));opacity:${p.opacity/100};transform:rotate(${p.angle}deg);${p.visible?'':'display:none;'}`}
+function cardStyle(l){return `border-radius:${l.radius}px;border:${l.borderWidth}px solid var(--${l.borderColor});background:${l.surface?'var(--'+l.fillColor+')':'transparent'}`}
+function component(l,k){let p=partData(l,k),field=partField[k],content=k==='icon'?(l.type==='feature'?ico(l.featureIcon):techIcon(l.tech)):esc(l[field]);return `<div class="component component-${k} ${field?'inline-text':''}" data-part="${k}" ${field?'data-field="'+field+'"':''} style="${partStyle(p)}">${content}</div>`}
+function featureMarkup(l){return `<div class="feature-card v5-card ${l.surface?'filled':'outline'}" style="${cardStyle(l)}">${partKeys(l).map(k=>component(l,k)).join('')}</div>`}
+function platformMarkup(l){return `<div class="platform-badge v5-card ${l.surface?'filled':'outline'}" style="${cardStyle(l)}">${partKeys(l).map(k=>component(l,k)).join('')}</div>`}
+
+function makeLayer(l,editor){let d=document.createElement('div');d.className='layer'+(editor&&l.id===selected?' selected':'')+(editor&&l.locked?' locked':'');if(editor){d.dataset.id=l.id; if(l.type==='workbench')d.dataset.workbench='';}Object.assign(d.style,{left:l.x+'px',top:l.y+'px',width:l.w+'px',height:l.h+'px',transform:`rotate(${l.angle}deg)`,opacity:l.opacity/100,fontSize:l.size+'px',color:`var(--${l.color},var(--ink))`});if(!l.visible)d.style.display='none';d.innerHTML=inner(l)+(editor?'<span class="handle"></span>':'');if(editor&&l.id===selected&&partOwner===l.id&&selectedPart)d.querySelector(`[data-part="${selectedPart}"]`)?.classList.add('part-selected');if(!editor){for(const el of d.querySelectorAll('[data-field],[data-part]')){el.removeAttribute('data-field');el.removeAttribute('data-part');el.removeAttribute('data-index');el.classList.remove('inline-text')}}return d}
+function drawArt(editor=true){let a=editor?$('art'):document.createElement('div');a.className='art'+(editor&&$('motion').checked?' is-live':'');a.style.cssText='';a.style.width=state.w+'px';a.style.height=state.h+'px';for(const [k,v] of Object.entries(tokens()))a.style.setProperty('--'+k,v);a.style.setProperty('--canvas-bg',state.transparent?'transparent':tokens().paper);a.innerHTML='';for(const l of state.layers)if(editor||l.visible)a.append(makeLayer(l,editor));return a}
+function fit(){let v=$('viewport'),z=$('zoom').value;scale=z==='fit'?Math.min((v.clientWidth-56)/state.w,(v.clientHeight-56)/state.h,1):+z;scale=Math.max(.04,scale);let a=$('stage'),wrap=$('stagewrap');wrap.style.width=state.w*scale+'px';wrap.style.height=state.h*scale+'px';a.style.width=state.w+'px';a.style.height=state.h+'px';a.style.transform=`scale(${scale})`;a.style.setProperty('--handle',12/scale+'px');$('dimensions').textContent=`${state.w} × ${state.h} px · ${Math.round(scale*100)}% · ${state.transparent?'transparent':state.theme}`}
+function layerList(){let root=$('layers');root.innerHTML='';$('count').textContent=state.layers.length;for(const l of [...state.layers].reverse()){let r=document.createElement('div');r.className='layerrow'+(l.id===selected?' active':'')+(l.visible?'':' off');r.draggable=true;r.dataset.id=l.id;r.innerHTML=`<span class="glyph">${glyph[l.type]}</span><span class="lname">${esc(l.name)}</span><button title="Toggle visibility">${l.visible?'◉':'○'}</button><button title="Toggle position lock">${l.locked?'▣':'□'}</button>`;r.onclick=()=>{selected=l.id;selectedPart=null;partOwner=null;render()};r.children[2].onclick=e=>{e.stopPropagation();change(()=>l.visible=!l.visible)};r.children[3].onclick=e=>{e.stopPropagation();change(()=>l.locked=!l.locked)};r.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id);r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();let id=e.dataTransfer.getData('text/plain'),i=state.layers.findIndex(x=>x.id===id),j=state.layers.findIndex(x=>x.id===l.id);if(i>=0&&i!==j)change(()=>{let x=state.layers.splice(i,1)[0];state.layers.splice(j,0,x);selected=id})};root.append(r)}for(const id of ['up','down','duplicate','delete'])$(id).disabled=!selected}
+function swatches(){let t=tokens();$('swatches').innerHTML=['paper','ink','panel','line','accent','muted','calm','blue'].map(k=>`<div class="swatch" title="${k}: ${esc(t[k])}"><i style="background:${esc(t[k])}"></i><small>${k}</small></div>`).join('');let box=$('custom-theme');box.innerHTML='';if(!state.brandLock){for(let k of ['paper','ink','accent','muted','line','calm','blue']){let label=document.createElement('label');label.textContent=k;let e=document.createElement('input');e.type='color';e.value=t[k].length===4?'#'+t[k].slice(1).split('').map(c=>c+c).join(''):t[k];e.onchange=()=>change(()=>state.custom[k]=e.value);label.append(e);box.append(label)}}}
+function inspector(){let l=state.layers.find(x=>x.id===selected),r=$('inspector');r.innerHTML='';if(!l){r.innerHTML='<p class="muted">Select a layer on the canvas or in the list.</p>';return}let fields=document.createElement('div');fields.className='fields';r.append(fields);function field(label,key,type='number',options=[],full=false){let wrap=document.createElement('label');if(full)wrap.className='full';wrap.textContent=label;let el=document.createElement(type==='select'?'select':type==='textarea'?'textarea':'input');if(type==='select')for(let opt of options){let o=document.createElement('option');o.value=opt;o.textContent=opt;el.append(o)}else if(type!=='textarea')el.type=type;el.value=l[key];if(type==='checkbox')el.checked=l[key];if(type==='number'){el.step='1';if(['w','h','size'].includes(key))el.min='1';if(key==='opacity'){el.min=0;el.max=100}}if(l.locked&&['x','y','w','h','angle'].includes(key))el.disabled=true;if(state.brandLock&&l.type==='brand'&&['color','editionText'].includes(key))el.disabled=true;el.onchange=()=>change(()=>{let v=type==='number'?num(el.value,l[key]):type==='checkbox'?el.checked:el.value;if(key==='opacity')v=clamp(v,0,100);if(key==='radius')v=clamp(v,0,250);if(key==='borderWidth')v=clamp(v,0,20);if(['w','h','size'].includes(key))v=clamp(v,1,4096);l[key]=v;if(l.type==='workbench'){if(key==='h')l.w=Math.round(l.h*1180/760);if(key==='w')l.h=Math.round(l.w*760/1180)}if(l.type==='icon'&&['w','h'].includes(key)){l.w=l.h=v}});wrap.append(el);fields.append(wrap)}field('Layer name','name','text',[],true);field('X','x');field('Y','y');field('Width','w');field('Height','h');field('Rotation °','angle');field('Opacity %','opacity');if(['text','headline','badges','brand'].includes(l.type)){field('Font size','size');field('Color token','color','select',['ink','accent','muted','calm','blue','paper','line']);if(l.type!=='brand'){field('Weight','weight','select',['300','400','500','600','700']);field('Monospace','mono','checkbox');field('Text','text','textarea',[],true);if(l.type!=='badges')field('Accent phrase','accent','text',[],true)}else field('Edition label','edition','checkbox',[],true)}if(l.type==='workbench'){field('Screen','screen','select',screenNames,true);let p=document.createElement('p');p.className='muted';p.textContent='Rendered HTML from the official Workbench demo, at the native 1180:760 ratio.';fields.append(p);p.style.gridColumn='1/-1'}if(l.type==='icon'){field('Original asset','asset','select',Object.keys(ASSETS),true);let b=document.createElement('button');b.className='full';b.textContent='Download original SVG';b.onclick=()=>download(ASSETS[l.asset].svg,l.asset+'.svg','image/svg+xml');fields.append(b);let p=document.createElement('p');p.className='muted full';p.textContent='Exact SVG from the canonical artwork directory';p.style.overflowWrap='anywhere';fields.append(p)}if(l.type==='feature'){field('Title','title','text',[],true);field('Description','detail','textarea',[],true);field('Category','kicker','text',[],true);field('Feature icon','featureIcon','select',featureIcons,true);field('Icon color','color','select',['ink','accent','muted','calm','blue','line']);field('Title size','size');field('Card fill','surface','checkbox',[],true)}if(l.type==='platform'){field('Label','text','text',[],true);field('Technology icon','tech','select',techNames,true);field('Font size','size');field('Badge fill','surface','checkbox',[],true)}if(partKeys(l).length){field('Corner radius','radius');field('Border width','borderWidth');field('Border token','borderColor','select',tokenOptions);field('Fill token','fillColor','select',tokenOptions);renderPartInspector(l,r)}if(l.type==='brand'&&l.edition){field('Edition text','editionText','text',[],true)}if(['signal','line'].includes(l.type))field('Color token','color','select',['ink','accent','muted','calm','blue','line']);}
+function renderPartInspector(l,r){
+ const keys=partKeys(l), box=document.createElement('div');box.className='part-fields';r.append(box);box.innerHTML='<h3>Card elements</h3>';
+ const tabs=document.createElement('div');tabs.className='part-select';box.append(tabs);
+ for(const k of keys){let b=document.createElement('button');b.type='button';b.textContent=partNames[k];b.className=partOwner===l.id&&selectedPart===k?'active':'';b.onclick=()=>{selectedPart=k;partOwner=l.id;paintSelection();inspector()};tabs.append(b)}
+ if(partOwner!==l.id||!keys.includes(selectedPart)){let p=document.createElement('p');p.className='muted';p.textContent='Click a part on the canvas or choose one here. Drag it independently; double-click text to edit.';box.append(p);return}
+ const k=selectedPart,p=partData(l,k),fields=document.createElement('div');fields.className='fields';box.append(fields);
+ function f(label,key,type='number',opts=[],full=false){let wrap=document.createElement('label');wrap.textContent=label;if(full)wrap.className='full';let el=document.createElement(type==='select'?'select':type==='textarea'?'textarea':'input');el.dataset.partProperty=key;if(type==='select'){for(const opt of opts){let o=document.createElement('option');o.value=opt;o.textContent=opt;el.append(o)}}else if(type!=='textarea')el.type=type;let value=key==='content'?l[partField[k]]:key==='iconName'?l[l.type==='feature'?'featureIcon':'tech']:p[key];el.value=value;if(type==='checkbox')el.checked=!!value;if(type==='number'){el.step='1';if(['w','h','size'].includes(key))el.min=1;if(key==='opacity'){el.min=0;el.max=100}}el.disabled=l.locked;el.onchange=()=>change(()=>{let v=type==='number'?num(el.value,p[key]):type==='checkbox'?el.checked:el.value;if(['w','h','size'].includes(key))v=clamp(v,1,4096);if(key==='opacity')v=clamp(v,0,100);if(key==='content')l[partField[k]]=String(v).slice(0,4000);else if(key==='iconName')l[l.type==='feature'?'featureIcon':'tech']=v;else{setPart(l,k,key,v);if(k==='icon'&&['w','h'].includes(key)){setPart(l,k,'w',v);setPart(l,k,'h',v)}}});wrap.append(el);fields.append(wrap)}
+ if(k==='icon')f('Icon','iconName','select',l.type==='feature'?featureIcons:techNames,true);else f('Text','content',k==='detail'?'textarea':'text',[],true);
+ f('Part X','x');f('Part Y','y');f('Width','w');f('Height','h');if(k!=='icon'){f('Font size','size');f('Weight','weight','select',['300','400','500','600','700'])}f('Rotation','angle');f('Opacity %','opacity');f('Color','color','select',tokenOptions);f('Visible','visible','checkbox');let reset=document.createElement('button');reset.className='full';reset.textContent='Reset this element';reset.disabled=l.locked;reset.onclick=()=>change(()=>{delete l.parts[k]});fields.append(reset);
+}
+function paintSelection(){for(const el of $('art').querySelectorAll('.layer')){let active=el.dataset.id===selected;el.classList.toggle('selected',active);for(const part of el.querySelectorAll('[data-part]'))part.classList.toggle('part-selected',active&&partOwner===selected&&part.dataset.part===selectedPart)}for(const r of $('layers').children)r.classList.toggle('active',r.dataset.id===selected);for(const id of ['up','down','duplicate','delete'])$(id).disabled=!selected}
+function render(full=true){if(!selected||partOwner!==selected){selectedPart=null;partOwner=null}drawArt();fit();if(full){$('cw').value=state.w;$('ch').value=state.h;$('theme').value=state.theme;$('transparent').checked=state.transparent;$('brandlock').checked=state.brandLock;$('preset').value=state.preset||'featuregrid';layerList();swatches();inspector()}}
+function add(type,extra={}){let o={x:Math.round(state.w*.08),y:Math.round(state.h*.12)};if(type==='workbench'){o.w=Math.round(state.w*.46);o.h=Math.round(o.w*760/1180);o.color='blue'}if(type==='icon'){o.w=o.h=140}if(type==='brand'){o.w=500;o.h=130;o.size=44}if(type==='signal'){o.w=500;o.h=50;o.color='calm';o.opacity=70}if(type==='badges'){o.w=800;o.text='BUILT IN RUST | APACHE-2.0';o.size=14;o.mono=true}if(type==='feature'){o.w=320;o.h=153;o.size=24;o.color='accent'}if(type==='platform'){o.w=184;o.h=52;o.size=16;o.text='Rust core'}if(type==='line'){o.w=500;o.h=6;o.color='line'}change(()=>{let l=layer(type,{...o,...extra});state.layers.push(l);selected=l.id})}
+function endInline(commit=true){if(!editing)return;let ed=editing;editing=null;let el=ed.el,l=state.layers.find(x=>x.id===ed.id),text=el.innerText.replace(/\r/g,'').replace(/\n$/,'');el.removeAttribute('contenteditable');el.classList.remove('inline-editing');if(commit&&l){let old=ed.index!=null?l.text.split('|')[ed.index]?.trim():l[ed.field];if(text!==old){push();if(ed.index!=null){let a=l.text.split('|');a[ed.index]=text.replace(/\|/g,' / ');l.text=a.join(' | ')}else{if(ed.field==='text'&&l.accent&&l.text.split('\n').at(-1)===l.accent)l.accent=text.split('\n').at(-1);l[ed.field]=text.slice(0,4000)}}}render();persist();say(commit?'Inline edit saved.':'Edit cancelled.')}
+function beginInline(el,l){if(l.locked||l.type==='brand'&&state.brandLock){say('Protected layer: unlock it to edit.');return}if(editing)return;const field=el.dataset.field,index=el.dataset.index!=null?Number(el.dataset.index):null;if(!field)return;editing={id:l.id,el,field,index};el.textContent=index!=null?l.text.split('|')[index]?.trim():l[field];el.contentEditable='plaintext-only';el.spellcheck=false;el.classList.add('inline-editing');el.focus();const range=document.createRange();range.selectNodeContents(el);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);el.addEventListener('blur',()=>{if(editing?.el===el)endInline(true)},{once:true});say('Editing text — click outside or Ctrl+Enter to save; Esc to cancel.');}
+$('stage').addEventListener('dblclick',e=>{let el=e.target.closest('[data-field]'),d=e.target.closest('.layer');if(!el||!d)return;let l=state.layers.find(x=>x.id===d.dataset.id);if(l){e.preventDefault();beginInline(el,l)}});
+$('stage').addEventListener('pointerdown',e=>{if(e.button!==0)return;if(editing){if(editing.el.contains(e.target))return;endInline(true);return}let d=e.target.closest('.layer');if(!d){selected=null;selectedPart=null;partOwner=null;paintSelection();inspector();return}let l=state.layers.find(x=>x.id===d.dataset.id);if(!l)return;selected=l.id;let item=e.target.closest('[data-part]'),resize=e.target.classList.contains('handle');selectedPart=!e.shiftKey&&!resize&&item?item.dataset.part:null;partOwner=selectedPart?l.id:null;paintSelection();inspector();if(l.locked)return;gesture={id:l.id,part:selectedPart,resize,startX:e.clientX,startY:e.clientY,orig:clone(l),partOrig:selectedPart?partData(l,selectedPart):null,moved:false,pointer:e.pointerId};});
+window.addEventListener('pointermove',e=>{if(!gesture||gesture.pointer!==e.pointerId)return;let l=state.layers.find(x=>x.id===gesture.id),g=gesture;if(!l)return;let dx=(e.clientX-g.startX)/scale,dy=(e.clientY-g.startY)/scale;if(!g.moved&&Math.hypot(e.clientX-g.startX,e.clientY-g.startY)>4){push();g.moved=true;try{$('stage').setPointerCapture(e.pointerId)}catch{}}if(!g.moved)return;e.preventDefault();if(g.part){let a=-g.orig.angle*Math.PI/180,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);setPart(l,g.part,'x',Math.round(g.partOrig.x+rx));setPart(l,g.part,'y',Math.round(g.partOrig.y+ry))}else if(g.resize){let a=-g.orig.angle*Math.PI/180,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);l.w=Math.max(10,Math.round(g.orig.w+rx));l.h=Math.max(10,Math.round(g.orig.h+ry));if(l.type==='workbench')l.h=Math.round(l.w*760/1180);if(l.type==='icon')l.h=l.w;if(l.type==='brand')l.size=Math.max(10,Math.round(g.orig.size*l.w/g.orig.w))}else{l.x=Math.round(g.orig.x+dx);l.y=Math.round(g.orig.y+dy)}render(false)});
+function endGesture(e){if(!gesture||gesture.pointer!==e.pointerId)return;let moved=gesture.moved;gesture=null;if(moved){render();persist();say('Position saved.')}}window.addEventListener('pointerup',endGesture);window.addEventListener('pointercancel',endGesture);
+$('stage').addEventListener('keydown',e=>{if(!editing)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();endInline(false)}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||['title','kicker','editionText'].includes(editing.field)||editing.el.dataset.part==='label'||editing.index!=null)){e.preventDefault();e.stopPropagation();endInline(true)}});
+$('up').onclick=()=>{let i=state.layers.findIndex(l=>l.id===selected);if(i>=0&&i<state.layers.length-1)change(()=>[state.layers[i],state.layers[i+1]]=[state.layers[i+1],state.layers[i]])};$('down').onclick=()=>{let i=state.layers.findIndex(l=>l.id===selected);if(i>0)change(()=>[state.layers[i],state.layers[i-1]]=[state.layers[i-1],state.layers[i]])};$('duplicate').onclick=()=>{let l=state.layers.find(x=>x.id===selected);if(l)change(()=>{let n={...clone(l),id:uid(),name:l.name+' copy',x:l.x+20,y:l.y+20};state.layers.push(n);selected=n.id})};$('delete').onclick=()=>{if(selected)change(()=>{state.layers=state.layers.filter(x=>x.id!==selected);selected=null})};$('add').onclick=()=>add($('addtype').value);$('preset').onchange=()=>change(()=>{state=makePreset($('preset').value);selected=null});$('new').onclick=()=>change(()=>{state=makePreset('featuregrid');selected=null});for(let [id,k] of [['cw','w'],['ch','h']])$(id).onchange=()=>change(()=>{state[k]=clamp(Math.round(num($(id).value,state[k])),200,4096)});$('theme').onchange=()=>change(()=>{state.theme=$('theme').value;state.custom={};$('preview').value=state.theme;updatePreview()});$('brandlock').onchange=()=>change(()=>{state.brandLock=$('brandlock').checked;if(state.brandLock){state.custom={};state.layers.filter(l=>l.type==='brand').forEach(l=>{l.color='ink';l.editionText='THE PROCESS WORKBENCH'})}});$('transparent').onchange=()=>change(()=>state.transparent=$('transparent').checked);$('zoom').onchange=fit;$('guides').onchange=()=>$('guide-lines').style.display=$('guides').checked?'block':'none';function updatePreview(){$('stagewrap').className='stage-wrap '+$('preview').value}$('preview').onchange=updatePreview;function undo(){if(history.length){future.push(snapshot());state=history.pop();selected=null;render();persist()}}function redo(){if(future.length){history.push(snapshot());state=future.pop();selected=null;render();persist()}}$('undo').onclick=undo;$('redo').onclick=redo;document.addEventListener('keydown',e=>{if(editing||document.activeElement?.isContentEditable)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('save').click();return}if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}let l=state.layers.find(x=>x.id===selected);if(e.key==='Delete'){if(l&&selectedPart&&partOwner===l.id&&!l.locked)change(()=>setPart(l,selectedPart,'visible',false));else $('delete').click();return}if(l&&!l.locked&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();let d=e.shiftKey?10:1;change(()=>{let dx=e.key==='ArrowLeft'?-d:e.key==='ArrowRight'?d:0,dy=e.key==='ArrowUp'?-d:e.key==='ArrowDown'?d:0;if(selectedPart&&partOwner===l.id){let p=partData(l,selectedPart);setPart(l,selectedPart,'x',p.x+dx);setPart(l,selectedPart,'y',p.y+dy)}else{l.x+=dx;l.y+=dy}})}});
+function download(data,name,type){let url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function validate(v){if(!v||v.version!==5 || v.product!=='heresia'||!Array.isArray(v.layers)||v.layers.length>100)throw Error('Invalid Heresia V5 project');let result={...makePreset('blank'),w:clamp(Math.round(num(v.w,1800)),200,4096),h:clamp(Math.round(num(v.h,760)),200,4096),theme:v.theme==='light'?'light':'dark',transparent:v.transparent!==false,brandLock:v.brandLock!==false,custom:{},preset:['featuregrid','wide','ultrawide','social','landscape','square','wordmark','blank'].includes(v.preset)?v.preset:'wide'};for(let [k,c] of Object.entries(v.custom||{}))if(Object.hasOwn(TOKENS.dark,k)&&/^#[0-9a-f]{6}$/i.test(c))result.custom[k]=c;result.layers=v.layers.filter(l=>l&&layerTypes.includes(l.type)).map(l=>{let n=layer(l.type);for(let k of ['name','text','accent','title','detail','kicker','editionText'])n[k]=String(l[k]??n[k]).slice(0,4000);for(let k of ['x','y','w','h','angle','opacity','size','weight'])n[k]=clamp(num(l[k],n[k]),['w','h','size','weight'].includes(k)?1:k==='opacity'?0:-8192,k==='opacity'?100:k==='weight'?700:8192);for(let k of ['visible','locked','mono','edition','surface'])n[k]=typeof l[k]==='boolean'?l[k]:n[k];if(Object.hasOwn(TOKENS.dark,l.color))n.color=l.color;if(Object.hasOwn(ASSETS,l.asset))n.asset=l.asset;if(featureIcons.includes(l.featureIcon))n.featureIcon=l.featureIcon;if(techNames.includes(l.tech))n.tech=l.tech;if(screenNames.includes(l.screen))n.screen=l.screen;for(const key of ['radius','borderWidth'])n[key]=clamp(num(l[key],n[key]),0,key==='radius'?250:20);for(const key of ['borderColor','fillColor'])if(tokenOptions.includes(l[key]))n[key]=l[key];n.parts={};for(const k of partKeys(n)){let source=l.parts?.[k];if(!source||typeof source!=='object')continue;let p={};for(const key of ['x','y','w','h','size','weight','opacity','angle'])if(typeof source[key]==='number'&&Number.isFinite(source[key]))p[key]=clamp(source[key],['w','h','size','weight'].includes(key)?1:key==='opacity'?0:-8192,key==='opacity'?100:key==='weight'?700:8192);if(tokenOptions.includes(source.color))p.color=source.color;if(typeof source.visible==='boolean')p.visible=source.visible;n.parts[k]=p}if(n.type==='brand'&&result.brandLock){n.color='ink';n.editionText='THE PROCESS WORKBENCH';}if(n.type==='workbench')n.h=Math.round(n.w*760/1180);if(n.type==='icon')n.h=n.w;if(typeof l.id==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(l.id))n.id=l.id;return n});let used=new Set();for(let n of result.layers){if(used.has(n.id))n.id=uid();used.add(n.id)}return result}
+$('save').onclick=()=>{if(editing)endInline(true);let saved=false;checkpoint=clone(state);try{localStorage.setItem('heresia-brand-studio-checkpoint-v5',JSON.stringify(checkpoint));saved=true}catch{}download(JSON.stringify(state,null,2),'heresia-brand-schema-v5.json','application/json');say(saved?'Current schema saved locally and downloaded.':'Current schema downloaded; restore is available this session.')};$('restore-schema').onclick=()=>{try{let raw=checkpoint;try{if(!raw)raw=JSON.parse(localStorage.getItem('heresia-brand-studio-checkpoint-v5'))}catch{}if(!raw){say('No saved checkpoint yet. Save current schema first.');return}let v=validate(raw);change(()=>{state=v;selected=null});say('Saved schema restored.')}catch(e){say('Restore unavailable: '+e.message)}};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let file=$('file').files[0];if(!file)return;if(file.size>1024*1024)throw Error('Project exceeds 1 MiB');let v=validate(JSON.parse(await file.text()));change(()=>{state=v;selected=null});say('Project loaded.')}catch(e){say('Could not load: '+e.message)}finally{$('file').value=''}};
+function exportHTML(){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heresia brand composition</title><style>html,body{margin:0;background:transparent}'+artStyles()+'</style></head><body>'+drawArt(false).outerHTML+'</body></html>'} $('export-html').onclick=()=>{download(exportHTML(),'heresia-composition.html','text/html;charset=utf-8');say('HTML exported — no editor controls, no raster images.')};$('export-studio').onclick=()=>{if(editing)endInline(true);let doc=document.documentElement.cloneNode(true);doc.querySelector('#demo-renderer')?.remove();doc.querySelector('#art').innerHTML='';doc.querySelector('#inspector').innerHTML='';doc.querySelector('#layers').innerHTML='';doc.querySelector('#assets').innerHTML='';doc.querySelector('#ui-mark').innerHTML='';doc.querySelector('#project-data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');download('<!doctype html>'+doc.outerHTML,'heresia-brand-studio-custom.html','text/html;charset=utf-8');say('Editor saved with current project.')};
+
+const artStyles = () => $('art-css').textContent + '\n' + $('demo-css').textContent;
+
+// Render the original website model in an opaque-origin, script-only frame, then keep its DOM for the artboard.
+// The staged editor is an offline HTML download; this source has no network access, iframe navigation, or personal data.
+function captureWorkbench() {
+  const model=JSON.parse($('workbench-source').textContent);
+  const frame=document.createElement('iframe');
+  frame.id='demo-renderer';
+  frame.setAttribute('sandbox','allow-scripts');
+  frame.setAttribute('aria-hidden','true');
+  frame.tabIndex=-1;
+  const endScript='</scr'+'ipt>';
+  const html='<!doctype html><html data-theme="dark"><meta charset="utf-8">'+
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; font-src data:">'+
+    '<style>html,body{margin:0}'+artStyles()+'</style><body><div class="official-workbench" data-window-theme="dark"><div class="window-frame">'+
+    model.markup+'</div></div><script>'+$('workbench-capture').textContent+endScript;
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>finish(Error('The official model did not finish rendering.')),10000);
+    function finish(error,screens) {
+      clearTimeout(timer);window.removeEventListener('message',receive);frame.remove();
+      if(error) reject(error); else resolve(screens);
+    }
+    function receive({source,data}) {
+      if(source!==frame.contentWindow) return;
+      if(typeof data?.brandError==='string'){finish(Error(data.brandError));return;}
+      if(!data?.brandWorkbench) return;
+      const screens=data.brandWorkbench;
+      if(!['dark','light'].every(theme=>screenNames.every(name=>typeof screens[theme]?.[name]==='string'&&screens[theme][name].includes('data-appwin')))) {
+        finish(Error('Official Workbench states were incomplete.'));return;
+      }
+      finish(null,screens);
+    }
+    window.addEventListener('message',receive);
+    frame.src='data:text/html;charset=utf-8,'+encodeURIComponent(html);
+    document.body.append(frame);
+  });
+}
+
+const modelReady=captureWorkbench().then(screens=>{workbenchStates=screens;render(false);return true;}).catch(error=>{
+  say(error.message);return false;
+});
+$('motion').onchange=()=>drawArt();
+$('export-png').onclick=async()=>{
+  const button=$('export-png');button.disabled=true;
+  try {
+    if(editing)endInline(true);
+    if(!(await modelReady))throw Error('Workbench source was unavailable.');
+    await document.fonts.ready;
+    const width=state.w,height=state.h,transparent=state.transparent;
+    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('width',width);svg.setAttribute('height',height);
+    const composite=document.createElementNS(ns,'foreignObject');
+    composite.setAttribute('width',width);composite.setAttribute('height',height);
+    const contents=document.createElement('div'),css=document.createElement('style');
+    css.textContent=artStyles();contents.append(css,drawArt(false));composite.append(contents);svg.append(composite);
+    const art=new Image();
+    art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    await art.decode();
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    canvas.getContext('2d').drawImage(art,0,0);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw Error('Canvas could not encode the image.');
+    download(blob,'hero.png');
+    say(`hero.png · ${width} × ${height} · ${transparent?'transparent':'with canvas fill'}`);
+  } catch(error) {say('PNG export failed: '+error.message);}
+  finally {button.disabled=false;}
+};
+const exportHTMLClick=$('export-html').onclick;
+$('export-html').onclick=async()=>{
+  if(editing)endInline(true);
+  if(await modelReady)exportHTMLClick();
+};
+const bundled=JSON.parse($('project-data').textContent);
+try {state=validate(bundled??JSON.parse(localStorage.getItem('heresia-brand-studio-source-v5')));}
+catch {state=makePreset('featuregrid');}
+$('ui-mark').innerHTML=assetSvg('mark-dark','ui');
+for(const name of Object.keys(ASSETS)) {
+  const button=document.createElement('button');button.className='assetbtn';button.type='button';
+  button.innerHTML=assetSvg(name,'asset-'+name)+`<small>${esc(name)}</small>`;
+  button.onclick=()=>add('icon',{asset:name,name});$('assets').append(button);
+}
+$('preview').value=state.theme;updatePreview();new ResizeObserver(fit).observe($('viewport'));render();persist();
+modelReady.then(ready=>{if(ready){$('export-png').disabled=false;say('Ready · transparent export by default. Choose a layer or double-click its text.');}});
+
+</script>
+</body>
+</html>

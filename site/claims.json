@@ -1,0 +1,1905 @@
+{
+  "about": "Every factual claim the pages make, with the repository file it comes from and a verbatim quotation that must still be in that file. `python3 site/build.py --claims` checks all of them; a missing quotation means the source changed and the page needs a second look. Quotations are compared with markdown asterisks and backticks removed and whitespace collapsed.",
+  "claims": [
+    {
+      "id": "identity-tagline",
+      "page": "index.html",
+      "claim": "The tagline, Watch what runs. Question it., and the one-line description are the application's own.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about.rs",
+          "quote": "const TAGLINE: &str = \"Watch what runs. Question it.\";"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about.rs",
+          "quote": "\"Heresia monitors processes and system resources and helps you investigate what is running.\""
+        }
+      ]
+    },
+    {
+      "id": "product-kind",
+      "page": "index.html",
+      "claim": "A native task manager / resource monitor for Linux, Windows and macOS, written in Rust, drawn with Freya and Skia.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "A native desktop resource and process monitor, software diagnostic tool and investigation workbench for Linux, Windows and macOS. Rust 2024; Freya/Skia desktop"
+        },
+        {
+          "file": "docs/README.md",
+          "quote": "a desktop task manager with isolated extensions"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "GPU-first desktop resource monitor and process investigation workbench. Rust 2024, Freya and Skia"
+        }
+      ]
+    },
+    {
+      "id": "development-status",
+      "page": "index.html, install.html",
+      "claim": "Heresia is an unpublished development prerelease, version 0.1.0, built from source; builds are identified by commit and artifact digest.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "A private, unpublished development prerelease; every component is version 0.1.0."
+        },
+        {
+          "file": "docs/development.md",
+          "quote": "a build is identified by its commit and artifact digest"
+        },
+        {
+          "file": "Cargo.toml",
+          "quote": "version = \"0.1.0\""
+        }
+      ]
+    },
+    {
+      "id": "license-apache",
+      "page": "index.html, licenses.html",
+      "claim": "Heresia is Apache-2.0 free software.",
+      "sources": [
+        {
+          "file": "Cargo.toml",
+          "quote": "license = \"Apache-2.0\""
+        },
+        {
+          "file": "NOTICE",
+          "quote": "Apache License 2.0, section 4(d)"
+        },
+        {
+          "file": "LICENSE",
+          "quote": "Apache License"
+        }
+      ]
+    },
+    {
+      "id": "no-telemetry-readonly",
+      "page": "index.html, privacy.html, install.html",
+      "claim": "Monitoring is read-only and never uploads files. An approved extension needs separate confirmation to upload an executable. No extension is bundled.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Monitoring is read-only."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "The application does not elevate privileges, install drivers, send telemetry or run an extension the user has not approved. Monitoring never uploads files. An approved extension can request a separate, single-use executable upload after explicit confirmation. No extension is bundled"
+        }
+      ]
+    },
+    {
+      "id": "no-root",
+      "page": "index.html, install.html",
+      "claim": "No administrator or root access is needed for normal monitoring; some OS process fields may be inaccessible.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "No administrator/root access is needed for normal monitoring. Some OS process fields may be inaccessible."
+        }
+      ]
+    },
+    {
+      "id": "unavailable-not-zero",
+      "page": "index.html, privacy.html",
+      "claim": "Data unavailable because of platform or permissions is not reported as an observation; missing OS fields are not evidence of zero activity.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Data unavailable because of platform or permissions is not reported as an observation."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Missing OS fields can be inaccessible; this is not evidence of zero activity."
+        }
+      ]
+    },
+    {
+      "id": "actions-confirm",
+      "page": "index.html, install.html",
+      "claim": "Process, extension and container actions go through one confirmation shell; destructive actions are never the default.",
+      "sources": [
+        {
+          "file": ".github/CHANGELOG.md",
+          "quote": "One accessible confirmation shell over the current view for process, extension and container actions, each keeping its own checks; destructive actions are never the default."
+        }
+      ]
+    },
+    {
+      "id": "extensions-start-with-nothing",
+      "page": "index.html, extensions.html",
+      "claim": "No extension is bundled; the application starts complete without any; installing grants nothing and starts nothing.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "No extension is bundled"
+        },
+        {
+          "file": "AGENTS.md",
+          "quote": "Aplicația pornește fără niciun plugin instalat."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Installing never grants access or starts a worker."
+        }
+      ]
+    },
+    {
+      "id": "apps-grouping",
+      "page": "index.html#apps",
+      "claim": "Apps lists active registered desktop applications, tray-only ones included; in tree view each is a named row above its process trees; a UI process and a daemon can be siblings; an OS child stays under its real parent.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Apps lists active registered desktop applications, including tray-only applications, not every installed program."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "In tree view each application occupies its own named row above its associated process trees."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "A UI process and a separate daemon can appear as siblings when desktop registration or a live application scope ties both to the same application. An OS child remains beneath its real parent."
+        }
+      ]
+    },
+    {
+      "id": "apps-linux-identities",
+      "page": "index.html#apps",
+      "claim": "On Linux identities come from desktop entries matched to executable paths or launch scopes; an unreliable association is not guessed.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "On Linux, registered identities come from desktop entries matched to executable paths or launch scopes. A process that cannot be associated reliably is not guessed into another application's tree."
+        }
+      ]
+    },
+    {
+      "id": "apps-sums",
+      "page": "index.html#apps",
+      "claim": "An application's row sums CPU and GPU of its distinct live members even when collapsed or filtered out; a + marks missing per-process readings.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "an application's root row shows the CPU/GPU sum of its distinct live members, even when descendants are collapsed or filtered out"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "A + after a GPU total marks missing per-process readings"
+        }
+      ]
+    },
+    {
+      "id": "apps-unknown-memory",
+      "page": "index.html#apps",
+      "claim": "Unreadable process memory is shown as unknown instead of 0.",
+      "sources": [
+        {
+          "file": ".github/CHANGELOG.md",
+          "quote": "Unreadable process memory is shown as unknown instead of 0, sorts after measured values and marks partial application totals."
+        }
+      ]
+    },
+    {
+      "id": "process-identity",
+      "page": "index.html#apps",
+      "claim": "A process is identified by PID plus start time; PID reuse is reported rather than attaching stale metadata.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Process identity is PID plus start time."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "process disappearance or PID reuse is reported rather than attaching stale metadata."
+        },
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "termination must not act on a reused PID"
+        }
+      ]
+    },
+    {
+      "id": "apps-quick-view",
+      "page": "index.html#apps",
+      "claim": "Double-clicking a process, Enter or Properties (last in its right-click menu) opens one Properties panel, centred or docked on the right; Overview holds resources, command line, facts, subprocesses and actions, and Modules, Threads and Handles load only while they are open.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Double-clicking a process, pressing **Enter** on it or choosing **Properties** (the last entry of its right-click menu) opens one panel for it, centred over the window or docked as a resizable pane on the right"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "**Overview** holds the process's resources, command line, facts, subprocesses and lifecycle actions; **Modules**, **Threads**, **Handles** and any extension tabs read their listing only while they are open."
+        }
+      ]
+    },
+    {
+      "id": "search-keyboard",
+      "page": "index.html#apps, install.html",
+      "claim": "Ctrl+F opens Search, Escape clears it; typing a name with Search closed jumps to the match in Apps.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Open **Search** with its button or **Ctrl+F**."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "**Escape** clears it."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "In Apps, typing with Search closed jumps to a matching name without filtering the table."
+        }
+      ]
+    },
+    {
+      "id": "perf-history",
+      "page": "index.html#performance",
+      "claim": "Performance keeps timestamped one-minute histories with explicit gaps for unavailable measurements.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Performance keeps timestamped one-minute histories across workspaces, with explicit gaps for unavailable measurements."
+        }
+      ]
+    },
+    {
+      "id": "perf-linux-sources",
+      "page": "index.html#performance",
+      "claim": "On Linux: CPU frequency and temperature, RAPL package power when readable, cache and topology, physical disk activity, network rates, hwmon sensors and DRM GPU utilization, clocks, power, VRAM and shared memory.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Linux devices include CPU frequency/temperature, RAPL package power when readable, cache/topology metadata, physical disk activity, network rates, hwmon sensors and DRM GPU utilization/clocks/power/VRAM/shared memory."
+        }
+      ]
+    },
+    {
+      "id": "perf-unavailable",
+      "page": "index.html#performance",
+      "claim": "Inaccessible counters remain unavailable; other platforms do not get fabricated GPU readings.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "inaccessible counters remain unavailable."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Other platforms retain supported CPU/memory/network/volume data without fabricated GPU readings."
+        }
+      ]
+    },
+    {
+      "id": "perf-quick-graphs",
+      "page": "index.html#performance",
+      "claim": "Quick graphs pin any exposed metric, with automatic units or MiB/GiB; sensors sit with their physical device; different-unit series have labelled axes.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Quick graphs can select any exposed metric; byte values use automatic units or explicit MiB/GiB. Sensors are attached to their physical device where the OS exposes ownership. Different-unit series have separate labeled axes."
+        }
+      ]
+    },
+    {
+      "id": "perf-gpu-honest",
+      "page": "index.html#performance",
+      "claim": "Per-process GPU % is the busiest engine; GPU memory counts resident video and system-backed buffers; shared buffers can overlap.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "GPU % is the busiest engine, not whole-device utilization. GPU memory counts resident video and system-backed buffers, not exclusively dedicated VRAM; shared buffers can overlap between processes."
+        }
+      ]
+    },
+    {
+      "id": "devices-panel",
+      "page": "index.html#performance (picture)",
+      "claim": "The Devices panel opens beside any view and keeps the page; choosing a device opens its Performance view.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Opening the panel keeps the current page; selecting a device opens its Performance view."
+        }
+      ]
+    },
+    {
+      "id": "services-scope",
+      "page": "index.html#services",
+      "claim": "Services has the same panel with Overview, Processes and Resources, and supports scope, search and refresh; interruptive controls ask for confirmation; services can be listed on the command line without changing state.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Services have the same panel, with **Overview**, **Processes** and **Resources**, and support scope, search and refresh; interruptive controls ask for confirmation."
+        },
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "Enumerate native services without changing their state."
+        }
+      ]
+    },
+    {
+      "id": "containers-engines",
+      "page": "index.html#services",
+      "claim": "Containers shows Docker and Podman through local sockets or named pipes, discovered automatically or set as Engine socket; filter by engine; resource use and process list.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "The **Containers** workspace shows Docker and Podman through their local sockets or named pipes, discovered automatically or set as **Engine socket** in **Settings → Tables & columns** while Containers is open."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Filter by engine, select a container for resource usage and its process list, or use its context menu."
+        }
+      ]
+    },
+    {
+      "id": "containers-control",
+      "page": "index.html#services",
+      "claim": "Start, stop and restart require confirmation and go to the engine that listed that container; no registry credentials, remote endpoints, image pulls, exec or deletion; shared namespaces are labelled.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Start, stop and restart require confirmation and are sent to the engine that listed that full container ID."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "No registry credentials, remote endpoints, image pulls, exec or deletion are used. Shared PID and network namespaces are labelled."
+        }
+      ]
+    },
+    {
+      "id": "containers-builtin",
+      "page": "index.html#services",
+      "claim": "Containers is built in and needs no plugin.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "**Containers** is a built-in workspace. It does not require enabling a plugin."
+        }
+      ]
+    },
+    {
+      "id": "cmdline-bounded",
+      "page": "index.html#evidence, privacy.html",
+      "claim": "Routine identification reads only the interpreter and first script path; General details reads a command line bounded to 32 KiB / 128 arguments with sensitive values masked.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Routine application identification reads only the interpreter and first script-path argument, never subsequent arguments. Selecting General details explicitly reads a bounded command line (32 KiB / 128 arguments); sensitive option values and private positional arguments are masked before presentation."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Those details are not included in snapshot exports."
+        }
+      ]
+    },
+    {
+      "id": "publisher-provenance",
+      "page": "index.html#evidence, privacy.html",
+      "claim": "Publisher is provenance, not signature verification; missing metadata stays explicit.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Publisher information is provenance, not signature verification; missing metadata remains explicit."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Visible Publisher cells load installed application/package metadata automatically in the background, without selecting a process or reading its command line."
+        }
+      ]
+    },
+    {
+      "id": "inspect-hash",
+      "page": "index.html#evidence, install.html",
+      "claim": "inspect parses a local executable without running or uploading it (up to 64 MiB); hash streams a checksum of any size on request; imports are declarations; W+X and EICAR are evidence, not verdicts.",
+      "sources": [
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "Analyze a local executable without running or uploading it."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "`inspect` parses at most 64 MiB; `hash` streams regular files of any size."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Static imports indicate declarations, not observed API calls. W+X sections and the EICAR test marker are evidence, not malware verdicts."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Hashing occurs on explicit request, not on every monitoring refresh."
+        }
+      ]
+    },
+    {
+      "id": "not-antivirus",
+      "page": "index.html#evidence, index.html#disclaimer",
+      "claim": "Heresia is not an antivirus and makes no clean verdict from missing findings; on-disk bytes are not a scan of live process memory.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "The current workbench is not an antivirus and makes no clean verdict from missing findings."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "On-disk executable bytes are not a scan of live process memory or injected code."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "no verdict from resource usage or imports alone"
+        }
+      ]
+    },
+    {
+      "id": "cli-commands",
+      "page": "index.html#evidence, install.html",
+      "claim": "The command-line commands snapshot, services, inspect, hash, details, performance and benchmark and what they do.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "`snapshot` prints local process data: redirect/share deliberately. Heresia does not transmit this output."
+        },
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "Collect two real samples and emit a local JSON snapshot."
+        },
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "Query the current user's service manager rather than system services."
+        },
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "Stream a local file checksum without the static parser's size limit."
+        },
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "CPU-only Freya layout/projection benchmark; not a GPU or input-latency claim."
+        },
+        {
+          "file": "crates/heresia-app/src/lib.rs",
+          "quote": "Read the same bounded process details used by the integrated inspector."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "`performance` prints a JSON catalog and the shared saved preferences. `--history` collects a fresh CLI history"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "heresia details 1234 --kind general"
+        }
+      ]
+    },
+    {
+      "id": "cli-units",
+      "page": "install.html",
+      "claim": "CPU percentages are normalized to the whole machine; I/O and network values are byte deltas per interval; the first CPU sample is unready.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "CPU percentages are normalized to the whole machine. I/O/network values are byte deltas per collection interval, not bytes/second. The first CPU sample is explicitly unready."
+        }
+      ]
+    },
+    {
+      "id": "cli-no-graphics",
+      "page": "install.html",
+      "claim": "CLI commands do not load the graphics toolkit.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "CLI commands such as `snapshot` and `plugins` do not load the graphics toolkit."
+        }
+      ]
+    },
+    {
+      "id": "ext-placements-home",
+      "page": "index.html#extensions",
+      "claim": "Extensions add workspaces, side panels, process columns, menu entries, inspector tabs, status segments, settings sections and notifications; WebAssembly is preferred.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Extensions can add and control parts of the application: header workspaces, side panels on any view (left or right), process-table columns, process context-menu entries, inspector tabs, status-bar segments, settings sections and notifications."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "WebAssembly module (preferred), native library, or executable."
+        }
+      ]
+    },
+    {
+      "id": "ext-permissions-host-worded",
+      "page": "index.html#extensions, extensions.html",
+      "claim": "Permission labels and prompts are written by the host; a package cannot substitute its own; effective grants are the intersection of saved grants and requested permissions; grants limit host mediation, not OS rights.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "These are the host-authored labels and prompts (`Capability::prompt`); a package cannot substitute its own permission text."
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "Grants limit host mediation, not OS rights."
+        }
+      ]
+    },
+    {
+      "id": "ext-every-call-checked",
+      "page": "index.html#extensions, extensions.html",
+      "claim": "Every contribution, event, command and service call is checked against the user's saved grants, not only the manifest.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Every contribution, event, command and service call is checked against the user's saved grants, not only the manifest."
+        }
+      ]
+    },
+    {
+      "id": "ext-wasm-only-services",
+      "page": "index.html#extensions, extensions.html",
+      "claim": "WASM reaches the outside world only through host services the user granted.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "WASM gets only `receive` and `send` and reaches the outside world exclusively through host services the user granted."
+        }
+      ]
+    },
+    {
+      "id": "ext-neutral-items",
+      "page": "extensions.html",
+      "claim": "Extensions describe pages, tabs, cards, buttons and statuses as toolkit-neutral items; the host checks placements and actions, and the window draws admitted items without knowing specific extensions.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Extensions describe pages, tabs, cards, buttons and statuses with the same toolkit-neutral items whatever their execution method. The host checks placements and actions against the admitted package. The window renders admitted items with native controls."
+        },
+        {
+          "file": "AGENTS.md",
+          "quote": "Core-ul și interfața nu menționează niciun plugin."
+        }
+      ]
+    },
+    {
+      "id": "ext-placement-table",
+      "page": "extensions.html",
+      "claim": "Placements: workspace, side-panel, device-card, process-column, process-menu, inspector-tab, status, settings-section, each needing its matching grant.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `workspace` | Main navigation tab (`plugin:<id>/<item>`), subject to page choice. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `side-panel` | View edge; actual placements are reported by `panel`. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `device-card` | Selectable device card with details in Performance. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `process-column` | Process table heading; values supplied by `set-cells`. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `process-menu` | Process context menu; buttons target the relevant process. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `inspector-tab` | Process inspector, follows `select`. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `status` | Status strip; `views` can restrict visibility. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `settings-section` | The extension's section in Settings → Extensions. |"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "Each placement needs its matching grant."
+        }
+      ]
+    },
+    {
+      "id": "ext-canvas",
+      "page": "extensions.html",
+      "claim": "With hosted-page and canvas grants a workspace can receive local input and viewport events and replace its drawing without code in the UI; a canvas must be declared; shapes are rect, line and circle.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "With `hosted-page` and `canvas` grants, a workspace can render declarative cards and an interactive canvas, receive local input and viewport events, and replace its drawing without loading code into the UI."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "A canvas must be declared in the page's manifest item; consent to a plain page does not authorize a canvas added later."
+        },
+        {
+          "file": "docs/api/module-abi.md",
+          "quote": "`shape` is `rect` (`from,to`, strictly increasing on both axes), `line` (`from,to,width`, width `1..=1000`), or `circle` (`center,radius`, radius `1..=5000`)."
+        }
+      ]
+    },
+    {
+      "id": "ext-app-control",
+      "page": "extensions.html",
+      "claim": "With app-control an extension can replace or hide host elements, move panels and run host commands.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "With the `app-control` capability a plugin can also replace or hide host elements (for example the Devices panel, a process column or a whole view), move panels between views and edges, and run host commands."
+        }
+      ]
+    },
+    {
+      "id": "ext-declarations-grant-nothing",
+      "page": "extensions.html",
+      "claim": "Declarations grant nothing; installation, approval of exact package bytes, grants and enabling are distinct; a workspace needs the user's choice in Settings.",
+      "sources": [
+        {
+          "file": "docs/api/README.md",
+          "quote": "Declarations grant nothing. Installation, approval of the exact package bytes, permission grants, and enabling are distinct. A workspace also needs the user's choice in native Settings."
+        }
+      ]
+    },
+    {
+      "id": "ext-contracts-dev",
+      "page": "extensions.html",
+      "claim": "The contracts are current development contracts, not a stable external SDK.",
+      "sources": [
+        {
+          "file": "docs/api/README.md",
+          "quote": "These are current development contracts, not a stable external SDK."
+        }
+      ]
+    },
+    {
+      "id": "signed-distribution",
+      "page": "store.html, extensions.html#store, install.html#updates-title, privacy.html",
+      "claim": "Configured builds verify the Store and updates; Linux user installations have separate automatic install and restart choices off by default; requests fetch public release data.",
+      "sources": [
+        {
+          "file": "docs/development.md",
+          "quote": "The runtime reads public catalog and release data through heresia-store-fetch, without GitHub credentials."
+        },
+        {
+          "file": "crates/heresia-app/src/config.rs",
+          "quote": "update_automatically: false, restart_after_update: false,"
+        },
+        {
+          "file": "docs/development.md",
+          "quote": "Builds with no pinned public key say that the Store or application updates are not set up."
+        }
+      ]
+    },
+    {
+      "id": "ext-host-provider",
+      "page": "extensions.html",
+      "claim": "The heresia provider exposes http, files, storage and time to every extension; the application has no code specific to one extension; each call needs an exact import.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Host services (`heresia` provider: `http`, `files`, `storage`, `time`) are generic."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "the application has no code specific to one extension."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "`heresia` is the reserved host provider. It exposes methods only, with version `1`."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "Every row requires an exact import."
+        }
+      ]
+    },
+    {
+      "id": "ext-https",
+      "page": "extensions.html",
+      "claim": "HTTPS only, to one to eight exact declared origins without wildcards or IP literals; GET, POST and PUT; no proxy, no redirects.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "Use 1–8 distinct exact HTTPS origins, without paths, queries, fragments, credentials, wildcard hosts, or IP literals."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "accepts `GET`, `POST`, and `PUT` (uppercase)."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "The host makes the request without a proxy and does not follow redirects."
+        }
+      ]
+    },
+    {
+      "id": "ext-secrets",
+      "page": "extensions.html, privacy.html",
+      "claim": "A secret setting lives in the OS credential store; the extension learns only whether it is set and can use it only through a binding; a response echoing it is refused.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "The host sends only a presence boolean in `start` and `settings`"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "The [OS credential store](../../crates/heresia-app/src/secrets.rs) stores secret values (Secret Service on Linux, Credential Manager on Windows)."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "A bound value is never sent to the guest; a response is refused if its UTF-8 body or any returned header contains the bound string."
+        }
+      ]
+    },
+    {
+      "id": "ext-hash",
+      "page": "extensions.html",
+      "claim": "files.sha256 returns the SHA-256 and size, never the bytes; the upload authority is single-use and expires after 120 seconds.",
+      "sources": [
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "The guest receives the lowercase SHA-256 and the file size in bytes, not the bytes of the executable."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "An authorization is single-use, expires after 120 seconds"
+        }
+      ]
+    },
+    {
+      "id": "ext-storage",
+      "page": "extensions.html",
+      "claim": "Private storage: own namespace, JSON values, 512 KiB per value, 8 MiB and 256 keys, revisions for compare-and-set; uninstall removes it.",
+      "sources": [
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "limited to 512 KiB serialized per value, 8 MiB serialized across the namespace, and 256 keys."
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "Successful uninstall removes only that profile's private storage"
+        }
+      ]
+    },
+    {
+      "id": "ext-limits",
+      "page": "extensions.html",
+      "claim": "HTTP allows 2 simultaneous jobs and 30 starts per rolling minute per extension; each job has a 30-second deadline; over a limit the request is refused with a fixed text.",
+      "sources": [
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "Per plugin ID and resource, HTTP permits 2 simultaneous jobs and 30 starts per rolling minute"
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "Each job has a 30-second deadline."
+        },
+        {
+          "file": "AGENTS.md",
+          "quote": "Peste limită, cererea este refuzată cu un text fix care nu dezvăluie dacă resursa există."
+        }
+      ]
+    },
+    {
+      "id": "ext-time",
+      "page": "extensions.html",
+      "claim": "time.sleep accepts 1 ms to one hour; time.now and time.sleep need no capability.",
+      "sources": [
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "`sleep` accepts an integer `ms` in `1..=3_600_000`"
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "`time.now` and `time.sleep` need none."
+        }
+      ]
+    },
+    {
+      "id": "ext-bridge",
+      "page": "extensions.html",
+      "claim": "Extension-to-extension routes need matching declarations and service-bridge on both generations.",
+      "sources": [
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "Both live generations must hold `service-bridge`"
+        }
+      ]
+    },
+    {
+      "id": "ext-window-never-loads",
+      "page": "extensions.html",
+      "claim": "The window never loads guest code; each worker generation has its own supervised transport; permission changes retire the running generation.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "The window never loads guest code; each worker generation has its own supervised transport."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Permission changes retire the running generation before taking effect."
+        }
+      ]
+    },
+    {
+      "id": "ext-wasm-limits",
+      "page": "extensions.html",
+      "claim": "A WASM module can only call receive and send; no WASI or system imports; module 8 MiB, memory 64 MiB, fuel 20,000,000; the canvas worker validates frames.",
+      "sources": [
+        {
+          "file": "docs/api/module-abi.md",
+          "quote": "The only linked host functions are `heresia_v1.receive` and `heresia_v1.send`"
+        },
+        {
+          "file": "docs/api/module-abi.md",
+          "quote": "No WASI or other system imports are linked"
+        },
+        {
+          "file": "docs/api/module-abi.md",
+          "quote": "The interpreter caps modules at 8 MiB, linear memory at 64 MiB"
+        },
+        {
+          "file": "docs/api/module-abi.md",
+          "quote": "Fuel starts at 20,000,000 units"
+        },
+        {
+          "file": "docs/api/module-abi.md",
+          "quote": "the canvas worker also decodes outgoing operations and validates canvas frames before forwarding them."
+        }
+      ]
+    },
+    {
+      "id": "ext-native-sandbox",
+      "page": "extensions.html",
+      "claim": "Installed native code needs Bubblewrap on Linux (read-only package copy, private scratch space, no host home, network or desktop session) or is refused; Windows native sandboxing is not implemented.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Installed executables and native libraries require Linux with Bubblewrap and user namespaces; the application refuses to run them if the sandbox cannot be established. The sandbox mounts a read-only copy of the approved package, with private scratch space and no host home, network or desktop session."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "Windows native-extension sandboxing and package signature policy."
+        }
+      ]
+    },
+    {
+      "id": "ext-hard-guard",
+      "page": "extensions.html",
+      "claim": "Design rule: an extension cannot stop, block, slow or disconnect the application; a failing extension is stopped on its own with a fixed message; what it sends is untrusted.",
+      "sources": [
+        {
+          "file": "AGENTS.md",
+          "quote": "un plugin nu poate opri, bloca, încetini sau deconecta aplicația. Datele venite de la un plugin sunt nesigure"
+        },
+        {
+          "file": "AGENTS.md",
+          "quote": "Un plugin care eșuează este oprit izolat, cu un mesaj fix pentru utilizator."
+        }
+      ]
+    },
+    {
+      "id": "ext-tests-exist",
+      "page": "extensions.html",
+      "claim": "Oversized frames, floods and malformed traffic stop the service without reaching the host queue; the test strategy lists what is tested.",
+      "sources": [
+        {
+          "file": "docs/qa-strategy.md",
+          "quote": "Oversized frames, floods and malformed traffic stop the service without reaching the host queue"
+        }
+      ]
+    },
+    {
+      "id": "ext-digest",
+      "page": "extensions.html",
+      "claim": "Approval is bound to a digest of the whole package; the digest proves integrity, not publisher identity or sandboxing.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Approval for user packages is bound to a digest of the entire package, including resources and scripts."
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "this digest proves integrity, not publisher identity or sandboxing."
+        }
+      ]
+    },
+    {
+      "id": "ext-install-flow",
+      "page": "extensions.html",
+      "claim": "Install local extension…, outside-store notice, Hold to agree for 2.5 seconds, license and notice, Accept TOS; nothing is granted or started.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "In **Settings → Extensions**, choose **Install local extension…** and select the source directory or its manifest. Read the outside-store warning to the end, hold **Hold to agree** for 2.5 seconds, then review the license and notice and select **Accept TOS**."
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "Installation itself starts no worker and grants nothing."
+        }
+      ]
+    },
+    {
+      "id": "ext-review-flow",
+      "page": "extensions.html",
+      "claim": "Settings → Permissions: review the requested access and routes; Save permissions stores the user's choices (an empty set is valid) and does not start the plugin.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Open **Settings → Permissions** and expand the installed plugin to review its requested access and declared API routes. **Save permissions** saves your explicit choices without starting a stopped plugin."
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "An empty set is valid; a missing set is not approval."
+        }
+      ]
+    },
+    {
+      "id": "ext-enable-flow",
+      "page": "extensions.html",
+      "claim": "Enable starts an approved plugin, Disable stops it without removing it, Uninstall stops it, archives the package and removes its private storage.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "In **Settings → Extensions**, **Enable** starts an approved plugin, **Disable** stops it without removing it, and **Uninstall** stops it and archives its package."
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "Uninstall archives the package outside discovery and removes private storage."
+        }
+      ]
+    },
+    {
+      "id": "ext-page-switch",
+      "page": "extensions.html, index.html",
+      "claim": "Each workspace page has its own switch in Settings, off by default; neither the CLI nor the guest can change it.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Each workspace page has its own switch in Settings, off until the user turns it on."
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "CLI `set`, generic `call`, and guest `set-setting` cannot change the choice."
+        }
+      ]
+    },
+    {
+      "id": "ext-cli-flow",
+      "page": "extensions.html",
+      "claim": "The command-line install flow: plugin-install preview, --accept DIGEST --accept-outside-store-risk, plugins, approve-plugin --program DIGEST, grant --allow, enable-plugin.",
+      "sources": [
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "`plugin-install <source>` | Preview a local package directory or its `heresia-plugin.toml`."
+        },
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "`plugin-install <source> --accept <digest> --accept-outside-store-risk`"
+        },
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "`approve-plugin <plugin> --program <digest>`"
+        },
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "`grant <plugin> [--allow <capability>]...`"
+        },
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "Omitting `--allow` revokes them all."
+        },
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "`enable-plugin <plugin>`"
+        }
+      ]
+    },
+    {
+      "id": "ext-build",
+      "page": "extensions.html",
+      "claim": "Rust guests depend only on heresia-api; copy templates/hello-guest to plugins/<id>, stage with scripts/package-plugin.py; extensions are separate programs outside the application build and need the wasm32-unknown-unknown target.",
+      "sources": [
+        {
+          "file": "AGENTS.md",
+          "quote": "Extensiile depind doar de acest crate."
+        },
+        {
+          "file": "docs/api/README.md",
+          "quote": "Rust guests depend on [`heresia-api`](../../crates/heresia-api/Cargo.toml) for the contract and guest SDK."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Copy `templates/hello-guest/` to `plugins/<id>/` (git-ignored; each extension is its own Cargo project), then stage it with `python3 scripts/package-plugin.py plugins/<id>`"
+        },
+        {
+          "file": "docs/development.md",
+          "quote": "Extensions are separate programs and are not part of the application build."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Extensions are built separately and need the Rust `wasm32-unknown-unknown` target"
+        }
+      ]
+    },
+    {
+      "id": "ext-package-files",
+      "page": "extensions.html",
+      "claim": "A package is a folder named for the manifest ID with the manifest, the entry point and LICENSE and NOTICE (non-blank UTF-8, at most 48 KiB each).",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "Install a directory named for the manifest ID. It contains `heresia-plugin.toml`, the entry point and any assets it needs, plus `LICENSE` and `NOTICE` (nonblank UTF-8 regular files, each at most 48 KiB"
+        }
+      ]
+    },
+    {
+      "id": "ext-manifest-shape",
+      "page": "extensions.html",
+      "claim": "Manifest fields used in the sketch: api_version 2, id, name, version, capabilities, [[imports]] with provider heresia, [service] kind wasm abi 1 file.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `api_version` | Required; exactly `2`. |"
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "provider = \"heresia\""
+        },
+        {
+          "file": "docs/api/host-services.md",
+          "quote": "methods = [\"get\", \"put\", \"delete\", \"list\"]"
+        },
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "| `wasm` | `abi = 1`, `file` inside the package. Preferred format. |"
+        }
+      ]
+    },
+    {
+      "id": "ext-virustotal",
+      "page": "extensions.html, store.html, index.html",
+      "claim": "The VirusTotal lookup is an ordinary separately installed extension: reputation column, process-menu entry and inspector tab; key attached by the host; automatic lookups off by default with a shared daily budget; upload needs separate single-use confirmation within two minutes; missing reports are not shown as clean.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "VirusTotal adds a reputation column, a process-menu entry and an inspector tab."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "the host attaches the API key from the OS credential store, so the guest never receives the key or the file bytes."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Automatic column lookups are off by default and share a persisted daily budget with manual lookups."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "sends the executable only after a separate confirmation for that process, once, within two minutes. Missing reports are not shown as clean."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "VirusTotal as an ordinary extension"
+        }
+      ]
+    },
+    {
+      "id": "ext-no-compat",
+      "page": "extensions.html",
+      "claim": "The contracts change with the project; no compatibility with earlier versions while in development.",
+      "sources": [
+        {
+          "file": "AGENTS.md",
+          "quote": "Fără compatibilitate cu versiuni anterioare cât timp proiectul este în dezvoltare"
+        }
+      ]
+    },
+    {
+      "id": "ext-outside-store-notice",
+      "page": "extensions.html",
+      "claim": "A package from outside a store comes with an unverified-source notice.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Read the outside-store notice and **Hold to agree**"
+        }
+      ]
+    },
+    {
+      "id": "ext-no-live-owner-windows",
+      "page": "extensions.html",
+      "claim": "The live command channel of a running desktop exists on Linux only.",
+      "sources": [
+        {
+          "file": "docs/api/local-control.md",
+          "quote": "Windows has no live owner transport, so close the desktop before editing its profile from the CLI."
+        }
+      ]
+    },
+    {
+      "id": "ext-reply-lost",
+      "page": "extensions.html",
+      "claim": "Losing the reply to a command leaves its outcome unknown.",
+      "sources": [
+        {
+          "file": "docs/api/README.md",
+          "quote": "Losing a reply after sending a command leaves its outcome unknown."
+        }
+      ]
+    },
+    {
+      "id": "collected-nothing",
+      "page": "index.html#private, privacy.html",
+      "claim": "No account names, process environments or window text are collected.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "No account names, process environments or window text are collected."
+        }
+      ]
+    },
+    {
+      "id": "prefs-and-secrets",
+      "page": "index.html#private, privacy.html, install.html",
+      "claim": "Preferences save automatically after a short pause; secrets of extensions are in the OS credential store, not in preferences.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Preferences save automatically after a 500 ms quiet period"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "secrets are kept in the OS credential store rather than in preferences"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics-local",
+      "page": "index.html#private, privacy.html",
+      "claim": "Crash capture is off by default; when switched on, separate helpers capture crashes of the desktop owner and window, and can capture a stalled window frame. Minidumps stay in a local, owner-only diagnostics folder and hold thread stacks and the memory they point into.",
+      "sources": [
+        {
+          "file": "crates/heresia-app/src/diagnostics/mod.rs",
+          "quote": "Files land in the profile's `diagnostics/` directory, owner-only, never uploaded."
+        },
+        {
+          "file": "crates/heresia-app/src/config.rs",
+          "quote": "crash_capture: false"
+        },
+        {
+          "file": "crates/heresia-diag/src/report.rs",
+          "quote": "A minidump holds the stacks of every thread and the memory they point into"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics-trail",
+      "page": "privacy.html",
+      "claim": "A bounded local trail of typed event names and elapsed times; extension text, paths and process data never enter it.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "Diagnostics keep a bounded local trail of typed event names and elapsed times; extension text, paths and process data never enter it."
+        }
+      ]
+    },
+    {
+      "id": "risks-process",
+      "page": "index.html#disclaimer",
+      "claim": "Ending or suspending a process or changing its priority affects running programs and can lose unsaved work.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about.rs",
+          "quote": "Ending or suspending processes and changing their priority affect running programs. Ending a process can lose unsaved work"
+        }
+      ]
+    },
+    {
+      "id": "risks-containers",
+      "page": "index.html#disclaimer, install.html",
+      "claim": "Starting, stopping or restarting a container acts on real workloads and may terminate processes inside it.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about.rs",
+          "quote": "Starting, stopping or restarting containers acts on real workloads. A stop or restart may terminate processes inside the container."
+        }
+      ]
+    },
+    {
+      "id": "risks-extensions",
+      "page": "index.html#disclaimer, privacy.html",
+      "claim": "Extensions granted network and executable access can send data to their declared destinations.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about.rs",
+          "quote": "Extensions you grant network and executable access can send data to their declared destinations."
+        }
+      ]
+    },
+    {
+      "id": "monitoring-reads",
+      "page": "privacy.html",
+      "claim": "Monitoring reads process metadata visible to the current user; command-line details are bounded and redact sensitive arguments.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about.rs",
+          "quote": "Monitoring reads process metadata visible to the current user. Command-line details are bounded and redact sensitive arguments."
+        }
+      ]
+    },
+    {
+      "id": "privacy-linux-sources",
+      "page": "privacy.html",
+      "claim": "On Linux, desktop registrations, X11/XWayland and Wayland window evidence and DRM GPU accounting are read from the system's own interfaces.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Observed X11/XWayland windows and Wayland accessibility provide a fallback for running applications without catalog entries."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "On Linux, GPU values come from bounded DRM `fdinfo` accounting"
+        }
+      ]
+    },
+    {
+      "id": "local-channel",
+      "page": "privacy.html",
+      "claim": "On Linux the CLI talks to the desktop over a same-user local connection; not a network API; another process of the same user is inside the boundary; the live owner holds the profile.",
+      "sources": [
+        {
+          "file": "docs/api/README.md",
+          "quote": "The Linux profile owner is controlled through a same-user local connection, not a network API. Another process running as that user is inside this boundary."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "The headless owner holds the OS-backed desktop profile lease; offline CLI edits are refused while it is held"
+        }
+      ]
+    },
+    {
+      "id": "limits-privacy",
+      "page": "privacy.html",
+      "claim": "Package identity, labels and a matching digest are not proof that code is safe; the same-user channel is not isolation from other processes of the same user.",
+      "sources": [
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "Package identity, labels and a matching digest are not proof that code is safe."
+        },
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "It is not a remote API or a boundary against compromise of that user account."
+        }
+      ]
+    },
+    {
+      "id": "audit-passes",
+      "page": "privacy.html, install.html",
+      "claim": "The dependency audit passes with no advisory suppressed (the maintenance advisories that zbus 5 brought are gone because nothing links it any more); it is a statement about the lockfile on the day it was run.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "The audit step of `./check.sh` passes since 2026-12-01"
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "are gone without being suppressed"
+        }
+      ]
+    },
+    {
+      "id": "no-audit-claim",
+      "page": "privacy.html",
+      "claim": "The project's documentation claims no independent audit (absence): SECURITY.md has no supported-version matrix or guarantee.",
+      "sources": [
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "There is no supported-version matrix or guarantee of security backports."
+        }
+      ]
+    },
+    {
+      "id": "report-privately",
+      "page": "privacy.html",
+      "claim": "Security reports are made privately with the platform, revision and synthetic fixtures; never credentials, process lists, command lines or unredacted logs and dumps in public.",
+      "sources": [
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "Report a vulnerability privately"
+        },
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "Provide synthetic fixtures only."
+        },
+        {
+          "file": ".github/SECURITY.md",
+          "quote": "Do not include credentials, keys, private paths, real process or service lists, command lines, or unredacted logs or dumps in issues, discussions, PRs, or reports."
+        }
+      ]
+    },
+    {
+      "id": "windows-guest-privacy",
+      "page": "privacy.html",
+      "claim": "Windows evidence is limited to CI and a disposable VM using Software rendering.",
+      "sources": [
+        {
+          "file": "docs/README.md",
+          "quote": "on a disposable Windows guest the window ran with the software renderer and the sign-in helper opened it with a key."
+        }
+      ]
+    },
+    {
+      "id": "platform-linux",
+      "page": "index.html#platforms, install.html",
+      "claim": "Linux has native evidence; Wayland and X11; the window is run with a real renderer in isolated test sessions.",
+      "sources": [
+        {
+          "file": "docs/README.md",
+          "quote": "Linux has native evidence"
+        },
+        {
+          "file": "AGENTS.md",
+          "quote": "Platforme desktop: Linux (Wayland și X11), Windows și macOS."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "verifies a real GPU window and a nonblank compositor frame in an isolated session."
+        }
+      ]
+    },
+    {
+      "id": "platform-windows",
+      "page": "index.html#platforms, index.html#disclaimer, install.html, privacy.html",
+      "claim": "Windows has CI checks and Software rendering in a disposable guest; both GPU drivers remain unverified.",
+      "sources": [
+        {
+          "file": "docs/README.md",
+          "quote": "on a disposable Windows guest the window ran with the software renderer and the sign-in helper opened it with a key."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "Windows Vulkan and OpenGL, macOS Metal and a macOS interactive desktop session still need native acceptance."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Windows runtime compatibility requires native Windows execution; cross-compilation alone cannot validate it."
+        }
+      ]
+    },
+    {
+      "id": "platform-macos",
+      "page": "index.html#platforms, install.html",
+      "claim": "macOS is a development build target with Metal and explicit Software rendering; the build does not verify graphical behavior.",
+      "sources": [
+        {
+          "file": "docs/qa-strategy.md",
+          "quote": "macOS targets Metal and explicit Software rendering; a signed bundle alone verifies neither graphical path."
+        }
+      ]
+    },
+    {
+      "id": "renderers",
+      "page": "index.html#platforms, install.html",
+      "claim": "Vulkan defaults on Linux and Windows, Metal on macOS. Software is explicit on all three and OpenGL is an explicit choice on Linux and Windows. A selected renderer that is unavailable or lost fails closed.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Software is an explicit choice on all three platforms; OpenGL is also available on Linux and Windows."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "A selected hardware renderer that is unavailable or lost fails closed; another backend is never substituted."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "The requested renderer must initialize successfully; there is no automatic fallback between backends."
+        }
+      ]
+    },
+    {
+      "id": "renderer-notes",
+      "page": "install.html",
+      "claim": "Vulkan needs a surface-compatible hardware adapter; OpenGL rejects recognized software drivers; Software uses Skia on the CPU.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Vulkan requires a surface-compatible hardware adapter; OpenGL rejects recognized software driver strings"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Software uses Skia on the CPU."
+        }
+      ]
+    },
+    {
+      "id": "install-requirements",
+      "page": "install.html",
+      "claim": "Rust from rust-toolchain.toml (1.96.1, rustfmt, clippy, wasm32 target; workspace minimum 1.96, edition 2024); a native desktop with a display; GPU driver for Vulkan and OpenGL.",
+      "sources": [
+        {
+          "file": "docs/development.md",
+          "quote": "Rust from `rust-toolchain.toml` (1.96.1 with `rustfmt`, `clippy` and the `wasm32-unknown-unknown` target). `rustup` installs it on first use."
+        },
+        {
+          "file": "Cargo.toml",
+          "quote": "rust-version = \"1.96\""
+        },
+        {
+          "file": "Cargo.toml",
+          "quote": "edition = \"2024\""
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Requires Rust 1.96 or newer and a native desktop/display. Vulkan and OpenGL also require a suitable GPU driver."
+        }
+      ]
+    },
+    {
+      "id": "install-linux-headers",
+      "page": "install.html",
+      "claim": "The Ubuntu build installs the window-system and font headers needed for source-built Skia.",
+      "sources": [
+        {
+          "file": "docs/development.md",
+          "quote": "Skia is built from source. Install the Fontconfig and FreeType headers, OpenGL/EGL, Wayland, X11 and xkbcommon development packages."
+        },
+        {
+          "file": ".github/workflows/ci.yml",
+          "quote": "sh scripts/install-linux-deps.sh"
+        },
+        {
+          "file": "scripts/install-linux-deps.sh",
+          "quote": "libfontconfig1-dev libfreetype6-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxkbcommon-dev"
+        }
+      ]
+    },
+    {
+      "id": "install-python",
+      "page": "install.html",
+      "claim": "Python 3.12 or newer for the scripts, no third-party packages.",
+      "sources": [
+        {
+          "file": "docs/development.md",
+          "quote": "Python 3.12 or newer for the scripts; no third-party Python packages."
+        }
+      ]
+    },
+    {
+      "id": "install-build",
+      "page": "install.html",
+      "claim": "./build.sh desktop builds optimized artifacts including the Store helper and prints their paths without installing, signing or publishing.",
+      "sources": [
+        {
+          "file": "docs/development.md",
+          "quote": "builds optimized desktop programs for Linux, Windows or macOS and prints their paths"
+        },
+        {
+          "file": "build.sh",
+          "quote": "programs=(heresia heresia-ui heresia-wasm-host heresia-wasm-canvas-host heresia-native-host heresia-store-fetch)"
+        },
+        {
+          "file": "build.sh",
+          "quote": "does not install, sign, publish or deploy."
+        }
+      ]
+    },
+    {
+      "id": "install-launcher",
+      "page": "install.html",
+      "claim": "The launcher heresia starts the adjacent heresia-ui; keep the plugin workers beside both; building only the CLI package does not build the window.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "The launcher starts the adjacent `heresia-ui` executable for desktop and benchmark requests. Keep the extension workers and the Store fetcher beside both executables, along with the diagnostics helper on Linux."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Building only the CLI package does not build `heresia-ui`."
+        }
+      ]
+    },
+    {
+      "id": "install-run",
+      "page": "install.html",
+      "claim": "Run commands with --renderer vulkan, opengl and software via cargo run.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "./target/release/heresia --renderer vulkan"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "./target/release/heresia --renderer opengl"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "./target/release/heresia --renderer software"
+        }
+      ]
+    },
+    {
+      "id": "install-demo",
+      "page": "install.html",
+      "claim": "heresia --demo previews Apps, Performance, Services and Containers on example data. It starts no live collectors and contacts no container engines, service managers, extensions or keyring. Application group confirmations are previews only and do not act on the system; preferences are not saved.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Run `heresia --demo` to open the native Apps, Performance, Services and Containers preview with example data."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "The preview does not start live collectors or contact container engines, service managers, extensions, or the keyring. Application group confirmations are previews only: no system actions run and no preferences are saved."
+        }
+      ]
+    },
+    {
+      "id": "window-layout",
+      "page": "install.html",
+      "claim": "The title bar holds Apps, Performance, Services and Containers with Settings and window controls on the right. Visible extension tabs and columns can be moved among native ones with a live drop preview.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "The titlebar groups **Apps**, **Performance**, **Services**, and **Containers**, with **Settings** and the window controls on the right."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Drag any visible tab, including an extension page, to move it, or use its right-click menu. Drag a built-in tab’s divider to set its width."
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "Drag a column header in Apps, Services or Containers to move it. Extension columns in Apps move independently among built-in columns. The highlighted slot shows where the item will land. Press **Escape** to cancel. Click a sortable header to sort, or drag a divider to resize."
+        }
+      ]
+    },
+    {
+      "id": "window-devices",
+      "page": "install.html",
+      "claim": "The Devices button on the left opens the device list; opening the panel keeps the current page.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Open **Devices** from the left titlebar button in Apps, Performance, Services, Containers or a plugin workspace."
+        }
+      ]
+    },
+    {
+      "id": "dark-pure-black",
+      "page": "install.html",
+      "claim": "Dark mode uses pure black surfaces with outlines and accents for focus and selection.",
+      "sources": [
+        {
+          "file": ".github/README.md",
+          "quote": "Dark mode uses pure black (`#000000`) surfaces. Focus and selection are shown with outlines and accents, not brighter panel backgrounds."
+        }
+      ]
+    },
+    {
+      "id": "settings-sections",
+      "page": "install.html, index.html",
+      "claim": "Settings sections: Appearance, Tables & columns, Navigation layout, Monitoring, Binds, Extensions, Permissions, Diagnostics, About.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Appearance, Message::Appearance),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Tables, Message::Tables),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Navigation, Message::Navigation),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Monitoring, Message::Monitoring),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Keyboard, Message::Binds),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Plugins, Message::Extensions),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Permissions, Message::Permissions),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view.rs",
+          "quote": "(Section::Diagnostics, Message::Diagnostics),"
+        },
+        {
+          "file": ".github/README.md",
+          "quote": "About lives only at the bottom of Settings"
+        }
+      ]
+    },
+    {
+      "id": "settings-appearance",
+      "page": "install.html",
+      "claim": "Settings, Appearance: Dark theme, Reduce motion, Accent color, Interface scaling and Graphics renderer.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/appearance.rs",
+          "quote": "app.text(Message::DarkTheme),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/appearance.rs",
+          "quote": "app.text(Message::ReduceMotion),"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/appearance.rs",
+          "quote": "heading(app.text(Message::AccentColor), theme)"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/appearance.rs",
+          "quote": "heading(app.text(Message::InterfaceScaling), theme)"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/appearance.rs",
+          "quote": "heading(app.text(Message::GraphicsRenderer), theme)"
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "page": "index.html (colours)",
+      "claim": "The dark theme is the default and the default accent is #74C5EE (116, 197, 238).",
+      "sources": [
+        {
+          "file": "crates/heresia-app/src/config.rs",
+          "quote": "dark: true,"
+        },
+        {
+          "file": "crates/heresia-app/src/config.rs",
+          "quote": "accent: [116, 197, 238],"
+        }
+      ]
+    },
+    {
+      "id": "install-independent-extensions",
+      "page": "install.html, store.html",
+      "claim": "The desktop is complete without extensions. Preview listings are not evidence of a published release.",
+      "sources": [
+        {
+          "file": "docs/architecture.md",
+          "quote": "No extension is bundled"
+        },
+        {
+          "file": "docs/extension-store.md",
+          "quote": "A development preview on the website is not a published release."
+        }
+      ]
+    },
+    {
+      "id": "install-faq-free",
+      "page": "install.html, support.html",
+      "claim": "All functions of the application and its extensions stay free.",
+      "sources": [
+        {
+          "file": "docs/support.md",
+          "quote": "All functions of the application and its extensions stay free."
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about/support.rs",
+          "quote": "All app functions remain free, with no ads, paid features or priority access."
+        }
+      ]
+    },
+    {
+      "id": "secret-stores",
+      "page": "install.html, privacy.html",
+      "claim": "Secrets are kept in the OS credential store: Secret Service on Linux, Credential Manager on Windows.",
+      "sources": [
+        {
+          "file": "docs/api/manifests.md",
+          "quote": "(Secret Service on Linux, Credential Manager on Windows)"
+        }
+      ]
+    },
+    {
+      "id": "heresia-icon",
+      "page": "licenses.html",
+      "claim": "The transparent mark draws a lowercase h with an eye and a heartbeat trace.",
+      "sources": [
+        {
+          "file": "site/src/licenses.html",
+          "quote": "a lowercase h whose arch is an eye in profile, with a heartbeat trace in it"
+        }
+      ]
+    },
+    {
+      "id": "kofi-url",
+      "page": "support.html, privacy.html",
+      "claim": "The support link is https://ko-fi.com/DarkPhilosophy, the same address the application and the funding file use.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about/support.rs",
+          "quote": "KO_FI_URL: &str = \"https://ko-fi.com/DarkPhilosophy\""
+        },
+        {
+          "file": "docs/support.md",
+          "quote": "Settings → About links to https://ko-fi.com/DarkPhilosophy, the same handle as `.github/FUNDING.yml`"
+        },
+        {
+          "file": ".github/FUNDING.yml",
+          "quote": "ko_fi: DarkPhilosophy"
+        }
+      ]
+    },
+    {
+      "id": "kofi-texts",
+      "page": "support.html",
+      "claim": "The tip, payment and terms texts are the application's own.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about/support.rs",
+          "quote": "const TIP: &str = \"If Heresia is useful to you, you can leave a voluntary tip. All app functions remain free, with no ads, paid features or priority access.\";"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about/support.rs",
+          "quote": "const PAYMENT: &str = \"Available payment methods vary. Heresia never handles your card details; payments are handled by the provider.\";"
+        },
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about/support.rs",
+          "quote": "const TERMS: &str = \"A tip buys no product, service, access or reward. Processor fees may apply. This is not a tax-deductible charitable donation.\";"
+        }
+      ]
+    },
+    {
+      "id": "kofi-boundary",
+      "page": "support.html",
+      "claim": "A tip buys nothing; fees may apply; no tax-deductibility; a one-off tip is enough; nobody is enrolled in recurring payments.",
+      "sources": [
+        {
+          "file": "docs/support.md",
+          "quote": "A tip buys no product, service, access, priority, badge, entitlement or reward. Processor fees can apply and no charitable tax-deductibility is promised. A one-off tip is enough; nobody is enrolled in recurring payments."
+        }
+      ]
+    },
+    {
+      "id": "kofi-press-only",
+      "page": "support.html, privacy.html",
+      "claim": "The link opens only after a deliberate press; opening About does not contact Ko-fi or any payment provider; Heresia contains no payment SDK, account, secret, webhook, widget, analytics or payment state and never handles card details.",
+      "sources": [
+        {
+          "file": "docs/support.md",
+          "quote": "The link opens only after a deliberate press of the support button (mouse or keyboard); opening About does not contact Ko-fi or any payment provider. Heresia contains no payment SDK, account, secret, webhook, embedded widget, analytics or payment state, and never handles card details"
+        }
+      ]
+    },
+    {
+      "id": "kofi-opener",
+      "page": "support.html",
+      "claim": "The URL is opened through the toolkit's opener, which does not report whether a browser started, so the interface never claims success; on failure it shows the address.",
+      "sources": [
+        {
+          "file": "docs/support.md",
+          "quote": "The desktop opens the URL with the toolkit's URL opener, which does not report whether a browser started, so the interface never claims success; when opening fails it shows the address to open manually."
+        }
+      ]
+    },
+    {
+      "id": "kofi-pulse",
+      "page": "support.html",
+      "claim": "The application's support button has a heartbeat trace behind the label.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/src/window/settings_view/about/support.rs",
+          "quote": "The monitor behind the label."
+        }
+      ]
+    },
+    {
+      "id": "no-supporter-list",
+      "page": "support.html",
+      "claim": "There is no supporter list; a name is shown only after a verified contribution and separate, specific, revocable permission; consent evidence, emails, amounts, payment IDs and receipts never go into the repository.",
+      "sources": [
+        {
+          "file": "docs/support.md",
+          "quote": "There is no supporter list in the application. A name is shown publicly only after a verified contribution and separate, specific, revocable permission for that exact display name; consent evidence, emails, amounts, payment IDs and receipts never go into the repository."
+        }
+      ]
+    },
+    {
+      "id": "notice-text",
+      "page": "licenses.html",
+      "claim": "The NOTICE text, shown word for word, with the name, logo and icon not licensed for derived products and the IconPark revision.",
+      "sources": [
+        {
+          "file": "NOTICE",
+          "quote": "The name \"Heresia\", its logo and its icon are not licensed for use as the name"
+        },
+        {
+          "file": "NOTICE",
+          "quote": "revision\n8dc132da4c85671ba6a5962c87aa2bdafbf158e9."
+        },
+        {
+          "file": "NOTICE",
+          "quote": "Copyright 2019-present Bytedance Inc. Licensed under the Apache License 2.0."
+        }
+      ]
+    },
+    {
+      "id": "glyph-derivation",
+      "page": "licenses.html",
+      "claim": "Glyphs are derived from IconPark at revision 8dc132da…, Apache-2.0, Copyright 2019-present Bytedance Inc.; fills use the role colours #7AD6C5, #F2A65A and #EE7B64 over a currentColor line.",
+      "sources": [
+        {
+          "file": "crates/heresia-ui/assets/icons/apps.svg",
+          "quote": "Derived from IconPark source/Base/all-application.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc."
+        },
+        {
+          "file": "crates/heresia-ui/assets/icons/apps.svg",
+          "quote": "two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm)"
+        }
+      ]
+    },
+    {
+      "id": "credits-list",
+      "page": "licenses.html",
+      "claim": "The credits listed are those of Settings, About; each keeps its own license; a complete set of third-party notices must be assembled before any public binary.",
+      "sources": [
+        {
+          "file": "NOTICE",
+          "quote": "Third-party components retain their own licenses and notices. Third-party notices are shown in the application under Settings → About."
+        },
+        {
+          "file": "docs/architecture.md",
+          "quote": "third-party notices must be assembled before any public binary."
+        }
+      ]
+    },
+    {
+      "id": "license-warranty",
+      "page": "index.html#disclaimer",
+      "claim": "The Apache License provides the Work on an AS IS basis without warranties or conditions of any kind and limits liability.",
+      "sources": [
+        {
+          "file": "LICENSE",
+          "quote": "on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND"
+        },
+        {
+          "file": "LICENSE",
+          "quote": "8. Limitation of Liability."
+        }
+      ]
+    },
+    {
+      "id": "changelog-icon",
+      "page": "licenses.html",
+      "claim": "The icon is used for the window, Linux desktop entry and icon theme, Windows executables and About.",
+      "sources": [
+        {
+          "file": ".github/CHANGELOG.md",
+          "quote": "Heresia application icon (window, Linux desktop entry and icon theme, Windows executables, About)."
+        }
+      ]
+    }
+  ]
+}

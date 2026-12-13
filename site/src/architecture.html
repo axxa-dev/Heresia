@@ -1,0 +1,49 @@
+<main class="document" id="main">
+  <p class="eyebrow">Architecture / Interactive map</p>
+  <h1>How Heresia fits together</h1>
+  <p class="intro">Follow a system sample from the desktop owner to the window, or trace an extension request through the permission checks. The bundled map works without GitHub access.</p>
+  <div class="wide" id="diagram">
+    <div class="map-provenance">
+      <span id="map-source" role="status">Loading local architecture snapshot…</span>
+      <a href="architecture/map.json">Map JSON</a>
+      <button type="button" class="button secondary" id="map-refresh" disabled>Check GitHub for a newer map</button>
+    </div>
+    <div class="store-toolbar" id="tools" aria-label="Map tools" inert>
+      <button id="search-btn" type="button" class="button secondary" aria-haspopup="dialog" aria-controls="palette">Search the map <kbd>/</kbd></button>
+      <button type="button" class="button primary" id="start-here">Start here</button>
+      <button type="button" class="button secondary" id="flows-btn" aria-expanded="false" aria-controls="flowmenu">Flows</button>
+      <button type="button" class="button secondary" id="btn-panel" aria-expanded="true" aria-controls="panel">Details</button>
+      <div id="flowmenu" aria-label="Guided flows" hidden></div>
+    </div>
+    <nav id="tabs" aria-label="Architecture views"></nav>
+    <div id="crumbs" aria-label="Location in map" hidden></div>
+    <noscript><p>Enable JavaScript for the interactive view, or open the Map JSON above.</p></noscript>
+    <div class="map-layout" hidden>
+      <section class="map-frame" aria-labelledby="board-title">
+        <header id="legend" class="legend">
+          <div class="legend-heading"><h2 id="board-title" tabindex="-1">Architecture</h2><strong>Connections</strong></div>
+          <div id="legend-keys" class="legend-keys" role="group" aria-label="Connection legend"></div>
+        </header>
+        <section id="flowbar" aria-label="Current walkthrough" hidden></section>
+        <div id="stage" tabindex="0" aria-label="Architecture diagram, scroll to pan">
+          <svg id="svg" aria-label="Architecture cards and connections"><g id="viewport"></g></svg>
+        </div>
+        <div id="zoom" aria-label="Zoom controls">
+          <button type="button" class="button secondary icon" id="z-out" aria-label="Zoom out">−</button>
+          <button type="button" class="button secondary icon" id="z-fit" aria-label="Fit to screen">Fit</button>
+          <button type="button" class="button secondary icon" id="z-in" aria-label="Zoom in">+</button>
+          <output id="scale" aria-label="Map scale"></output><span class="hint">Scroll or drag to pan · Select a line for details</span>
+        </div>
+      </section>
+      <aside id="panel" aria-label="Map details" tabindex="-1"></aside>
+    </div>
+  </div>
+  <dialog id="palette" aria-label="Search the architecture">
+    <div class="prompt">
+      <label class="store-search"><span class="visually-hidden">Search by name or source path</span><input id="search" type="search" placeholder="Name or source path…" autocomplete="off" spellcheck="false"></label>
+      <button type="button" class="button secondary" id="close-search">Close</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+  <p class="fine map-credit">Map viewer adapted with <a href="licenses/Floorplan-MIT.txt">Floorplan fragments (MIT)</a>.</p>
+</main>
