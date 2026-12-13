@@ -1,0 +1,67 @@
+[package]
+name = "heresia-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Toolkit-independent application runtime and CLI"
+default-run = "heresia"
+
+[[bin]]
+name = "heresia"
+path = "src/bin/heresia.rs"
+
+[features]
+test-fixtures = []
+store-demo = ["dep:wat"]
+
+[dependencies]
+libc = "0.2"
+log = "0.4"
+heresia-api.workspace = true
+heresia-core = { version = "0.1.0", path = "../heresia-core" }
+heresia-plugins = { version = "0.1.0", path = "../heresia-plugins" }
+heresia-plugin-runtime = { version = "0.1.0", path = "../heresia-plugin-runtime" }
+heresia-render = { version = "0.1.0", path = "../heresia-render" }
+sha2.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+clap.workspace = true
+directories.workspace = true
+toml.workspace = true
+
+tempfile.workspace = true
+ring.workspace = true
+flate2.workspace = true
+tar.workspace = true
+wat = { workspace = true, optional = true }
+
+
+# Plugin secret settings are kept in the OS credential store, never in preferences.
+[target.'cfg(target_os = "linux")'.dependencies]
+# Starting the crash capture helper and naming it as tracer (`diagnostics::crash_watch`).
+rustix = { version = "1.1", features = ["process"] }
+keyring-core = "1"
+zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework.workspace = true
+security-framework-sys.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+keyring-core = "1"
+windows-native-keyring-store = "1"
+# Exclusive package installation, a profile-specific activation event and the sign-in helper
+# that holds the Open Heresia key (`open_key`).
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Registry", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+winresource.workspace = true
+
+[dev-dependencies]
+wat.workspace = true
+[lints]
+workspace = true

@@ -1,0 +1,94 @@
+name: Publish a signed Linux desktop release
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Update channel; the corresponding public key must already be pinned
+        type: choice
+        required: true
+        default: dev
+        options: [dev, pre, stable]
+permissions: {}
+concurrency:
+  group: application-release-${{ inputs.channel }}
+  cancel-in-progress: false
+jobs:
+  linux:
+    if: github.ref == 'refs/heads/main' && github.repository == 'axxa-dev/Heresia'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: application-publisher-${{ inputs.channel }}
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    env:
+      RUSTUP_AUTO_INSTALL: '1'
+      HERESIA_UPDATE_CHANNEL: ${{ inputs.channel }}
+      HERESIA_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh scripts/install-linux-deps.sh
+      - name: Build the release with the same identity that will be signed
+        id: release
+        run: |
+          set -euo pipefail
+          [[ $HERESIA_UPDATE_CHANNEL =~ ^(stable|pre|dev)$ && $HERESIA_BUILD_NUMBER =~ ^[1-9][0-9]*$ ]]
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf 'tag=v%s-%s.%s\n' "$version" "$HERESIA_UPDATE_CHANNEL" "$HERESIA_BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+          ./build.sh desktop
+      - name: Sign the Linux program archive and every program digest
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          SIGNING_KEY: ${{ secrets.HERESIA_UPDATE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          [[ -n $SIGNING_KEY ]]
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/update-signing.XXXXXXXX")
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$SIGNING_KEY" | base64 --decode > "$key"
+          unset SIGNING_KEY
+          cargo xtask update-sign --programs target/release --tag "$TAG" --key "$key" --out "$RUNNER_TEMP/signed"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-application-release
+          path: ${{ runner.temp }}/signed/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'axxa-dev/Heresia'
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: application-release-publication
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: signed-application-release
+          path: signed
+      - name: Publish the signed application release under the designated release account
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_TOKEN }}
+          EXPECTED_LOGIN: ${{ vars.RELEASE_PUBLISH_LOGIN }}
+          TAG: ${{ needs.linux.outputs.tag }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "RELEASE_PUBLISH_TOKEN is required"; exit 1; }
+          test -n "$EXPECTED_LOGIN" || { echo "RELEASE_PUBLISH_LOGIN is required"; exit 1; }
+          login=$(gh api user --jq .login)
+          [[ ${login,,} == "${EXPECTED_LOGIN,,}" ]] || { echo "Release credential does not belong to the expected account"; exit 1; }
+          test -s signed/SHA256SUMS && test -s signed/SHA256SUMS.sig
+          flags=()
+          if [[ $CHANNEL != stable ]]; then flags+=(--prerelease); fi
+          gh release create "$TAG" signed/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "$TAG" --generate-notes "${flags[@]}"
+          author=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json author --jq .author.login)
+          [[ ${author,,} == "${EXPECTED_LOGIN,,}" ]] || { echo "Release draft author does not match the expected account"; exit 1; }
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false

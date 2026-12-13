@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Music/remind.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm) that glyph.rs substitutes. -->
+  <path d="M10 38V18C10 10.268 16.268 4 24 4C31.732 4 38 10.268 38 18V38M4 38H44" fill="#F2A65A" fill-opacity="0.45" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M24 44C26.7614 44 29 41.7614 29 39V38H19V39C19 41.7614 21.2386 44 24 44Z" fill="#EE7B64" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

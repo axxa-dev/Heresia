@@ -1,0 +1,51 @@
+name: Security audit
+on:
+  push:
+    paths:
+      - 'Cargo.toml'
+      - '**/Cargo.toml'
+      - 'Cargo.lock'
+      - 'deny.toml'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/security.yml'
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - '**/Cargo.toml'
+      - 'Cargo.lock'
+      - 'deny.toml'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/security.yml'
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: ${{ matrix.snapshot }} dependencies
+    runs-on: ${{ vars.CI_AVREA_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'avrea-ubuntu-24.04-2-vcpu' || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        snapshot: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["locked","updated"]' || '["locked"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust toolchain declared in rust-toolchain.toml
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: rustc --version
+      - name: Install the pinned audit tools
+        run: |
+          cargo install cargo-audit --version 0.22.2 --locked
+          cargo install cargo-deny --version 0.20.2 --locked
+      - name: Test the next dependency resolution in this disposable checkout
+        if: matrix.snapshot == 'updated'
+        run: cargo update
+      - run: cargo xtask audit

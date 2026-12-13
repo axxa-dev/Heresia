@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Base/search.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm) that glyph.rs substitutes. -->
+  <path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z" fill="#7AD6C5" fill-opacity="0.45" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <path d="M33.2216 33.2217L41.7069 41.707" stroke="#F2A65A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

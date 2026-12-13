@@ -1,0 +1,127 @@
+# Development and verification
+
+Heresia is a private, unpublished development prerelease. The application and every extension stay at version 0.1.0; a build is identified by its commit and artifact digest.
+
+## Prerequisites
+
+- Rust from `rust-toolchain.toml` (1.96.1 with `rustfmt`, `clippy` and the `wasm32-unknown-unknown` target). `rustup` installs it on first use.
+- Linux: Skia is built from source. Install the Fontconfig and FreeType headers, OpenGL/EGL, Wayland, X11 and xkbcommon development packages. On Ubuntu, see [the exact build dependencies](../scripts/install-linux-deps.sh). The CLI also builds the canvas worker's rendering dependency.
+- Windows: Visual Studio C++ build tools, Windows SDK, matching Clang and libclang, and Git Bash. macOS: Xcode Command Line Tools. Both hosted builds use Ninja 1.13.0.
+- Python 3.12 or newer for the scripts; no third-party Python packages.
+- For the strict gate: `cargo install cargo-audit cargo-deny cargo-nextest --locked`.
+- For native interface checks on Linux: `gamescope`, `bwrap`, `xdotool`, `gamescopectl` and ImageMagick (`identify` or `magick`). They run the application in a private headless compositor and PID namespace; nothing touches the user session. The notification panel check (`--notices`) also needs `yad`, `xwininfo` and `xprop`.
+
+## Entry points
+
+| Command | What it does | What it never does |
+|---|---|---|
+| `./check.sh` (`cargo xtask gate`) | fmt → metadata → clippy → test (nextest, then the documentation tests) → audit; stops at the first FAIL and prints PASS/WARN/FAIL/INCONCLUSIVE per step. `check` is not part of it: clippy compiles the same crates and targets | fix code, skip a missing tool |
+| `./check.sh <task>` | one of `fmt`, `metadata`, `check`, `clippy`, `test`, `docs`, `audit`, `bench` | |
+| `bash build.sh desktop` | builds optimized desktop programs for Linux, Windows or macOS and prints their paths: launcher, UI, three plugin workers, Store helper, plus Linux diagnostics or the Windows sign-in helper on their respective platform | install, sign, publish |
+| `python3 scripts/stage-macos.py --programs target/release --out target/macos-stage` | produces an ad hoc–signed and locally verified `Heresia.app` with all six macOS desktop programs, the icon, license and notices | install, sign with a distribution identity, notarize |
+| `./dev.sh desktop` | builds the seven Linux desktop programs in debug mode on the host | stage or install |
+| `./dev.sh desktop --out NEW_DIRECTORY` | builds and stages the optimized Linux desktop programs and icon, matching the Peersus development CLI | install or replace an existing stage |
+| `./dev.sh deploy <msi\|hp>… [--check] [--stage DIR]` | preflights, installs and checksum-verifies a staged build on the owner's desktops through `scripts/install-linux-user.py` | restart a running instance |
+| `python3 scripts/package-plugin.py <plugin-dir> [--out DIR] [--check]` | optionally runs guest checks, builds an extension for `wasm32-unknown-unknown` and stages `<id>/` with the manifest, module, `LICENSE` and `NOTICE` | install it |
+
+Development builds run directly on the host. For deployment to a desktop with an older glibc, stage the build on a host whose C library is no newer than the target's and reuse that stage.
+
+`metadata` runs every `scripts/test-*.py` (stdlib `unittest`, synthetic fixtures, no external network or display; website tests use loopback) and `scripts/gen-docs.py --check`. `.github/CHANGELOG.md` has a generated region: edit `docs/changes.json`, then run `python3 scripts/gen-docs.py`.
+
+The contributor contract is `cargo fmt --all` followed by `./check.sh`. Linux runs the full gate. Windows and macOS run nextest and doctests, with desktop build and app-bundle staging on macOS. Manual CI dispatch defaults to quality checks, not a benchmark. A workflow file is not evidence that a hosted run passed.
+
+### Hosted checks and artifacts
+
+| Workflow | What it covers | What it cannot establish |
+|---|---|---|
+| Quality gates | Native build and test jobs, locked Nix package and shell evaluation, and a manually requested CPU-budget report. Only trusted `main` runs save the Rust cache. | No native GPU or compositor measurement on hosted runners. Use the workstation benchmark for a baseline/candidate desktop comparison. |
+| Security audit | Strict checks of the lockfile; manual and scheduled runs also resolve a fresh lockfile in a disposable checkout and audit it separately. | Does not change dependencies in the repository or waive advisory findings. |
+| Generated documentation | Tests the generator, uploads the regenerated changelog and fails if the committed region is stale. | Does not commit its output. |
+| Desktop artifact preparation | Linux staging, Windows executables and MSIX, and an ad hoc macOS bundle on dispatch. | No Store submission, installation or public release. |
+| Website preview artifact | Validates the claims, fetches a verified catalog when configured, stages the site and verifies the bundled map against the checked-out source. | Does not deploy or prove that an external site serves these files. |
+| CodeFlow card / Architecture map data | Each push to `main` redraws the card and the map. Each publisher replaces a single snapshot on its own generated branch, `codeflow-card` or `architecture-map`. | Neither is a correctness, security or performance verdict. |
+| Dependency news | New workspace releases, including prereleases, and newer upstream versions of vendored dependencies; job summary and artifact only. | Does not open issues, combine pull requests or modify dependency declarations. |
+| Validate / Approve an extension | A credentials-free build produces a WASM package, checked against an exact SDK revision on a fresh runner. Manual approval signs only the exact reviewed extension. | No reviewer-bot or PR label automation and no hosted extension performance comparison. |
+
+Linux linting and documentation, desktop packaging and web staging use the runner selector in `scripts/ci-runner.py`. The default-branch ledger counts normalized Blacksmith minutes and queued jobs. Missing, stale, unhealthy or exhausted ledgers fall back to GitHub-hosted Ubuntu. Fork checks do not select a private runner. The repository budget is a share of the organization's allowance, not a separate subscription. Run **Runner budget** before the first heavy job. The full Linux test suite runs on a GitHub-hosted VM because the Blacksmith environment refused the crash-capture trace. Windows and macOS use native GitHub runners.
+
+## Website and architecture map
+
+`./website.sh` opens a loopback preview with clean page addresses, including **Store** and **Architecture**; `./website.sh --stage-live <new-directory> [--catalog VERIFIED_JSON]` prepares production-shaped static files but does not deploy. `python3 site/build.py --claims` checks the site's evidence and `python3 site/check.py <directory>` validates the built pages, links and scripts.
+
+The map generator reads the Cargo workspace and reviewed source anchors, not local extensions or runtime data. Run `python3 scripts/gen-architecture-map.py --data-only <new-directory>` to produce `map.json` and `--check-data <directory>/map.json` to verify its exact bytes against this checkout. The **Architecture map data** workflow validates `map.json` against `main` and publishes that file alone to `architecture-map`. The site bundles a copy and can check for a newer public snapshot on request.
+
+## Artifacts
+
+Cargo writes to the standard `target/`. Do not point `CARGO_TARGET_DIR` at a RAM-backed `/tmp`; set `TMPDIR` to a directory on disk for large builds. The desktop launcher `heresia` starts the adjacent `heresia-ui` for the window; CLI commands such as `snapshot` and `plugins` do not load the graphics toolkit. The three workers (`heresia-wasm-host`, `heresia-wasm-canvas-host`, `heresia-native-host`) and the read-only download helper (`heresia-store-fetch`) sit beside the launcher, as does `heresia-open-key` on Windows.
+
+`heresia-core` is a Rust library, not an executable. In a live desktop session the adjacent `heresia` executable runs the monitor and sends snapshots to `heresia-ui` over a private inherited connection. The window renders those snapshots; it never starts its own collector. The adjacent helper executables are separate programs and run only for their corresponding jobs.
+
+Open Heresia while it is not running: on GNOME, Settings → Binds writes one custom keybinding that runs the launcher; when another custom shortcut already holds the key, Settings offers to give it to Heresia and gives it back when Heresia's entry is removed (keys of the desktop itself are never taken). On Windows, Ctrl+Shift+Esc opens Task Manager and no program can register it; Settings offers Replace Task Manager, which, after administrator approval, sets `heresia-open-key --task-manager` as the `Debugger` of `taskmgr.exe` under `Image File Execution Options` (machine-wide, as Process Explorer does). Windows then starts the helper instead of Task Manager and the helper opens Heresia for whoever pressed the key; giving the key back removes only Heresia's own entry. For another Open Heresia key, Settings adds one value to the user's `Run` key that starts `heresia-open-key` at sign-in; it holds that key with `RegisterHotKey` and raises or starts the window. On macOS, launch the staged bundle through Finder or `open`; GNOME and Windows sign-in shortcuts do not apply.
+
+`scripts/install-linux-user.py` verifies the staged artifacts before writing them under the user's home. Programs live in `~/.local/lib/heresia`, with `~/.local/bin/heresia` as the launcher. The desktop entry `io.github.DarkPhilosophy.Heresia.desktop`, its themed icon `io.github.DarkPhilosophy.Heresia.svg` and its window class share the same application ID. The entry launches the window without arguments; `%u` would pass a URL, and Heresia does not register a URL scheme. Reinstalling retires an installer-managed `heresia.desktop` and any recognizable old icon; it refuses a modified desktop entry rather than overwriting it. The desktop is notified; existing windows keep their files until restarted.
+
+For a local Windows development install, keep all seven `.exe` files in one directory. Register per-user Desktop and Start → All apps shortcuts to `heresia-ui.exe` for a window without a console; run `heresia.exe` from a shell for CLI output. On a virtual machine without a supported graphics driver, set `--renderer software` on the VM shortcuts only. Use a separate `--config <test-settings.toml>` for a disposable test profile; this does not change the release default.
+
+For a local macOS development install, copy the verified `Heresia.app` directly into Applications, not inside a versioned subfolder. To launch normally from Finder on a VM without Metal, set `renderer = "software"` explicitly in that VM user's Heresia settings. For automated replay with separate preferences and plugin discovery, create a disposable home and use `open -n -a "$bundle" --env "HOME=$test_home" --args --config "$test_home/settings.toml" --renderer software`. This leaves the default Metal renderer fail-closed. An ad hoc signature is not a distribution signature or notarization.
+
+### The Windows MSIX
+
+Run **Windows programs** on the default branch with an increasing build number from 1 to 65535, or use **Desktop artifact preparation**. The seven Windows programs are packaged with the project's icon assets, LICENSE and NOTICE. The **windows-msix** artifact contains `heresia.msix`. Extract the artifact and upload the MSIX itself to Partner Center, not the portable archive or the Actions ZIP.
+
+The repository variables `MSIX_IDENTITY`, `MSIX_PUBLISHER` and `MSIX_PUBLISHER_DISPLAY` correspond to Package/Identity/Name, Package/Identity/Publisher and Package/Properties/PublisherDisplayName under Product identity. The package uses version `0.1.<build>.0`, launches the UI and exposes the command line as an execution alias. The SDK packs and unpacks it and the job compares file digests. The [Microsoft Store signs the submission](https://learn.microsoft.com/en-us/windows/msix/package/sign-msix-package-guide); this unsigned archive is not a sideloading installer. A local `-TestPackage` build is for packaging checks only and must not be submitted. Packaging is not Store certification.
+
+## Profile data
+
+The default profile lives in Heresia's data directory, by the same rule as Peersus's: `$XDG_DATA_HOME/heresia`, defaulting to `~/.local/share/heresia` (macOS too), and `%LOCALAPPDATA%\heresia` on Windows. Its `settings.toml`, installed extensions (`plugins`), their private data (`extension-data`), the extension Store catalog and admission state (`store`) and diagnostics sit directly in that directory; nothing goes to `~/.config`. An explicit `--config settings.toml` puts those directories beside the file. With another filename, profile data goes in a sibling directory whose name ends in `.profile` (for example `test.toml.profile`). The executable updater keeps its user-wide lock and version floor in `update` of the data directory: changing profiles must not allow a rollback of the shared executables.
+
+The default profile has this one location. An earlier location (such as `~/.config/heresia` or `~/.local/share/heresia/profile`) is neither read nor changed, and it never stops the program from starting; there is no migration step.
+
+At desktop startup, unusable settings are preserved beside the original file as `settings.toml.unusable-N` before a valid document replaces them. Valid preferences in a readable document are retained, and an unsupported newer settings version or a failed backup leaves the file untouched. Read-only CLI commands do not repair profiles.
+
+## Extensions
+
+Extensions are separate programs and are not part of the application build.
+
+1. Copy `templates/hello-guest/` to `plugins/<id>/`, set the ID in `heresia-plugin.toml` and the package name in `Cargo.toml`. Each extension is its own Cargo project with its own `[workspace]` and lockfile.
+2. Declare everything the extension needs in the manifest: placements, settings (with `secret = true` for credentials), host services in `[[imports]]` from provider `heresia`, `[network] origins` for HTTPS, and per-page `[workspace_options]`. See the [API reference](api/README.md).
+3. `python3 scripts/package-plugin.py plugins/<id> --check` runs standalone formatting, Clippy and nextest, then builds and stages the WASM package. This standalone workspace is not part of `cargo nextest run --workspace` at the application root.
+4. `heresia plugin-install <dir> --review-in-app` saves a private WASM copy for review in **Settings → Extensions → Review and install…**. `heresia plugin-pending` lists these copies. This does not install, grant access, or accept the outside-Store risk. You can also use **Install local extension…** or `heresia plugin-install <dir>` (preview, then `--accept <digest> --accept-outside-store-risk` only after reading the terms). Installing grants nothing.
+5. **Review permissions** on the plugin card, grant what it needs, **Save permissions**, then **Enable**. Each page appears only after its own Settings switch is turned on.
+
+`plugins/` is ignored by git. Extension sources will be tracked on the `extensions` branch (`extension/<name>/`), submitted as `submission/<id>-<date>` pull requests, only when the owner asks for it; until then a local `plugins/` copy is the only copy of an extension's source.
+
+An extension's lockfile also locks what `heresia-api` depends on. When one of those requirements moves in the workspace (`toml` 0.8 to 1.2 did), `scripts/package-plugin.py` refuses the extension with Cargo's `--locked` error until `cargo update` is run in `templates/hello-guest/` and in each `plugins/<id>/`.
+
+## Signed distribution
+
+The runtime reads **public** catalog and release data through `heresia-store-fetch`, without GitHub credentials. Builds with no pinned public key say that the Store or application updates are not set up. The initial development build does not publish or trust any catalog or release.
+
+- **Extensions:** `extension/<id>/heresia-plugin.toml` on the `extensions` branch identifies a candidate. The `extension/<id>/v<version>` release must carry its signed `approval.json`, `approval.sig`, and the exact WASM archive it approves. `heresia store` reads the verified cache; `heresia store-refresh` updates it; `heresia store-install <id>` presents the license, notice and digest. Accepting installs no grants. To replace an older installation using the CLI, close its profile owner and also supply `--replace <installed-digest>`.
+- **Application:** signed `v<version>-<channel>.<build>` releases offer a Linux user-installation archive. Each executable is checked against its signed digest. Preferences, cache, extensions and license decisions stay outside the program folder. Check manually with `heresia update-check`, apply with `heresia update-install`, or use Settings → About. Automatic installation and automatic restart are off by default. Windows, Flatpak and AppImage do not use in-app replacement.
+- **Publisher setup:** generate separate keys with `cargo xtask store-keygen --out <new-path>` and `cargo xtask update-keygen --out <new-path>` (one for each channel used). Pin only their **public** keys in `crates/heresia-app/src/store/trust.rs`. Restrict GitHub environments `extension-publisher` and `application-publisher-<channel>` to `main` and require a maintainer reviewer. Each environment must hold only its own PKCS#8 signing key, base64-encoded, under the secret name used by the workflow. No key is needed for submission validation; guest builds do not run in the signing job.
+- **Release attribution:** restrict `application-release-publication` to `main` and require the maintainer's approval. Set the repository variable `RELEASE_PUBLISH_LOGIN` to the authorized publishing account, not the organization name. In that environment only, set `RELEASE_PUBLISH_TOKEN` to the release owner's fine-grained personal access token for this repository with **Contents: read and write**. This is not a signing key. The publish job does not check out or run source code; it verifies the authenticated account and the draft's author before making the release public. A missing or wrong token stops publication; there is no workflow-token fallback. If publishing fails after creating a draft, inspect that draft before retrying; never overwrite an existing release to recover.
+- **Publication:** submission validation builds but never publishes. After reviewing and merging a submission, a maintainer dispatches **Approve and publish an extension** with that exact commit, ID and package digest from the successful validation summary. A different rebuild must not be signed; repeat validation and review. **Publish a signed Linux desktop release** signs the build number compiled by that run. Local `cargo xtask store-approve` and `cargo xtask update-sign` prepare signed files only; they neither push nor publish.
+
+## Native verification
+
+```sh
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --capture
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --views
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --reference
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --containers
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --extensions
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --notices
+python3 scripts/runtime-smoke.py --binary target/debug/heresia --renderer vulkan --demo
+python3 scripts/api-probe-ui.py [--lifecycle] <stage>/heresia [<package-dir>/test [<capture-dir>]]
+```
+
+The Linux smoke driver accepts `vulkan`, `opengl` or `software`; the macOS application accepts `metal` (its default) or `software`. A required hardware renderer fails closed: with only a software device (for example `VK_ICD_FILENAMES` pointing at lavapipe, or `LIBGL_ALWAYS_SOFTWARE=1` for OpenGL) the window is not drawn and startup reports that no fallback was used. `--containers` drives a private engine fixture (`scripts/container_engine_fixture.py`), never real workloads. `--notices` posts notifications that reach outside from a disposable extension, puts a plain dialog (`yad`) in front of the window, and checks the panel as an X window (`xwininfo`, `xprop`): where it stands, that it leaves with the announcement, that its close button removes the notification and that a press brings the window forward. `api-probe-ui.py` exercises the Test extension through the real window in a disposable profile. The main scenario verifies that loss of the desktop owner closes the window and stops the supervised workers; `--lifecycle` drives the native package review, approvals, enable/disable and uninstall.
+
+## Performance
+
+`cargo xtask bench` measures CPU-only Freya layout and process projection against `scripts/perf-baseline.json`; a noisy or loaded machine gives INCONCLUSIVE, not a regression. `python3 scripts/desktop-benchmark.py --binary <release-binary>` measures the native desktop (CPU, RSS/PSS per role, first present and replay) in an isolated session. Neither measures scanout or input latency. Compare only the same build profile and conditions.
+
+## Vendored crates
+
+Each directory under `vendor/` replaces a published crate through `[patch.crates-io]` and keeps a `PATCHES.md` with the upstream baseline revision, each change and why, how to test it, and when to remove it. A vendored Freya crate moves to every new Freya release together with its patches.

@@ -1,0 +1,25 @@
+{
+  "about": "The credits as the application's own About page lists them (crates/heresia-ui/src/window/settings_view/about.rs). Checked against that file by `python3 site/build.py --claims`; change the application first, then this file.",
+  "groups": [
+    {
+      "title": "Native interface",
+      "credits": [
+        {"name": "Freya", "package": "freya-components", "license": "MIT", "purpose": "Native controls, layout and desktop workspaces.", "url": "https://freyaui.dev"},
+        {"name": "Freya window runner", "package": "freya-winit", "license": "MIT", "purpose": "Native window integration and rendering backends.", "url": "https://github.com/marc2332/freya"},
+        {"name": "Skia and Rust bindings", "package": "freya-skia-safe", "license": "BSD-3-Clause (Skia) and MIT (bindings)", "purpose": "Text, vector graphics and native rendering.", "url": "https://skia.org"},
+        {"name": "winit", "package": "winit", "license": "Apache-2.0", "purpose": "Windows, input events and display integration.", "url": "https://github.com/rust-windowing/winit"},
+        {"name": "AccessKit", "package": "accesskit", "license": "MIT OR Apache-2.0", "purpose": "Accessibility information for operating-system assistive technologies.", "url": "https://accesskit.dev"},
+        {"name": "FreeType", "package": null, "license": "FTL (FreeType Licence)", "purpose": "Font rasterisation, compiled into the renderer's text engine.", "url": "https://freetype.org"},
+        {"name": "IconPark", "package": null, "license": "Apache-2.0", "purpose": "Adapted interface glyphs. Copyright 2019-present Bytedance Inc.", "url": "https://github.com/bytedance/IconPark"},
+        {"name": "Quicksand", "package": null, "license": "OFL-1.1", "purpose": "The interface typeface, embedded in the program. Copyright 2011 The Quicksand Project Authors.", "url": "https://github.com/andrew-paglinawan/QuicksandFamily"}
+      ]
+    },
+    {
+      "title": "Monitoring and extensions",
+      "credits": [
+        {"name": "sysinfo", "package": "sysinfo", "license": "MIT", "purpose": "Process and system resource measurements.", "url": "https://github.com/GuillaumeGomez/sysinfo"},
+        {"name": "Wasmi", "package": "wasmi", "license": "MIT OR Apache-2.0", "purpose": "WebAssembly interpreter for bounded guest processes.", "url": "https://github.com/wasmi-labs/wasmi"}
+      ]
+    }
+  ]
+}

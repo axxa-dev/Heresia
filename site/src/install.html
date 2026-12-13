@@ -1,0 +1,104 @@
+<main id="main" class="document">
+<p class="eyebrow">Install / build from source</p>
+<h1>Build and run Heresia</h1>
+<p class="intro">Heresia 0.1.0 is a development prerelease for Linux, Windows and macOS. These instructions are for people with access to the private source repository.</p>
+
+<section class="get-card" aria-labelledby="status-title">
+<h2 id="status-title">No public installer yet</h2>
+<p>Identify a build by its source commit and artifact digest. The version alone is not enough. Start with the <a href="#demo">read-only demo</a> to explore the window without accessing live processes.</p>
+</section>
+
+<section aria-labelledby="requirements-title">
+<h2 id="requirements-title">What you need</h2>
+<ul>
+<li><strong>Rust.</strong> The toolchain pinned in <code>rust-toolchain.toml</code> (1.96.1, with <code>rustfmt</code>, <code>clippy</code> and the <code>wasm32-unknown-unknown</code> target; the workspace's own minimum is Rust 1.96, edition 2024). rustup installs it on first use.</li>
+<li><strong>A native desktop with a display.</strong> Vulkan and OpenGL also need a suitable GPU driver. No administrator or root access is needed to run it.</li>
+<li><strong>On Linux, window-system headers.</strong> <code>libxkbcommon-dev</code>, <code>libwayland-dev</code> and <code>libegl1-mesa-dev</code>, the packages the project's CI installs. Skia builds from source. A fresh build needs network access for its dependencies.</li>
+<li><strong>On Linux, native development packages.</strong> Skia builds from source and needs Fontconfig and FreeType headers as well as OpenGL/EGL, Wayland, X11 and xkbcommon. The Ubuntu package list is in <code>scripts/install-linux-deps.sh</code>. A fresh build needs network access for dependencies.</li>
+</ul>
+</section>
+
+<section aria-labelledby="build-title">
+<h2 id="build-title">Build</h2>
+<p>From the root of the source tree:</p>
+<figure class="term" data-copy><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Build</span></figcaption><pre><code>./build.sh desktop      <span class="c"># optimized build; prints the programs it made</span></code></pre></figure>
+<p>The launcher <code>heresia</code> starts the adjacent <code>heresia-ui</code>. Keep the three extension workers, the Store download helper and, on Linux, the optional diagnostics helper beside both. Building only the command-line package does not build the window. The build neither installs, signs nor publishes anything, and it includes no extension.</p>
+</section>
+
+<section aria-labelledby="run-title">
+<h2 id="run-title">Run</h2>
+<figure class="term" data-copy><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Run</span></figcaption><pre><code>./target/release/heresia --renderer vulkan     <span class="c"># the default</span>
+./target/release/heresia --renderer opengl
+./target/release/heresia --renderer software   <span class="c"># drawn on the CPU</span></code></pre></figure>
+<p>The renderer you ask for must start: there is no automatic fallback from one backend to another. Vulkan needs a hardware adapter that can present to the window; OpenGL rejects drivers it recognizes as software.</p>
+
+<h3 id="demo">Try it without touching your system</h3>
+<p>The native demo opens Apps, Performance, Services and Containers on example data. It starts no live collectors and contacts no container engine, service manager, extension or keyring. Application group confirmations are previews only: they make no changes, and preferences are not saved. Most pictures of the application on this site come from the native demo; the rest come from test fixtures.</p>
+<figure class="term" data-copy><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Demo</span></figcaption><pre><code>./target/release/heresia --demo</code></pre></figure>
+</section>
+
+<section aria-labelledby="cli-title">
+<h2 id="cli-title">The command line</h2>
+<p>Inspecting a file, computing a hash and taking a snapshot are local operations. Store refreshes and downloads use the network when configured. Commands that open a page or request an extension action talk to the desktop; they cannot approve the action for you.</p>
+<div class="table-wrap" role="region" aria-labelledby="cli-table-title" tabindex="0"><table>
+<caption id="cli-table-title">Commands (after <code>./target/release/heresia</code>)</caption>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>snapshot</code></th><td>Takes two real samples and prints a local JSON snapshot. Share it deliberately.</td></tr>
+<tr><th scope="row"><code>services [--user]</code></th><td>Lists native services without changing their state; <code>--user</code> asks the current user's service manager.</td></tr>
+<tr><th scope="row"><code>inspect PATH</code></th><td>Analyzes a local executable without running or uploading it (it parses at most 64 MiB).</td></tr>
+<tr><th scope="row"><code>hash PATH</code></th><td>Streams a checksum of a regular file of any size.</td></tr>
+<tr><th scope="row"><code>details PID --kind general</code></th><td>The inspector's bounded details for a process: general, modules, threads or handles.</td></tr>
+<tr><th scope="row"><code>performance [--history]</code></th><td>Prints the Performance catalog and the saved preferences as JSON; <code>--history</code> collects a fresh history.</td></tr>
+<tr><th scope="row"><code>benchmark</code></th><td>A CPU-only layout and projection benchmark; not a claim about GPU or input latency.</td></tr>
+<tr><th scope="row"><code>plugins</code> and others</th><td>Install, review, grant, enable and remove extensions: see <a href="extensions.html">Extensions</a>.</td></tr>
+<tr><th scope="row"><code>store</code> / <code>store-refresh</code></th><td>Inspect the local catalog or fetch verified listings. Without a configured verification key the Store is unavailable.</td></tr>
+<tr><th scope="row"><code>store-install ID</code></th><td>Review a Store package. Acceptance is a separate step, not a permission grant.</td></tr>
+<tr><th scope="row"><code>open-link heresia://store/ID</code></th><td>Show one extension in the native window. A link cannot install a package.</td></tr>
+<tr><th scope="row"><code>run-file ID ACTION PATH</code></th><td>Ask the running Linux desktop to confirm a declared action on a running executable. A hash lookup does not authorize an upload.</td></tr>
+</tbody></table></div>
+<p>CPU percentages are normalized to the whole machine. I/O and network values are byte deltas per collection interval, not bytes per second. The first CPU sample is explicitly unready, and a missing field is not evidence of zero activity.</p>
+</section>
+
+<section aria-labelledby="window-title">
+<h2 id="window-title">In the window</h2>
+<ul>
+<li>The title bar holds <strong>Apps</strong>, <strong>Performance</strong>, <strong>Services</strong> and <strong>Containers</strong>, with <strong>Settings</strong> and the window controls on the right. Drag any visible tab, including an extension page, or use its right-click menu. Drag a built-in tab’s divider to set its width.</li>
+<li>Drag a column header in <strong>Apps</strong>, <strong>Services</strong> or <strong>Containers</strong>. In Apps you can put each extension column between built-in columns. A highlighted slot previews the drop. Press <kbd>Escape</kbd> to cancel.</li>
+<li><kbd>Ctrl</kbd> + <kbd>F</kbd> opens <strong>Search</strong>, and <kbd>Escape</kbd> clears it. The <strong>Devices</strong> button on the left opens the device list beside whatever page you are on.</li>
+<li>Dark mode uses a black background, with a distinct background and accent marker on selected rows. <strong>Settings → Appearance</strong> changes the theme, motion, accent color, interface scale and graphics renderer. Text follows the interface scale by default or can use its own size.</li>
+<li>Settings has nine sections: Appearance, Tables &amp; columns, Navigation layout, Monitoring, Binds, Extensions, Permissions, Diagnostics and About. Preferences save automatically after a short pause.</li>
+</ul>
+</section>
+
+<section aria-labelledby="platforms-title">
+<h2 id="platforms-title">Platforms</h2>
+<p><strong>Linux</strong> has native evidence: the window runs on Wayland and X11 with a real renderer in isolated test sessions. <strong>Windows</strong> has a CI job for compilation and unit tests; the software-rendered window and its sign-in shortcut also ran in a disposable Windows VM. Windows GPU rendering remains unverified. <strong>macOS</strong> has CLI and package-installation evidence for an ad hoc signed bundle, not interactive rendering evidence.</p>
+</section>
+
+<section aria-labelledby="updates-title">
+<h2 id="updates-title">Application updates</h2>
+<p>In supported Linux user installations, <strong>Settings → About → Application updates</strong> checks the release signature before offering it. Automatic installation and restart are separate choices and are off by default. Builds without a configured key cannot fetch signed updates. Other installation types use their own installer.</p>
+</section>
+
+<section aria-labelledby="notready-title">
+<h2 id="notready-title">What is not ready</h2>
+<ul>
+<li>No public release or desktop download. The source checkout includes the build tools, not third-party extensions.</li>
+<li>Neither GPU renderer has been verified on Windows.</li>
+<li>The <a href="store.html">Store</a> distinguishes development previews from verified listings. <a href="extensions.html#flow-title">Local installation</a> does not require the Store.</li>
+<li>Extensions are separate packages. The desktop runs without any installed. See the <a href="architecture.html">architecture map</a> for the boundary between the app and each worker.</li>
+<li>The project's own dependency audit (<code>cargo audit</code> and <code>cargo deny</code>) passes with no advisory suppressed. That is a statement about the lockfile on the day it was run, not a promise: a new advisory is found by running it again.</li>
+</ul>
+<p>Read the <a href="privacy.html">privacy and security notes</a> before pointing it at a machine that matters.</p>
+</section>
+
+<section class="faq-block" aria-labelledby="faq-title">
+<h2 id="faq-title">Before you ask</h2>
+<details><summary>Is Heresia free?</summary><p>Yes. It is Apache-2.0 free software. Support is voluntary and unlocks nothing; all functions of the application and its extensions stay free.</p></details>
+<details><summary>Does it need administrator or root rights?</summary><p>Not for normal monitoring. Some process fields may be inaccessible to an ordinary user; they are shown as unavailable, not as zero.</p></details>
+<details><summary>Can it end processes or stop containers?</summary><p>Yes, and each of those actions asks first, naming the exact target. Ending a process can lose unsaved work, and stopping or restarting a container may terminate the processes inside it.</p></details>
+<details><summary>Does it send telemetry?</summary><p>No. When configured, the Store and updater make read-only requests for catalog and release data, not for process data or diagnostics. Extensions granted Network access can contact the exact origins they declared. See the <a href="privacy.html">privacy notes</a>.</p></details>
+<details><summary>Where does it keep its settings and secrets?</summary><p>Preferences are saved in a settings file on your computer. The secrets of extensions are kept in the operating system's credential store (Secret Service on Linux, Credential Manager on Windows), not in preferences.</p></details>
+</section>
+</main>

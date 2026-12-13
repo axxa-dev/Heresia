@@ -1,0 +1,158 @@
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="hero-head">
+<div class="hero-copy">
+<p class="eyebrow"><span class="dot"></span>Resource monitor · process workbench · in development</p>
+<h1 id="hero-title">Watch what runs. <br><em>Question</em> it.</h1>
+</div>
+<div class="actions"><a class="button primary" href="install.html">How to run it</a><a class="text-link" href="#apps">See what it does <span aria-hidden="true">↓</span></a></div>
+</div>
+<div class="hero-pulse">{{pulse hero}}</div>
+{{demo}}
+<div class="hero-side">
+<p class="intro">Heresia is a native task manager for Linux, Windows and macOS. It groups processes under the applications they belong to, graphs the devices it can read, lists services and local containers, and says so when it cannot read something instead of showing zero.</p>
+<p class="fine">Free software, Apache-2.0. No telemetry. Development prerelease · built from source. <a href="#disclaimer">What to expect</a>.</p>
+</div>
+</section>
+
+<div class="status-strip" role="list" aria-label="At a glance"><span role="listitem">Built in Rust</span><span role="listitem">No telemetry</span><span role="listitem">Read-only monitoring</span><span role="listitem">Actions ask first</span><span role="listitem">Extensions start with nothing</span><span role="listitem">Apache-2.0</span></div>
+
+<section id="apps" class="section reveal" aria-labelledby="apps-title">
+<div class="feature">
+<div class="feature-copy">
+<p class="eyebrow">01 / Apps</p>
+<h2 id="apps-title">Processes, under the app they belong to.</h2>
+<p>Apps lists the active desktop applications, tray-only ones included, not every installed program. In tree view each one is a named row above its own process trees. A UI process and its separate daemon sit side by side under one application when the desktop registration or a live application scope ties them together; an operating-system child stays beneath its real parent.</p>
+<p>On Linux, identities come from desktop entries matched to executable paths or launch scopes. A process that cannot be tied to an application reliably is never guessed into another application's tree.</p>
+<ul class="facts">
+<li><strong>Totals that say what they are.</strong> An application's row sums the CPU and GPU of its live members even when they are collapsed or filtered out, and a + after a GPU total marks missing readings. Memory the system would not show is unknown, never 0.</li>
+<li><strong>A process is its PID and its start time.</strong> A reused PID is reported, not mistaken for the process that had the number before.</li>
+<li><strong>One Properties panel.</strong> Double-click a process, press <kbd>Enter</kbd>, or choose Properties, last in the right-click menu: it opens centred over the window or docked as a resizable pane on the right. Overview holds resources, command line, facts, subprocesses and actions; Modules, Threads and Handles read their listing only while they are open.</li>
+<li><strong>Made for the keyboard.</strong> <kbd>Ctrl</kbd> + <kbd>F</kbd> opens Search; typing a name with Search closed jumps to the match.</li>
+</ul>
+</div>
+<div class="feature-figures">{{shot apps}}{{shot search}}</div>
+</div>
+</section>
+
+<section id="performance" class="section reveal" aria-labelledby="performance-title">
+<div class="feature flip">
+<div class="feature-copy">
+<p class="eyebrow">02 / Performance</p>
+<h2 id="performance-title">Graphs that admit what they cannot read.</h2>
+<p>Performance keeps a minute of history for every device, with explicit gaps where a measurement was not available. On Linux it reads CPU frequency and temperature, RAPL package power when readable, cache and topology, physical disk activity, network rates, hwmon sensors, and DRM GPU utilization, clocks, power and memory.</p>
+<p>Counters the system will not show stay unavailable. They are never drawn as zero, and no GPU reading is made up on a platform that does not provide one.</p>
+<ul class="facts">
+<li><strong>One page per device.</strong> Sensors sit with the physical device that owns them where the system says so, and series in different units get their own labelled axes.</li>
+<li><strong>Quick graphs.</strong> Pin any exposed metric beside any view, in automatic units or in MiB and GiB. Drag a graph to reorder it; the other graphs move aside before you release it.</li>
+<li><strong>Per-process GPU, honestly.</strong> GPU % is the busiest engine, not the whole device. GPU memory counts resident video and system-backed buffers, and shared buffers can overlap between processes.</li>
+</ul>
+</div>
+<div class="feature-figures">{{shot performance}}{{shot devices}}</div>
+</div>
+</section>
+
+<section id="services" class="section reveal" aria-labelledby="services-title">
+<div class="section-heading">
+<p class="eyebrow">03 / Services and containers</p>
+<h2 id="services-title">What runs behind the apps.</h2>
+</div>
+<ul class="cards">
+<li class="card"><h3>{{glyph services}}Services</h3><p>Native services by scope, system or user, with search and refresh. Interruptive controls ask for confirmation. Listing them changes nothing, and they can be listed from the command line as well.</p></li>
+<li class="card"><h3>{{glyph containers}}Containers</h3><p>Docker and Podman through their local sockets or named pipes, found automatically or set as the Engine socket in Settings. Filter by engine, pick a container for its resource use and process list. Start, stop and restart name the exact container and go to the engine that listed it.</p><p>No registry credentials, remote endpoints, image pulls, exec or deletion are used. Shared PID and network namespaces are labelled.</p><p class="tagline">BUILT IN · NO EXTENSION NEEDED</p></li>
+</ul>
+<div class="shot-pair">{{shot containers}}{{shot confirm}}</div>
+</section>
+
+<section id="evidence" class="section reveal" aria-labelledby="evidence-title">
+<div class="feature">
+<div class="feature-copy">
+<p class="eyebrow">04 / Evidence, not verdicts</p>
+<h2 id="evidence-title">Question it. Heresia shows its evidence.</h2>
+<p>Heresia tells you what it saw and how it saw it. It does not turn a missing finding into a clean bill of health.</p>
+<ul class="facts">
+<li><strong>Command lines on request.</strong> Routine identification reads only the interpreter and the first script path. A process's command line is read when you ask for General details, bounded to 32 KiB and 128 arguments, with sensitive option values and private positional arguments masked.</li>
+<li><strong>Publisher is provenance.</strong> It comes from installed package metadata. It is not signature verification, and missing metadata stays visible as missing.</li>
+<li><strong>Executables, read but never run.</strong> <code>inspect</code> parses an executable's structure without running or uploading it. Imports are declarations, not observed calls; W+X sections and the EICAR test marker are evidence, not malware verdicts.</li>
+<li><strong>Not an antivirus.</strong> No verdict is drawn from resource use or imports alone, and nothing here scans live process memory.</li>
+</ul>
+</div>
+<div class="feature-figures">
+<figure class="term"><figcaption class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Command line</span></figcaption><pre><code>heresia snapshot                      <span class="c"># two local samples as JSON; never transmitted</span>
+heresia services --user               <span class="c"># native services, read-only</span>
+heresia inspect path/to/executable    <span class="c"># static structure; the file is never run</span>
+heresia hash path/to/executable       <span class="c"># streamed checksum, on request only</span>
+heresia details 1234 --kind general   <span class="c"># the inspector's data: bounded, redacted</span></code></pre></figure>
+</div>
+</div>
+</section>
+
+<section id="extensions" class="section reveal" aria-labelledby="extensions-title">
+<div class="feature flip">
+<div class="feature-copy">
+<p class="eyebrow">05 / Store</p>
+<h2 id="extensions-title">Add what you need. Grant only what it asks.</h2>
+<p>Extensions are separate programs, WebAssembly by preference, that add workspaces, side panels, process columns, menu entries, inspector tabs, status segments, settings sections and notifications. Heresia starts with none installed and bundles none.</p>
+<p>Installing one grants nothing and starts nothing. You read the permissions it asks for, worded by Heresia and not by the extension, and grant exactly the ones you choose. Every call it makes is checked against that saved choice.</p>
+<p>For example, the <a href="store.html#extension-virustotal">VirusTotal extension</a> adds a Reputation column. Drag it beside a process name or PID. A hash lookup and a file upload are separate actions.</p>
+<p><a class="text-link" href="store.html">Browse the Store <span aria-hidden="true">→</span></a> · <a href="extensions.html">Extension API and local packages</a></p>
+{{capability-chips}}
+</div>
+<div class="feature-figures">{{shot ext-permissions}}</div>
+</div>
+</section>
+
+<section id="private" class="section reveal" aria-labelledby="private-title">
+<div class="section-heading">
+<p class="eyebrow">06 / What it does not do</p>
+<h2 id="private-title">No telemetry. No elevation.<br>No surprises.</h2>
+<p>Monitoring never uploads files. Heresia does not send telemetry, elevate privileges, install drivers or run an unapproved extension. Normal monitoring needs no administrator or root access, and where the system withholds a field, the field stays unavailable.</p>
+</div>
+<ul class="cards">
+<li class="card"><h3>Reads, does not report</h3><p>No account names, process environments or window text are collected. Preferences are saved on your computer, and the secrets of extensions are kept in the system's credential store, not in preferences.</p></li>
+<li class="card"><h3>Reports stay local</h3><p>If it hangs, it writes a short report to a folder only you can read; with crash capture switched on, a crash or hang also leaves a minidump there. Nothing is uploaded.</p></li>
+<li class="card"><h3>Actions ask first</h3><p>Ending or suspending a process, starting, stopping or restarting a container, and extension actions go through one confirmation that names the exact target. The destructive choice is never the default.</p></li>
+</ul>
+<p><a class="text-link" href="privacy.html">The privacy and security notes <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section id="platforms" class="section reveal" aria-labelledby="platforms-title">
+<div class="section-heading">
+<p class="eyebrow">07 / Where it runs</p>
+<h2 id="platforms-title">Linux, Windows<br>and macOS.</h2>
+<p>Heresia is written in Rust and draws its own window with Freya and Skia. The statuses below are the project's own, from its documentation.</p>
+</div>
+<ul class="platforms">
+<li class="platform"><span class="status is-native">NATIVE EVIDENCE</span><h3>Linux</h3><p>Wayland and X11. The window runs with a real renderer in isolated test sessions.</p></li>
+<li class="platform"><span class="status is-ci">SOFTWARE IN VM</span><h3>Windows</h3><p>The CI workflow includes compilation and unit tests. The window and sign-in shortcut have run in a disposable Windows VM with Software rendering; the GPU drivers and native-extension sandboxing are not verified there.</p></li>
+<li class="platform"><span class="status is-none">DEVELOPMENT TARGET</span><h3>macOS</h3><p>The application bundle has passed CLI and package-installation checks. Interactive Metal and Software rendering are not verified.</p></li>
+</ul>
+<p class="lede">Graphics default to Vulkan on Linux and Windows and Metal on macOS. Software is an explicit choice on all three; Linux and Windows also offer OpenGL. A selected renderer that is unavailable or lost fails closed: another backend is never substituted.</p>
+</section>
+
+<section class="section reveal" aria-labelledby="next-title">
+<div class="section-heading"><p class="eyebrow">08 / Around the app</p><h2 id="next-title">One app.<br>Nothing hidden around it.</h2></div>
+<ul class="explore-grid">
+<li><a class="explore-card" href="store.html"><span class="explore-kicker">STORE</span><strong>Browse extensions.</strong><span>Compare verified packages and development previews before deciding what to install.</span></a></li>
+<li><a class="explore-card" href="extensions.html"><span class="explore-kicker">EXTENSION API</span><strong>Build an extension.</strong><span>Choose placements, declare permissions and test a local package.</span></a></li>
+<li><a class="explore-card" href="architecture.html"><span class="explore-kicker">ARCHITECTURE</span><strong>Follow a request.</strong><span>Explore the window, desktop owner and extension workers on the interactive map.</span></a></li>
+<li><a class="explore-card" href="install.html"><span class="explore-kicker">INSTALL</span><strong>Build it from source.</strong><span>There is no download yet. The requirements, the commands and a read-only demo.</span></a></li>
+<li><a class="explore-card" href="privacy.html"><span class="explore-kicker">PRIVACY</span><strong>What it reads. What it keeps.</strong><span>What stays on your computer, what can leave it, and the limits of both.</span></a></li>
+<li><a class="explore-card" href="support.html"><span class="explore-kicker">SUPPORT</span><strong>Supported by choice.</strong><span>A voluntary tip buys nothing and unlocks nothing. Everything stays free.</span></a></li>
+</ul>
+</section>
+
+<section id="disclaimer" class="disclaimer-box reveal" aria-labelledby="disclaimer-title">
+<p class="disclaimer-label" id="disclaimer-title"><span aria-hidden="true">!</span> DISCLAIMER · READ BEFORE YOU USE HERESIA</p>
+<ul class="limits">
+<li><strong>Development prerelease.</strong> Version 0.1.0 is a source build, not a published release. Interfaces and formats can still change.</li>
+<li><strong>Ending things ends things.</strong> Ending or suspending a process, or changing its priority, affects running programs and can lose unsaved work. Starting, stopping or restarting a container acts on real workloads and may terminate the processes inside it. Each of these asks first.</li>
+<li><strong>It is not an antivirus.</strong> It makes no clean verdict from missing findings, and it does not scan live process memory.</li>
+<li><strong>Windows evidence is limited.</strong> The software-rendered window and sign-in shortcut ran in a disposable VM; GPU rendering on Windows has not been verified.</li>
+<li><strong>Extensions can send data.</strong> An extension you grant network and executable access can send data to its declared destinations. Review its permissions and each explicit action before you approve them.</li>
+<li><strong>No warranty.</strong> Heresia is free software under the Apache License 2.0, provided on an "as is" basis, without warranties or conditions of any kind. Its authors are not liable for lost data, damage or any other consequence of using it.</li>
+</ul>
+<div class="calm-box"><h3>What it does not collect</h3><p>No telemetry, no analytics, no ads. Heresia collects no account names, process environments or window text, and monitoring never uploads files. Uploading an executable through an extension requires a separate confirmation. Configured builds fetch public Store and release data. Approved extensions with the Network grant can contact only their declared origins. Preferences and diagnostic files stay on your computer.</p></div>
+<p class="disclaimer-end">The license text is the binding statement; if anything here conflicts with it, the license governs. More in the <a href="privacy.html">privacy and security notes</a>.</p>
+</section>
+</main>

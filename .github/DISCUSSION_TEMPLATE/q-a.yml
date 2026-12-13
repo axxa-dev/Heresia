@@ -1,0 +1,22 @@
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use synthetic data only. Never share real process lists, private paths, keys,
+        credentials or unredacted diagnostics from a real machine. Follow SECURITY.md
+        for vulnerability reports instead of posting publicly.
+  - type: input
+    id: environment
+    attributes:
+      label: Revision, platform and build profile
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you tried, and what happened?
