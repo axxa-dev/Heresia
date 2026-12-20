@@ -1,0 +1,11 @@
+Inter (variable, weight axis, Latin subset): used by this website only; the application does not use it.
+
+File:      Inter-latin-wght.woff2
+Source:    npm package @fontsource-variable/inter 5.3.0 (https://fontsource.org/fonts/inter), files/inter-latin-wght-normal.woff2
+Upstream:  https://github.com/rsms/inter
+Licence:   SIL Open Font License 1.1, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter).
+           The full text, as shipped in that package, is OFL-Inter.txt beside this file.
+SHA-256:   3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  (build.py refuses a different file)
+Coverage:  U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+           U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD.
+           Other characters (for example the arrow U+2192) fall back to the visitor's system font.

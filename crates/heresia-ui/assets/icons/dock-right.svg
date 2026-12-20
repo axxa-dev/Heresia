@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Edit/left-bar.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: mirrored so the bar is on the right; two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark) that glyph.rs substitutes. -->
+  <path d="M39 6H32V42H39C40.6569 42 42 40.6569 42 39V9C42 7.34315 40.6569 6 39 6Z" fill="#7AD6C5" fill-opacity="0.6" />
+  <rect x="6" y="6" width="36" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <path d="M32 6V42" stroke="#F2A65A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M29 42H35" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M29 6H35" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

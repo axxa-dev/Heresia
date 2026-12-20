@@ -1,0 +1,579 @@
+//! Extensions in the window: their placements, permission review, settings fields, and the native confirmation.
+use super::harness::H;
+use super::*;
+use crate::config::Workspace;
+
+#[cfg(unix)]
+fn fixture_plugin_runtime() -> (crate::plugin_host::Lifecycle, crate::plugin_host::Runtime) {
+    crate::plugin_host::Lifecycle::start(std::path::Path::new("settings.toml"), Arc::new(|| {}))
+        .unwrap()
+}
+
+#[cfg(unix)]
+fn wait_for_plugin_state(h: &mut H, id: &str, expected: crate::plugin_host::PluginState) {
+    let deadline = Instant::now() + Duration::from_secs(5);
+    loop {
+        h.window().dispatch(|app, ui| app.poll_package_change(ui));
+        if h.app().plugins.state(id) == expected {
+            h.settle();
+            return;
+        }
+        assert!(
+            Instant::now() < deadline,
+            "plugin did not reach {expected:?}"
+        );
+        std::thread::sleep(Duration::from_millis(2));
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn plugin_placements_and_confirmation_use_the_native_controls() {
+    use crate::plugin_host::{Launch, Package};
+    use heresia_api::api::{Manifest, Side};
+    let manifest = Manifest::parse(r#"
+api_version = 2
+id = "demo"
+name = "Demo"
+version = "1.0.0"
+capabilities = ["workspace", "process-column", "process-menu", "side-panel", "status", "device-card", "settings-section"]
+[workspace_options]
+page = "add_page"
+[[settings]]
+key = "add_page"
+label = "Add Demo page"
+kind = { type = "toggle" }
+default = false
+[[actions]]
+id = "stop"
+label = "Stop it"
+confirm = "Really stop?"
+destructive = true
+[[items]]
+id = "page"
+placement = "workspace"
+title = "Demo page"
+elements = [{ k = "table", columns = ["Name"], rows = [{ key = "row-1", cells = ["first row"], menu = [{ label = "Stop", action = "stop" }] }, { key = "row-2", cells = ["other row"] }] }]
+[[items]]
+id = "score"
+placement = "process-column"
+title = "Score"
+[[items]]
+id = "menu"
+placement = "process-menu"
+title = "Demo"
+elements = [{ k = "button", text = "Demo stop", action = "stop" }]
+[[items]]
+id = "panel"
+placement = "side-panel"
+title = "Demo panel"
+elements = [{ k = "text", text = "panel body" }]
+[[items]]
+id = "device"
+placement = "device-card"
+title = "Synthetic device"
+elements = [{ k = "text", text = "Extension measurements" }]
+[[items]]
+id = "settings"
+placement = "settings-section"
+title = "Demo settings"
+elements = [{ k = "button", text = "Demo settings action", action = "stop" }]
+[service]
+command = ["cat"]
+"#).unwrap();
+    let (_lifecycle, runtime) = fixture_plugin_runtime();
+    let mut h = H::fixture();
+    {
+        let app = h.app_mut();
+        app.plugins = runtime;
+        app.config.plugins.insert(
+            "demo".into(),
+            crate::config::PluginConfig {
+                enabled: true,
+                digest: "test-approved".into(),
+                granted_capabilities: Some(manifest.capabilities.iter().copied().collect()),
+                ..Default::default()
+            },
+        );
+        app.plugins.set_fixture_packages(vec![Package {
+            manifest,
+            directory: None,
+            digest: "test-approved".into(),
+            launch: Launch::Fixture(super::harness::QUIET_WORKER.into()),
+        }]);
+        app.config.hidden_tabs.push(Workspace::PluginView);
+        app.start_plugin("demo");
+    }
+    wait_for_plugin_state(
+        &mut h,
+        "demo",
+        crate::plugin_host::PluginState::Running { responded: false },
+    );
+    h.docked_panel();
+    h.click("benchmark-process-00000");
+    let can_force_end = heresia_core::ProcessAction::ForceEnd.supported();
+    h.key(KeyValue::Named(NamedKey::Delete), xen::Modifiers::SHIFT);
+    if can_force_end {
+        h.named_key(NamedKey::Tab);
+        assert_eq!(h.focused().as_deref(), Some("Force end"));
+    } else {
+        assert!(h.app().pending_control.is_none());
+    }
+    h.window().dispatch(|app, _| {
+        assert!(
+            app.request_plugin_action(plugin_view::Trigger {
+                plugin: "demo".into(),
+                action: "stop".into(),
+                target: serde_json::Value::Null,
+            })
+            .unwrap()
+            .is_some()
+        );
+    });
+    h.settle();
+    assert!(h.visible("Stop it?").is_some());
+    assert_eq!(h.focused().as_deref(), Some("Cancel"));
+    h.named_key(NamedKey::Enter);
+    assert!(!h.app().plugin_confirm_open());
+    if can_force_end {
+        assert!(h.app().pending_control.is_some());
+        assert_eq!(h.focused().as_deref(), Some("Cancel"));
+        h.escape();
+    }
+    assert!(h.app().pending_control.is_none());
+    // Restore the full-width table before checking the contributed column.
+    h.click("Close properties");
+    assert!(h.visible("Close properties").is_none());
+
+    h.click("Settings");
+    h.click("Extensions");
+    h.click("Demo settings action");
+    assert_eq!(h.focused().as_deref(), Some("Cancel"));
+    h.click("Cancel");
+    assert!(h.app().plugin_ui.confirm.is_none());
+    assert!(h.visible("Demo settings action").is_some());
+    h.click("Review permissions");
+    assert!(h.visible("Apply permissions").is_some());
+    assert_eq!(
+        h.app()
+            .plugin_permissions
+            .review
+            .as_ref()
+            .map(|review| review.id.as_str()),
+        Some("demo"),
+    );
+    h.click("Cancel");
+    h.click("Extensions");
+    assert!(h.visible("Open Demo page").is_none());
+    assert!(h.visible("Demo page").is_none());
+    h.window().dispatch(|app, ui| {
+        app.navigate_view(ui, "plugin:demo/page");
+        assert!(app.settings_open);
+        assert!(app.plugins.host.item("demo", "page").is_none());
+    });
+    h.click("Add Demo page");
+    #[cfg(target_os = "linux")]
+    h.window().dispatch(|app, ui| {
+        let response = app
+            .plugin_cli(
+                crate::plugin_cli::Command::Page {
+                    plugin: "demo".into(),
+                    page: "page".into(),
+                },
+                ui,
+            )
+            .unwrap();
+        assert_eq!(response["page"]["title"], "Demo page");
+        assert!(app.settings_open);
+        assert_ne!(app.config.last_workspace, Workspace::PluginView);
+        assert!(app.plugins.host.page().is_none());
+    });
+    h.click("Navigation layout");
+    h.click("Show plugin workspace tabs");
+    h.escape();
+    assert!(
+        h.icon_left_of("Demo page").is_some(),
+        "extension tab has a glyph"
+    );
+    let page = h.visible("Demo page").unwrap();
+    let apps = h.visible("Apps").unwrap();
+    h.drag(page, apps);
+    assert!(h.visible("Demo page").unwrap().0 < h.visible("Apps").unwrap().0);
+    assert_eq!(h.app().config.last_workspace, Workspace::Processes);
+    let temp = tempfile::tempdir().unwrap();
+    let path = temp.path().join("layout.toml");
+    {
+        let app = h.app_mut();
+        app.config.save(&path).unwrap();
+        app.config = Config::load(&path).unwrap();
+    }
+    h.settle();
+    assert!(h.visible("Demo page").unwrap().0 < h.visible("Apps").unwrap().0);
+    h.drag(h.visible("Apps").unwrap(), h.visible("Demo page").unwrap());
+    assert!(h.visible("Apps").unwrap().0 < h.visible("Demo page").unwrap().0);
+    h.click("Demo page");
+    assert!(!h.app().settings_open);
+    assert!(h.visible("first row").is_some());
+    h.click("Show hardware selector");
+    assert!(h.visible("Devices").is_some());
+    assert!(h.visible("first row").is_some());
+    assert_eq!(h.app().config.last_workspace, Workspace::PluginView);
+    h.click("Hide hardware selector");
+    h.type_text("first");
+    assert!(h.visible("other row").is_some());
+    h.click("Search");
+    h.type_text("first");
+    assert!(h.visible("first row").is_some());
+    assert!(h.visible("other row").is_none());
+    h.escape();
+    assert!(h.visible("other row").is_some());
+    h.secondary("first row");
+    h.click("Stop");
+    {
+        let app = h.app();
+        let confirmation = app.plugin_ui.confirm.as_ref().expect("review row action");
+        assert_eq!(confirmation.trigger.target, serde_json::json!("row-1"));
+    }
+    h.click("Cancel");
+    h.click("Apps");
+    let header = h.visible("Name").expect("the process table is open");
+    h.scroll_at(header, (-320., 0.));
+    h.settle();
+    assert!(h.visible("Score").is_some());
+    h.scroll_at(header, (320., 0.));
+    h.settle();
+    h.app_mut()
+        .set_side_panel("apps", Side::Right, Some("plugin:demo/panel".into()));
+    h.settle();
+    assert!(h.visible("panel body").is_some());
+    h.secondary("benchmark-process-00000");
+    // The fixture service only echoes messages and has no host effects.
+    // Contributed actions live in a submenu named after the plugin's manifest.
+    h.click("Demo");
+    h.click("Demo stop");
+    assert!(h.visible("Stop it?").is_some());
+    h.click("Cancel");
+    assert!(!h.app().plugin_confirm_open());
+    h.click("Show hardware selector");
+    h.click("Synthetic device");
+    assert!(h.visible("Extension measurements").is_some());
+    assert_eq!(h.app().config.last_workspace, Workspace::Resources);
+    {
+        let app = h.app_mut();
+        app.config
+            .plugins
+            .get_mut("demo")
+            .unwrap()
+            .granted_capabilities
+            .as_mut()
+            .unwrap()
+            .remove(&heresia_api::api::Capability::Workspace);
+        let Workbench {
+            plugins, config, ..
+        } = &mut *app;
+        plugins.enforce_approvals(&config.plugins);
+        assert_eq!(app.plugins.host.generation("demo"), None);
+        let view = app.plugins.views(&app.config.plugins).next().unwrap();
+        assert!(view.failure.unwrap().contains("re-approval"));
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn native_permission_review_saves_only_the_selected_grant_and_retires_the_service() {
+    use crate::plugin_host::{Launch, Package, PluginState};
+    use heresia_api::api::{Capability, Manifest};
+    let fixture = tempfile::tempdir().unwrap();
+    let path = fixture.path().join("workbench.toml");
+    let config = Config::default();
+    config.save(&path).unwrap();
+    let (_worker, client) = crate::jobs::Runtime::start(Arc::new(|| {})).unwrap();
+    let mut app = Workbench::new(
+        config,
+        path.clone(),
+        "test".into(),
+        Services {
+            settings_jobs: Some(client),
+            ..Default::default()
+        },
+        None,
+    );
+    app.settings_open = true;
+    app.settings_section = preferences::Section::Plugins;
+    let (_lifecycle, runtime) = fixture_plugin_runtime();
+    app.plugins = runtime;
+    let packages = vec![Package {
+        manifest: Manifest::parse(
+            r#"
+api_version = 2
+id = "permission-probe"
+name = "Permission probe"
+version = "1.0.0"
+capabilities = ["workspace", "process-data", "service-bridge"]
+[service]
+command = ["cat"]
+[[exports]]
+service = "test"
+version = 1
+description = "Test service"
+[exports.methods.get]
+description = "Read test data"
+capability = "process-data"
+"#,
+        )
+        .unwrap(),
+        directory: None,
+        digest: "test-revision".into(),
+        launch: Launch::Fixture(super::harness::QUIET_WORKER.into()),
+    }];
+    let mut h = H::new(app);
+    // The window's first plugin update scans the package directory; the fixture stands in for what it finds.
+    h.window().dispatch(|app, ui| app.plugin_frame(ui));
+    let deadline = Instant::now() + Duration::from_secs(5);
+    while h.app().plugins.discovering() {
+        h.window().dispatch(|app, ui| app.poll_package_change(ui));
+        assert!(Instant::now() < deadline, "the package scan did not finish");
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    h.app_mut().plugins.set_fixture_packages(packages);
+    h.settle();
+    h.click("Permissions");
+    h.click("Permission probe");
+    let scroll_point = h.visible("Permissions for Permission probe").unwrap();
+    h.scroll_at(scroll_point, (0., -400.));
+    h.settle();
+    assert!(h.visible("permission-probe.test.get").is_some());
+    h.scroll_at(scroll_point, (0., 400.));
+    h.settle();
+    h.click("Cancel");
+    assert!(h.app().config.plugins.is_empty());
+    h.click("Permission probe");
+    h.click("Workspace");
+    h.click("Save permissions");
+    assert_eq!(h.app().plugins.host.workers().len(), 0);
+
+    fn finish_save(h: &mut H) {
+        assert!(h.app().settings_saving);
+        let deadline = Instant::now() + Duration::from_secs(3);
+        while h.app().settings_saving {
+            h.app_mut().poll();
+            assert!(Instant::now() < deadline);
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        h.settle();
+    }
+
+    finish_save(&mut h);
+    let id = "permission-probe";
+    assert_eq!(h.app().plugins.host.generation(id), None);
+    assert!(!Config::load(&path).unwrap().plugins[id].enabled);
+    h.click("Extensions");
+    h.click("Enable");
+    assert!(
+        h.laid_out("Starting · Verifying package and launching worker")
+            .is_some()
+    );
+    wait_for_plugin_state(&mut h, id, PluginState::Running { responded: false });
+    let original = h.app().plugins.host.generation(id).unwrap();
+    assert_eq!(
+        Config::load(&path).unwrap().plugins[id].granted_capabilities,
+        Some([Capability::Workspace].into())
+    );
+    assert_eq!(
+        *h.app().plugins.host.grants(id).unwrap(),
+        [Capability::Workspace].into()
+    );
+    h.click("Permissions");
+    h.click("Permission probe");
+    h.click("Workspace");
+    let invalid = fixture.path().join("target-is-directory");
+    std::fs::create_dir(&invalid).unwrap();
+    h.app_mut().config_path = invalid;
+    h.click("Apply permissions");
+    assert_eq!(h.app().plugins.host.generation(id), None);
+    finish_save(&mut h);
+    assert!(h.app().preferences_control.error.is_some());
+    assert_eq!(h.app().plugins.host.generation(id), None);
+    assert_eq!(
+        Config::load(&path).unwrap().plugins[id].granted_capabilities,
+        Some([Capability::Workspace].into())
+    );
+    h.app_mut().config_path = path.clone();
+    h.click("Save preferences");
+    finish_save(&mut h);
+    wait_for_plugin_state(&mut h, id, PluginState::Running { responded: false });
+    assert_eq!(
+        Config::load(&path).unwrap().plugins[id].granted_capabilities,
+        Some(Default::default())
+    );
+    {
+        let app = h.app();
+        assert!(app.plugins.host.grants(id).unwrap().is_empty());
+        assert_ne!(app.plugins.host.generation(id), Some(original));
+    }
+    h.click("Extensions");
+    assert!(h.visible("Permissions…").is_none());
+    assert!(h.visible("Process inventory").is_none());
+    h.click("Disable");
+    assert_eq!(h.app().plugins.host.generation(id), None);
+    assert!(
+        h.laid_out("Stopping · Waiting for worker cleanup")
+            .is_some()
+    );
+    wait_for_plugin_state(&mut h, id, PluginState::Stopped);
+    h.click("Permissions");
+    h.click("Permission probe");
+    assert!(h.visible("Permissions for Permission probe").is_some());
+    h.click("Process inventory");
+    h.click("Save permissions");
+    finish_save(&mut h);
+    let saved = Config::load(&path).unwrap();
+    assert!(!saved.plugins[id].enabled);
+    assert_eq!(
+        saved.plugins[id].granted_capabilities,
+        Some([Capability::ProcessData].into())
+    );
+    assert_eq!(h.app().plugins.host.generation(id), None);
+    h.click("Extensions");
+    h.click("Enable");
+    wait_for_plugin_state(&mut h, id, PluginState::Running { responded: false });
+    assert_eq!(
+        *h.app().plugins.host.grants(id).unwrap(),
+        [Capability::ProcessData].into()
+    );
+}
+
+fn plugin_catalog_fixture() -> Workbench {
+    let mut app = Workbench::new(
+        Config::default(),
+        PathBuf::new(),
+        "test".into(),
+        Services::default(),
+        None,
+    );
+    let manifest = heresia_api::api::Manifest::parse(
+        r#"
+api_version = 2
+id = "settings-probe"
+name = "Settings probe"
+version = "1.0.0"
+[service]
+kind = "wasm"
+abi = 1
+file = "fixture.wasm"
+[[settings]]
+key = "text"
+label = "Ordinary text"
+kind = { type = "text" }
+default = "Initial value"
+[[settings]]
+key = "choice"
+label = "Choose an option"
+kind = { type = "choice", options = [
+    "First moderately long manifest choice",
+    "Second moderately long manifest choice",
+    "Third moderately long manifest choice",
+    "Fourth moderately long manifest choice",
+    "Fifth moderately long manifest choice",
+] }
+default = "First moderately long manifest choice"
+"#,
+    )
+    .unwrap();
+    app.plugins
+        .set_fixture_packages(vec![crate::plugin_host::Package {
+            manifest,
+            directory: None,
+            digest: "settings-probe-revision".into(),
+            launch: crate::plugin_host::Launch::Wasm("fixture.wasm".into()),
+        }]);
+    app.settings_open = true;
+    app.settings_section = preferences::Section::Plugins;
+    app
+}
+
+#[test]
+fn plugin_text_tracks_external_commits_without_overwriting_unsaved_edits() {
+    let id = "settings-probe";
+    let value = |h: &H| h.app().plugin_settings_values(id)["text"].clone();
+    let set = |h: &mut H, text: &str| {
+        h.window().dispatch(|app, ui| {
+            app.change_plugin_setting(ui, id, "text".into(), serde_json::json!(text));
+        });
+        h.settle();
+    };
+    let mut h = H::new(plugin_catalog_fixture());
+    set(&mut h, "First external value");
+    h.click("Apply");
+    assert_eq!(value(&h), "First external value");
+
+    h.click("First external value");
+    h.named_key(NamedKey::End);
+    h.type_text("x");
+    set(&mut h, "Second external value");
+    h.click("Apply");
+    assert_eq!(value(&h), "First external valuex");
+
+    set(&mut h, "Third external value");
+    h.click("Apply");
+    assert_eq!(value(&h), "Third external value");
+}
+
+#[test]
+fn plugin_text_field_grows_with_the_available_settings_width() {
+    let narrow = H::sized(plugin_catalog_fixture(), (760, 780));
+    let wide = H::new(plugin_catalog_fixture());
+    let width = |h: &H| h.control_bounds("Ordinary text").2;
+    assert!(width(&wide) > width(&narrow) + 100.);
+}
+
+#[test]
+fn plugin_choices_wrap_in_a_narrow_window_and_the_last_option_is_reachable() {
+    let mut h = H::sized(plugin_catalog_fixture(), (760, 780));
+    let option = "Fifth moderately long manifest choice";
+    let first = h.visible("First moderately long manifest choice").unwrap();
+    let last = h.visible(option).unwrap();
+    assert!(last.1 > first.1, "the options must use more than one row");
+    assert!(last.0 < 760., "the last option must fit inside the window");
+    h.click(option);
+    assert_eq!(
+        h.app().plugin_settings_values("settings-probe")["choice"],
+        option
+    );
+}
+
+#[test]
+fn plugin_secret_text_field_never_preloads_a_value() {
+    use heresia_api::api::{Setting, SettingKind};
+    let mut app = plugin_catalog_fixture();
+    let id = "settings-probe";
+    let mut package = app.plugins.package(id).unwrap().clone();
+    package.manifest.settings.push(Setting {
+        key: "masked".into(),
+        label: "Masked field".into(),
+        default: serde_json::Value::Null,
+        kind: SettingKind::Text {
+            secret: true,
+            max_length: 80,
+        },
+        help: String::new(),
+    });
+    app.plugins.set_fixture_packages(vec![package]);
+    app.config
+        .plugins
+        .entry(id.into())
+        .or_default()
+        .settings
+        .insert(
+            "masked".into(),
+            toml::Value::String("synthetic fixture".into()),
+        );
+    let mut h = H::new(app);
+    assert!(h.visible("Masked field").is_some());
+    // Neither the stored value nor a mask of it is drawn, before or while the field is edited.
+    for _ in 0..2 {
+        assert!(h.visible("synthetic fixture").is_none());
+        assert!(h.visible("••••••").is_none());
+        h.click("Masked field");
+    }
+}

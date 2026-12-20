@@ -1,0 +1,56 @@
+[package]
+name = "heresia-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Native Xen workbench for Heresia"
+
+[features]
+store-demo = ["heresia-app/store-demo"]
+
+[dependencies]
+heresia-app.workspace = true
+heresia-api.workspace = true
+heresia-core = { version = "0.1.0", path = "../heresia-core" }
+heresia-plugins = { version = "0.1.0", path = "../heresia-plugins" }
+xen.workspace = true
+xen-kit.workspace = true
+xen-vector.workspace = true
+xen-fonts.workspace = true
+# Application icons from desktop entries are often SVG files with their own colours.
+resvg = { version = "0.51", default-features = false }
+png.workspace = true
+futures-lite = "2"
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+# Keys that work while the window is not in front: the desktop's global shortcuts portal (Linux)
+# and a hotkey registration with its own message loop (Windows).
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "global_shortcuts"] }
+async-io = "2"
+async-channel = "2"
+# The screen the notification panel stands on, as the desktop sees it (a turned screen included).
+x11rb = { version = "0.14", features = ["randr"] }
+# Who listens on the display's socket, for the panel of a window that inherited no X authority.
+rustix = { version = "1.1", features = ["fs", "net", "process"] }
+
+# The allocator's thresholds, set when the window program starts (see `main.rs`).
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+winresource.workspace = true
+
+[dev-dependencies]
+heresia-app = { workspace = true, features = ["test-fixtures"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true
