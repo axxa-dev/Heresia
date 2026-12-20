@@ -1,0 +1,190 @@
+name: Quality gates
+on:
+  push:
+    branches-ignore: [extensions, 'submission/**', 'backup/main-*', 'main-*']
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Run the CPU benchmark instead of the quality gates
+        type: boolean
+        default: false
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  runner:
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/ci-runner.yml
+  linux:
+    if: github.event_name != 'workflow_dispatch' || !inputs.benchmark
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.heavy }}
+    timeout-minutes: 120
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust toolchain declared in rust-toolchain.toml
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: rustc --version
+      - run: sh scripts/install-linux-deps.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install the pinned gate tools
+        run: |
+          cargo install cargo-nextest --version 0.9.140 --locked
+          cargo install cargo-audit --version 0.22.2 --locked
+          cargo install cargo-deny --version 0.20.2 --locked
+      - run: cargo xtask fmt
+      - run: cargo xtask metadata
+      - run: cargo xtask clippy
+      - run: cargo xtask audit
+      - name: Check documentation and public website
+        run: |
+          cargo xtask docs
+          python3 -B site/build.py --claims
+          ./website.sh --stage-live "$RUNNER_TEMP/website"
+          python3 -B scripts/gen-architecture-map.py --check-data "$RUNNER_TEMP/website/architecture/map.json"
+      - name: Verify the standalone extension template
+        run: python3 -B scripts/package-plugin.py templates/hello-guest --check --out "$RUNNER_TEMP/guest"
+
+  # The crash tests trace their own child. Run the entire native suite on a hosted VM:
+  # the Blacksmith environment refused the trace (Unavailable::Refused).
+  linux-tests:
+    if: github.event_name != 'workflow_dispatch' || !inputs.benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust toolchain declared in rust-toolchain.toml
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: rustc --version
+      - run: sh scripts/install-linux-deps.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install the pinned test runner
+        run: cargo install cargo-nextest --version 0.9.140 --locked
+      - run: cargo xtask test
+
+  windows:
+    if: github.event_name != 'workflow_dispatch' || !inputs.benchmark
+    runs-on: windows-2025
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the Rust toolchain declared in rust-toolchain.toml
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: rustc --version
+      - name: Skia's build tools
+        shell: bash
+        run: bash scripts/install-windows-deps.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install the pinned test runner
+        run: cargo install cargo-nextest --version 0.9.140 --locked
+      - run: cargo xtask test
+
+  macos:
+    if: github.event_name != 'workflow_dispatch' || !inputs.benchmark
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the Rust toolchain declared in rust-toolchain.toml
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: rustc --version
+      - name: Skia's build tools
+        run: python3 -m pip install --disable-pip-version-check ninja==1.13.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install the pinned test runner
+        run: cargo install cargo-nextest --version 0.9.140 --locked
+      - run: cargo xtask test
+      - run: bash build.sh desktop
+      - name: Stage and verify the local application bundle
+        # A fresh folder each run: the restored build cache may hold the bundle a previous run staged.
+        run: python3 scripts/stage-macos.py --programs target/release --out "$RUNNER_TEMP/macos-stage"
+
+  nix-environment:
+    name: Pinned Nix packages and shells (evaluation only)
+    if: github.event_name != 'workflow_dispatch' || !inputs.benchmark
+    runs-on: ${{ vars.CI_AVREA_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'avrea-ubuntu-24.04-2-vcpu' || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
+      - name: Evaluate the checked-in lock on both supported Linux architectures
+        run: |
+          set -euo pipefail
+          for arch in x86_64-linux aarch64-linux; do
+            nix eval --no-write-lock-file --raw ".#devShells.$arch.default.drvPath"
+            nix eval --no-write-lock-file --raw ".#packages.$arch.default.drvPath"
+          done
+
+  bench:
+    if: github.event_name == 'workflow_dispatch' && inputs.benchmark
+    runs-on: ${{ vars.CI_AVREA_ENABLED == 'true' && github.ref == 'refs/heads/main' && 'avrea-ubuntu-24.04-2-vcpu' || 'ubuntu-24.04' }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust toolchain declared in rust-toolchain.toml
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: rustc --version
+      - run: sh scripts/install-linux-deps.sh
+      # Shared runners can be INCONCLUSIVE due to load or variance, not a measured regression.
+      - name: CPU-only budget comparison
+        run: |
+          set -o pipefail
+          cargo xtask bench | tee "$RUNNER_TEMP/cpu-budget.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: cpu-budget
+          path: ${{ runner.temp }}/cpu-budget.txt
+          if-no-files-found: ignore
+          retention-days: 14

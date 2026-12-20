@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Charts/chart-line.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm) that glyph.rs substitutes. -->
+  <path d="M14 34L22 18L32 27L42 6V34H14Z" fill="#7AD6C5" fill-opacity="0.3" />
+  <path d="M6 6V42H42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M14 34L22 18L32 27L42 6" stroke="#7AD6C5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="42" cy="6" r="3" fill="#F2A65A" />
+</svg>

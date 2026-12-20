@@ -1,0 +1,43 @@
+[package]
+name = "heresia-plugins"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+heresia-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+directories.workspace = true
+getrandom = "0.4"
+hex.workspace = true
+sha2.workspace = true
+sysinfo.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(not(windows))'.dependencies]
+ureq = { workspace = true, features = ["rustls"] }
+
+[target.'cfg(windows)'.dependencies]
+ureq = { workspace = true, features = ["native-tls"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["fs"] }
+
+[[bin]]
+name = "heresia-plugin-example"
+path = "src/bin/heresia-plugin-example.rs"
+
+[[bin]]
+name = "heresia-plugin-fixture"
+path = "src/bin/heresia-plugin-fixture.rs"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

@@ -1,0 +1,35 @@
+name: Runner choice
+on:
+  workflow_call:
+    outputs:
+      heavy:
+        description: Linux build runner selected from the current usage and health ledger
+        value: ${{ jobs.runner.outputs.heavy }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  runner:
+    name: Runner choice
+    # Blacksmith while its free minutes and health allow, else the fallback (scripts/ci-runner.py).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      heavy: ${{ steps.pick.outputs.vcpu8 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: scripts/ci-runner.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_RUNNER_MODE: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'github' || vars.CI_RUNNER_MODE }}
+          CI_BLACKSMITH_BUDGET: ${{ vars.CI_BLACKSMITH_BUDGET }}
+          CI_FALLBACK_RUNNER: ${{ vars.CI_FALLBACK_RUNNER }}
+        run: python3 scripts/ci-runner.py pick --size 8

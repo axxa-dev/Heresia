@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible defect with synthetic evidence.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use synthetic data only. Never share real process lists, private paths, keys,
+        credentials or unredacted diagnostics from a real machine. Follow SECURITY.md
+        for vulnerability reports instead of filing a public issue.
+  - type: input
+    id: revision
+    attributes:
+      label: Revision and build
+      description: Commit, build profile, OS and architecture. For desktop issues, include Wayland or X11 if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include relevant extension, permissions and settings using a synthetic fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: Give the exact error from the synthetic reproduction, if available.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification and screenshots
+      description: Include commands and results or captures using synthetic data only. Identify untested paths.

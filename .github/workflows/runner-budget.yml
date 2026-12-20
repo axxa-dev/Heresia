@@ -1,0 +1,37 @@
+name: Runner budget
+# Counts this month's Blacksmith minutes and watches that its runners pick our jobs up; the heavy jobs read the result
+# (scripts/ci-runner.py) to choose Blacksmith or the fallback. Runs on GitHub's own runner, which never needs choosing.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: runner-budget
+  cancel-in-progress: false
+jobs:
+  ledger:
+    name: Blacksmith minutes and health
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci-runner.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Count and check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci-runner.py ledger --out "$RUNNER_TEMP/ledger"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runner-ledger
+          path: ${{ runner.temp }}/ledger/ledger.json
+          if-no-files-found: error
+          retention-days: 2

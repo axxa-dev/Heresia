@@ -1,0 +1,269 @@
+name: Application release
+# Explicit request only (Actions → Run workflow). Builds Heresia for Linux (archive, AppImage, Flatpak), Windows
+# (archive, Store MSIX) and macOS (experimental zips), signs the Linux update list with the channel's update key and
+# publishes v<version>-<channel>.<build>. Only stable is a normal, latest release. Nothing runs on push, tag or schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel to publish; its update public key must already be pinned
+        type: choice
+        options: [dev, pre, stable]
+        default: dev
+      build:
+        description: Build number, greater than every tagged build of any channel
+        type: string
+        required: true
+      flatpak:
+        # Inside the Flatpak sandbox Heresia sees only the sandbox's own processes; the bundle is attached once the
+        # sampling owner runs on the host.
+        description: Attach the Flatpak bundle
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: application-release
+  cancel-in-progress: false
+jobs:
+  identity:
+    if: github.ref == 'refs/heads/main' && github.repository == 'axxa-dev/Heresia'
+    name: Release identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.identity.outputs.version }}
+      tag: ${{ steps.identity.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: Cargo.toml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.build }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          case "$BUILD" in ''|*[!0-9]*|0*) echo "build must be a whole number of at least 1"; exit 1 ;; esac
+          [ "$BUILD" -le 65535 ] || { echo "build must fit the Store version (at most 65535)"; exit 1; }
+          case "$CHANNEL" in dev|pre|stable) ;; *) echo "unknown channel $CHANNEL"; exit 1 ;; esac
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          # One build sequence for every channel: an update moves only to a higher build.
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v" --jq '.[].ref' \
+            | sed -n 's#^refs/tags/v[0-9.]*-[a-z]*\.\([0-9]*\)$#\1#p' | sort -n | tail -n 1)
+          if [ -n "$newest" ] && [ "$BUILD" -le "$newest" ]; then
+            echo "build $BUILD is not newer than the published build $newest"; exit 1
+          fi
+          printf 'version=%s\ntag=v%s-%s.%s\n' "$version" "$version" "$CHANNEL" "$BUILD" >> "$GITHUB_OUTPUT"
+
+  runner:
+    needs: identity
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/ci-runner.yml
+
+  linux:
+    name: Linux programs, AppImage and signed update list
+    needs: [identity, runner]
+    runs-on: ${{ needs.runner.outputs.heavy }}
+    timeout-minutes: 150
+    environment: application-publisher-${{ inputs.channel }}
+    permissions:
+      contents: read
+    env:
+      RUSTUP_AUTO_INSTALL: '1'
+      CARGO_INCREMENTAL: '0'
+      HERESIA_UPDATE_CHANNEL: ${{ inputs.channel }}
+      HERESIA_BUILD_NUMBER: ${{ inputs.build }}
+      TAG: ${{ needs.identity.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh scripts/install-linux-deps.sh squashfs-tools desktop-file-utils
+      - name: Programs (optimized, with the identity that is signed)
+        run: ./build.sh desktop
+      - name: Sign the Linux program archive and every program digest
+        env:
+          SIGNING_KEY: ${{ secrets.HERESIA_UPDATE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          [[ -n $SIGNING_KEY ]] || { echo "the $HERESIA_UPDATE_CHANNEL channel's update signing secret is not set"; exit 1; }
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/update-signing.XXXXXXXX")
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$SIGNING_KEY" | base64 --decode > "$key"
+          unset SIGNING_KEY
+          cargo xtask update-sign --programs target/release --tag "$TAG" --key "$key" --out target/release-out
+      - name: AppImage (host graphics libraries)
+        run: |
+          set -euo pipefail
+          python3 scripts/stage-linux.py --programs target/release --out target/distribution/linux
+          runtime_sha256=$(tr -d '[:space:]' < packaging/linux/appimage-runtime.sha256)
+          curl --fail --location --silent --show-error -o target/runtime-x86_64 \
+            https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
+          python3 scripts/build-appimage.py --runtime target/runtime-x86_64 --runtime-sha256 "$runtime_sha256"
+          mkdir -p target/release-extra
+          cp target/distribution/appimage/Heresia-x86_64.AppImage "target/release-extra/heresia-${TAG#v}-linux-x86_64.AppImage"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-application-release
+          path: target/release-out/
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: appimage
+          path: target/release-extra/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Disk left on the runner (after a failure)
+        if: failure()
+        run: df -h . /tmp
+
+  flatpak:
+    if: inputs.flatpak
+    name: Flatpak bundle
+    needs: [identity, runner]
+    runs-on: ${{ needs.runner.outputs.heavy }}
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    env:
+      HERESIA_BUILD_NUMBER: ${{ inputs.build }}
+      HERESIA_UPDATE_CHANNEL: ${{ inputs.channel }}
+      TAG: ${{ needs.identity.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the declared toolchain and Flatpak's builder
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
+          rustup toolchain install "$version" --profile minimal
+          rustup default "$version"
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder appstream desktop-file-utils
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.freedesktop.Platform//26.08 org.freedesktop.Sdk//26.08 org.freedesktop.Sdk.Extension.rust-stable//26.08
+      - run: python3 scripts/package-flatpak.py flatpak
+      - name: Name the bundle as the release names its files
+        run: |
+          bundles=(target/distribution/flatpak-*/Heresia.flatpak)
+          [ "${#bundles[@]}" = 1 ] && [ -f "${bundles[0]}" ] || { echo "expected one Flatpak bundle, found: ${bundles[*]}"; exit 1; }
+          mkdir -p target/release-extra
+          cp "${bundles[0]}" "target/release-extra/heresia-${TAG#v}-linux-x86_64.flatpak"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: flatpak-bundle
+          path: target/release-extra/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Disk left on the runner (after a failure)
+        if: failure()
+        run: df -h . /tmp
+
+  windows:
+    needs: identity
+    uses: ./.github/workflows/windows.yml
+    with:
+      build: ${{ inputs.build }}
+      channel: ${{ inputs.channel }}
+
+  # Experimental: the release goes out without it when it fails (see `publish`).
+  macos:
+    needs: identity
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/macos.yml
+    with:
+      build: ${{ inputs.build }}
+      channel: ${{ inputs.channel }}
+
+  publish:
+    # The macOS zips are experimental: a failed macOS build leaves them out and does not hold the release back.
+    if: >-
+      !cancelled() && needs.linux.result == 'success' && needs.windows.result == 'success'
+      && (needs.flatpak.result == 'success' || (!inputs.flatpak && needs.flatpak.result == 'skipped'))
+    needs: [identity, linux, flatpak, windows, macos]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: application-release-publication
+    permissions:
+      # Build provenance for what the signed update list does not cover.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: signed-application-release
+          path: signed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: appimage
+          path: extra
+      - if: inputs.flatpak
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: flatpak-bundle
+          path: extra
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: desktop-windows
+          path: windows
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: windows-msix
+          path: windows
+      - if: needs.macos.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: macos-*
+          path: extra
+          merge-multiple: true
+      - name: Name the Windows files as the release names its files
+        env:
+          TAG: ${{ needs.identity.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mv windows/desktop-windows.tar.gz "extra/heresia-${TAG#v}-windows-x86_64.tar.gz"
+          mv windows/heresia.msix "extra/heresia-${TAG#v}-windows-x86_64.msix"
+          ls -l signed extra
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: extra/*
+      - name: Publish the signed release under the owner's account
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_TOKEN }}
+          EXPECTED_LOGIN: ${{ vars.RELEASE_PUBLISH_LOGIN }}
+          TAG: ${{ needs.identity.outputs.tag }}
+          VERSION: ${{ needs.identity.outputs.version }}
+          CHANNEL: ${{ inputs.channel }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "RELEASE_PUBLISH_TOKEN is required"; exit 1; }
+          test -n "$EXPECTED_LOGIN" || { echo "RELEASE_PUBLISH_LOGIN is required"; exit 1; }
+          login=$(gh api user --jq .login)
+          [[ ${login,,} == "${EXPECTED_LOGIN,,}" ]] || { echo "Release credential does not belong to the expected account"; exit 1; }
+          test -s signed/SHA256SUMS && test -s signed/SHA256SUMS.sig
+          prerelease=true
+          latest=false
+          if [[ $CHANNEL == stable ]]; then
+            prerelease=false
+            latest=true
+          fi
+          gh release create "$TAG" signed/* extra/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft --prerelease="$prerelease" --latest=false \
+            --title "Heresia $VERSION $CHANNEL build $BUILD" \
+            --notes "Built from $GITHUB_SHA. The Linux archive is what Heresia's updater installs: verify it with SHA256SUMS and SHA256SUMS.sig ($CHANNEL update key). AppImage, the Windows archive, the MSIX and the macOS zips carry build provenance: gh attestation verify FILE --repo $GITHUB_REPOSITORY. The MSIX is the Microsoft Store package (unsigned; the Store signs what it accepts). The Windows archive is updated by hand. macOS is experimental: the app is ad hoc signed and not notarized, so open it the first time with Control-click → Open (macOS 14) or System Settings → Privacy & Security → Open Anyway (macOS 15 and later)."
+          author=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json author --jq .author.login)
+          [[ ${author,,} == "${EXPECTED_LOGIN,,}" ]] || { echo "Release draft author does not match the expected account"; exit 1; }
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest="$latest"

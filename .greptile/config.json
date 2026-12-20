@@ -1,0 +1,66 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax"],
+  "autoReview": ["open", "push"],
+  "includeBranches": ["main", "extension"],
+  "ignorePatterns": "**/target/**\n**/Cargo.lock\nvendor/**\n.backup/**",
+  "instructions": "Heresia is a Rust 2024 native resource monitor and process workbench with optional, separately installed extensions. Report only concrete defects in behavior, security or contracts; follow .greptile/rules.md and skip style preferences.",
+  "rules": [
+    {
+      "id": "agnostic-host",
+      "rule": "The host never names a concrete extension: no extension name, ID, settings key, page or behaviour as a condition or special case. Extensions are identified by a host-assigned ID and everything they add is data rendered generically.",
+      "scope": ["crates/**"],
+      "severity": "high"
+    },
+    {
+      "id": "untrusted-extension-data",
+      "rule": "Validate and bound all guest data at each boundary. Reject unsupported values explicitly; never panic on guest input or block the UI. A failing guest stops in isolation.",
+      "scope": ["crates/heresia-api/**", "crates/heresia-plugins/**", "crates/heresia-plugin-runtime/**", "crates/heresia-app/src/plugin_host/**", "extension/**"],
+      "severity": "high"
+    },
+    {
+      "id": "quotas",
+      "rule": "Enforce the route's declared imports, granted permissions and bounds on size, rate and concurrency; never silently queue unlimited work.",
+      "scope": ["crates/heresia-api/**", "crates/heresia-plugins/**", "crates/heresia-app/src/plugin_host/**"],
+      "severity": "high"
+    },
+    {
+      "id": "unsafe-boundary",
+      "rule": "Keep native unsafe blocks narrow and document their invariants. Treat native libraries and executables as user-trusted processes, not as WASM-isolated guests.",
+      "scope": ["crates/**"],
+      "severity": "high"
+    },
+    {
+      "id": "no-secret-leaks",
+      "rule": "Secret text stays in the OS credential store or an origin-bound HTTP operation; never put it in guest processes, logs, diagnostics, accessibility, clipboard or error messages.",
+      "severity": "high"
+    },
+    {
+      "id": "explicit-unsupported",
+      "rule": "Unsupported capabilities and errors stay explicit: no fake fields, hidden no-ops, invented fallbacks or compatibility aliases without a real consumer.",
+      "severity": "medium"
+    },
+    {
+      "id": "reuse",
+      "rule": "Reuse the existing helper, component or path instead of adding a parallel one; do not merge distinct semantics into a flag-heavy abstraction.",
+      "severity": "medium"
+    },
+    {
+      "id": "behavioural-tests",
+      "rule": "Tests assert behaviour (state transitions, validation, errors, limits), not source strings, echoed fields or non-emptiness.",
+      "severity": "medium"
+    },
+    {
+      "id": "submission-shape",
+      "rule": "An extension submission changes only its own source directory, declares each needed permission and origin, includes LICENSE and NOTICE, and does not commit build outputs or depend on host internals.",
+      "scope": ["extension/**"],
+      "severity": "high"
+    },
+    {
+      "id": "workflow-trust",
+      "rule": "Build untrusted submissions without signing secrets. Keep exact commit binding, digest checks and maintainer approval intact. Never widen write permissions or introduce unsigned publishing fallbacks.",
+      "scope": [".github/workflows/**"],
+      "severity": "high"
+    }
+  ]
+}
