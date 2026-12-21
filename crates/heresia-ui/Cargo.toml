@@ -20,7 +20,7 @@ freya-clipboard = "=0.6.0-alpha.4"
 freya-components = "=0.6.0-alpha.4"
 freya-core = "=0.6.0-alpha.4"
 freya-edit = "=0.6.0-alpha.4"
-freya-engine = "=0.6.0-alpha.4"
+freya-engine = "=0.6.0-alpha.5"
 freya-winit = { version = "=0.6.0-alpha.4", features = ["platform-text-gamma"] }
 freya-testing = "=0.6.0-alpha.4"
 torin = "=0.6.0-alpha.4"
