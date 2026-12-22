@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Operate/contrast.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: two-tone; line is currentColor, fills use role colours #7AD6C5 (tint), #F2A65A (spark), #EE7B64 (warm) that glyph.rs substitutes. -->
+  <circle cx="24" cy="24" r="20" fill="#7AD6C5" fill-opacity="0.28" />
+  <path d="M24 10V38" stroke="#F2A65A" stroke-width="4" stroke-linecap="round" />
+  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="4" />
+</svg>

@@ -1,0 +1,11 @@
+api_version = 2
+id = "hello-guest"
+name = "Hello guest"
+version = "0.1.0"
+description = "A minimal WASM guest that adds one settings section."
+capabilities = ["settings-section"]
+
+[service]
+kind = "wasm"
+abi = 1
+file = "hello_guest.wasm"

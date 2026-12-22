@@ -1,0 +1,16 @@
+[package]
+name = "heresia-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "CPU rasterization of bounded hosted canvases in an extension worker"
+
+[dependencies]
+heresia-api.workspace = true
+xen-draw.workspace = true
+xen-scene.workspace = true
+
+[lints]
+workspace = true

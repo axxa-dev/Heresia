@@ -1,0 +1,156 @@
+name: Release deployment
+# Explicit request only (Actions → Run workflow). Publishes one release build (release.yml) on GitHub and builds nothing.
+# It may be repeated without publishing twice. With nothing ticked it only says what the build holds.
+run-name: Release deployment ${{ inputs.channel }}.${{ inputs.build }}
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel of the release build
+        type: choice
+        options: [dev, pre, stable]
+        default: dev
+      build:
+        description: Build number of the release build
+        type: string
+        required: true
+      github:
+        description: GitHub release (takes the macOS zips the build holds, which cannot be added later)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-deployment
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'axxa-dev/Heresia'
+    name: Find the build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+      sha: ${{ steps.find.outputs.sha }}
+      version: ${{ steps.find.outputs.version }}
+      tag: ${{ steps.find.outputs.tag }}
+      signed: ${{ steps.find.outputs.signed }}
+      extra: ${{ steps.find.outputs.extra }}
+    steps:
+      - name: The newest run of this build number, and what it holds
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ inputs.channel }}
+          BUILD: ${{ inputs.build }}
+          TO_GITHUB: ${{ inputs.github }}
+        run: |
+          set -euo pipefail
+          case "$BUILD" in ''|*[!0-9]*|0*) echo "::error::build must be a whole number of at least 1"; exit 1 ;; esac
+          # Only runs of the release build itself, dispatched on main: a pull request can make neither.
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&event=workflow_dispatch&per_page=100" \
+            --jq '.workflow_runs[] | select(.display_title == "Release build " + env.CHANNEL + "." + env.BUILD)
+                  | [.id, .head_sha, .status] | join(" ")' | sed -n 1p)
+          [ -n "$found" ] || { echo "::error::no release build $CHANNEL.$BUILD was found; run \"Release build\" first"; exit 1; }
+          read -r run sha status <<< "$found"
+          version=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$GITHUB_REPOSITORY/contents/Cargo.toml?ref=$sha" \
+            | python3 -c 'import sys, tomllib; print(tomllib.load(sys.stdin.buffer)["workspace"]["package"]["version"])')
+          # Exact artifacts, not names: a build repeated while the publication waits for approval cannot change what is sent.
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not) | {name, id}] | group_by(.name) | map(max_by(.id)) | tojson')
+          held() { jq -r --arg name "$1" '[.[] | select(.name | test($name)) | .id | tostring] | join(",")' <<< "$artifacts"; }
+          signed=$(held '^signed-application-release$')
+          files=$(held '^release-files$')
+          macos=$(held '^macos-')
+          printf '%s\n' "run=$run" "sha=$sha" "version=$version" "tag=v$version-$CHANNEL.$BUILD" \
+            "signed=$signed" "extra=$files${macos:+,$macos}" >> "$GITHUB_OUTPUT"
+          row() { echo "| $1 | $([ -n "$2" ] && echo yes || echo no) |"; }
+          {
+            echo "### v$version-$CHANNEL.$BUILD"
+            echo "[Build run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run) of \`${sha:0:7}\`$([ "$status" = completed ] || echo ', still running')"
+            echo
+            echo "| Held by the build | |"
+            echo "|---|---|"
+            row "Signed Linux programs" "$signed"
+            row "AppImage, Windows archive and MSIX" "$files"
+            row "macOS (experimental)" "$macos"
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Said here, before an approval is asked for.
+          if [ "$TO_GITHUB" = true ]; then
+            [ "$status" = completed ] || { echo "::error::the build is still running, and its other files could not be added to the release later"; exit 1; }
+            [ -n "$signed" ] && [ -n "$files" ] || { echo "::error::the build does not hold the Linux and Windows files (files are kept 14 days)"; exit 1; }
+          fi
+
+  github:
+    if: inputs.github
+    name: GitHub release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: application-release-publication
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.signed }}
+          merge-multiple: true
+          path: signed
+          run-id: ${{ needs.build.outputs.run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.extra }}
+          merge-multiple: true
+          path: extra
+          run-id: ${{ needs.build.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Publish the signed release under the owner's account
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_LOGIN: ${{ vars.RELEASE_PUBLISH_LOGIN }}
+          SHA: ${{ needs.build.outputs.sha }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+          CHANNEL: ${{ inputs.channel }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "RELEASE_PUBLISH_TOKEN is required"; exit 1; }
+          test -n "$EXPECTED_LOGIN" || { echo "RELEASE_PUBLISH_LOGIN is required"; exit 1; }
+          login=$(gh api user --jq .login)
+          [[ ${login,,} == "${EXPECTED_LOGIN,,}" ]] || { echo "Release credential does not belong to the expected account"; exit 1; }
+          test -s signed/SHA256SUMS && test -s signed/SHA256SUMS.sig
+          releases=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.tag_name == env.TAG) | "\(.id) \(.draft)"')
+          if grep -q ' false$' <<< "$releases"; then
+            # Nothing is added to a published release.
+            [[ $(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha) == "$SHA" ]] || { echo "$TAG is published from another commit"; exit 1; }
+            echo "$TAG was already published: nothing changed" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # A draft an earlier attempt left behind.
+          while read -r id _; do
+            if [[ -n $id ]]; then gh api --method DELETE "repos/$GH_REPO/releases/$id"; fi
+          done <<< "$releases"
+          # The updater only moves forward, so a release older than a published one would reach nobody.
+          newest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
+            | sed -n 's#^refs/tags/v[0-9.]*-[a-z]*\.\([0-9]*\)$#\1#p' | sort -n | tail -n 1)
+          [[ -z $newest || $BUILD -gt $newest ]] || { echo "build $BUILD is not newer than the published build $newest"; exit 1; }
+          prerelease=true
+          latest=false
+          if [[ $CHANNEL == stable ]]; then
+            prerelease=false
+            latest=true
+          fi
+          gh release create "$TAG" signed/* extra/* --target "$SHA" \
+            --draft --prerelease="$prerelease" --latest=false \
+            --title "Heresia $VERSION $CHANNEL build $BUILD" \
+            --notes "Built from $SHA. The Linux archive is what Heresia's updater installs: verify it with SHA256SUMS and SHA256SUMS.sig ($CHANNEL update key). AppImage, the Windows archive, the MSIX and the macOS zips carry build provenance: gh attestation verify FILE --repo $GH_REPO. The MSIX is the Microsoft Store package (unsigned; the Store signs what it accepts). The Windows archive is updated by hand. macOS is experimental: the app is ad hoc signed and not notarized, so open it the first time with Control-click → Open (macOS 14) or System Settings → Privacy & Security → Open Anyway (macOS 15 and later)."
+          author=$(gh release view "$TAG" --json author --jq .author.login)
+          [[ ${author,,} == "${EXPECTED_LOGIN,,}" ]] || { echo "Release draft author does not match the expected account"; exit 1; }
+          gh release edit "$TAG" --draft=false --latest="$latest"
+          echo "Published $GITHUB_SERVER_URL/$GH_REPO/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
