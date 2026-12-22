@@ -1,0 +1,37 @@
+api_version = 2
+id = "api-test-peer"
+name = "API Test Peer"
+version = "0.1.0"
+description = "Private service-router fixture for the automated API test; not a user-facing plugin."
+platforms = ["linux"]
+capabilities = ["service-bridge"]
+
+[service]
+kind = "wasm"
+abi = 1
+file = "test.wasm"
+
+[[settings]]
+key = "probe_identity"
+label = "Test package identity"
+kind = { type = "choice", options = ["api-test-peer"] }
+default = "api-test-peer"
+
+[[exports]]
+service = "probe"
+version = 1
+description = "Synthetic round-trips for Application API Test"
+consumers = ["test"]
+
+[exports.methods.echo]
+description = "Echo the explicit test payload"
+capability = "process-data"
+
+[exports.methods.broadcast]
+description = "Publish an explicit test marker then acknowledge it"
+
+[exports.methods.hold]
+description = "Hold a reply until the caller cancels its own ticket"
+
+[exports.events.sample]
+description = "Synthetic marker; does not contain process data"

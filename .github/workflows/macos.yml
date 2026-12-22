@@ -1,0 +1,87 @@
+name: macOS programs
+# Heresia for macOS, optimized build, staged as Heresia.app by scripts/stage-macos.py and zipped, one zip per processor.
+# EXPERIMENTAL: the signature is ad hoc (no Developer ID) and nothing is notarized, so the zip is outside the signed
+# update list, carries build provenance from the release, and is updated by hand. Called by the release workflow;
+# dispatched alone it builds the same zips as artifacts and publishes nothing.
+on:
+  workflow_call:
+    inputs:
+      build:
+        type: string
+        required: true
+      channel:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number the programs carry (a check build; nothing is published)
+        type: string
+        required: true
+      channel:
+        description: Release channel of the programs
+        type: choice
+        options: [dev, pre, stable]
+        default: dev
+permissions:
+  contents: read
+jobs:
+  macos:
+    if: github.repository == 'axxa-dev/Heresia'
+    name: macOS programs (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: aarch64
+            runner: macos-15
+          - architecture: x86_64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      # Build provenance: the zip is outside the signed update list.
+      id-token: write
+      attestations: write
+    env:
+      HERESIA_BUILD_NUMBER: ${{ inputs.build }}
+      HERESIA_UPDATE_CHANNEL: ${{ inputs.channel }}
+      CARGO_INCREMENTAL: '0'
+      RUSTUP_AUTO_INSTALL: '1'
+    steps:
+      - name: Build number and channel
+        run: |
+          case "$HERESIA_BUILD_NUMBER" in ''|*[!0-9]*|0*) echo "build must be a whole number of at least 1"; exit 1 ;; esac
+          case "$HERESIA_UPDATE_CHANNEL" in dev|pre|stable) ;; *) echo "unknown channel $HERESIA_UPDATE_CHANNEL"; exit 1 ;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Programs (optimized)
+        run: bash build.sh desktop
+      - name: Stage Heresia.app and zip it as the release names its files
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          set -euo pipefail
+          python3 scripts/stage-macos.py --programs target/release --out target/distribution/macos
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          mkdir -p target/release-extra
+          zip="target/release-extra/heresia-$version-$HERESIA_UPDATE_CHANNEL.$HERESIA_BUILD_NUMBER-macos-$ARCHITECTURE.zip"
+          # ditto keeps the bundle's signature, extended attributes and symbolic links, as Finder's Compress does.
+          ditto -c -k --sequesterRsrc --keepParent target/distribution/macos/Heresia.app "$zip"
+          codesign --verify --deep --strict target/distribution/macos/Heresia.app
+          ls -l "$zip"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: target/release-extra/*.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-${{ matrix.architecture }}
+          path: target/release-extra/*.zip
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      - name: Disk left on the runner (after a failure)
+        if: failure()
+        run: df -h .

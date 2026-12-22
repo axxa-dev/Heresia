@@ -1,0 +1,9 @@
+{
+  "uuid": "heresia-window-target@DarkPhilosophy.github.io",
+  "name": "Heresia window target",
+  "description": "Lets Heresia ask which window you press, for Identify window and Kill window. It answers only while Heresia asks, names the process and the title of the pressed window, and changes nothing.",
+  "shell-version": [
+    "51"
+  ],
+  "url": "https://github.com/DarkPhilosophy/Heresia"
+}

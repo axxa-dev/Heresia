@@ -1,0 +1,88 @@
+name: Windows programs
+on:
+  workflow_call:
+    inputs:
+      build:
+        type: string
+        required: true
+      channel:
+        type: string
+        required: false
+        default: dev
+  workflow_dispatch:
+    inputs:
+      build:
+        type: string
+        required: true
+        description: Increasing build component of the Store version (1–65535)
+      channel:
+        description: Release channel of the programs
+        type: choice
+        options: [dev, pre, stable]
+        default: dev
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: github.repository == 'axxa-dev/Heresia'
+    runs-on: windows-2025
+    timeout-minutes: 180
+    env:
+      HERESIA_BUILD_NUMBER: ${{ inputs.build }}
+      HERESIA_UPDATE_CHANNEL: ${{ inputs.channel || 'dev' }}
+      CARGO_INCREMENTAL: '0'
+      RUSTUP_AUTO_INSTALL: '1'
+    steps:
+      - name: Validate the build number
+        shell: bash
+        run: |
+          [[ $HERESIA_BUILD_NUMBER =~ ^[1-9][0-9]{0,4}$ && $HERESIA_BUILD_NUMBER -le 65535 ]]
+          [[ $HERESIA_UPDATE_CHANNEL =~ ^(dev|pre|stable)$ ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Stage the Windows desktop executables
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash build.sh desktop > program-paths.txt
+          mkdir -p target/ci-artifact
+          test -s program-paths.txt
+          while IFS= read -r program; do
+            program=$(cygpath -u "$program")
+            test -f "$program"
+            cp -- "$program" target/ci-artifact/
+          done < program-paths.txt
+          cp LICENSE NOTICE target/ci-artifact/
+          target/ci-artifact/heresia.exe --version
+          tar -C target/ci-artifact -czf desktop-windows.tar.gz .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-windows
+          path: desktop-windows.tar.gz
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+      - name: Validate Partner Center identity
+        shell: pwsh
+        env:
+          MSIX_IDENTITY: ${{ vars.MSIX_IDENTITY }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+          MSIX_PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY }}
+        run: |
+          if (-not ($env:MSIX_IDENTITY -and $env:MSIX_PUBLISHER -and $env:MSIX_PUBLISHER_DISPLAY)) {
+            throw 'Configure the three MSIX product identity variables from Partner Center.'
+          }
+          ./packaging/windows/pack-msix.ps1 -Programs target/ci-artifact -Output target/windows/heresia.msix `
+            -Build $env:HERESIA_BUILD_NUMBER -Identity $env:MSIX_IDENTITY -Publisher $env:MSIX_PUBLISHER `
+            -PublisherDisplay $env:MSIX_PUBLISHER_DISPLAY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-msix
+          path: target/windows/heresia.msix
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14

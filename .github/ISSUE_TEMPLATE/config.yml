@@ -1,0 +1,3 @@
+# Use synthetic data only. Never share real process lists, private paths, keys,
+# credentials or unredacted diagnostics. Follow SECURITY.md for vulnerabilities.
+blank_issues_enabled: true

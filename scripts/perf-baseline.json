@@ -1,0 +1,46 @@
+{
+  "_about": "Versioned CPU benchmark budgets for cargo xtask bench (synthetic Xen workbench frames and process projection, CPU only). The projection references are medians of 3 release runs on the reference machine (8-core Coffee Lake, CPU 7 offline).",
+  "_changes": [
+    "2026-10-28 initial baseline from commit 79d1564",
+    "2026-10-29 projection_worker_cpu_p99_ms now times projection::project (tree view, the default) instead of the flat view::project; baseline re-measured: 1k 0.16 ms, 10k 2.7 ms",
+    "2026-11-21 the renderer cutover changed ui_cpu_p99_ms from egui construction to Freya workbench update and layout. The old 0.16 ms relative reference is not comparable; retain the 2 ms absolute budget and leave the new relative reference unset until a run meets the load guard.",
+    "2026-12-20 the window moved from Freya to Xen: ui_cpu_p99_ms now times one Xen frame of the workbench (scene composition, no GPU). Retain the 2 ms absolute budget; the relative reference stays unset until a run meets the load guard."
+  ],
+  "environment": {
+    "max_load_avg": 4.0,
+    "max_cv": 0.35
+  },
+  "scenarios": {
+    "1k": {
+      "processes": 1000,
+      "frames": 120,
+      "metrics": {
+        "ui_cpu_p99_ms": {
+          "budget": 2.0
+        },
+        "projection_worker_cpu_p99_ms": {
+          "baseline": 0.16,
+          "budget": 5.0,
+          "warn_rel": 0.5,
+          "fail_rel": 1.5
+        }
+      }
+    },
+    "10k": {
+      "processes": 10000,
+      "frames": 120,
+      "metrics": {
+        "ui_cpu_p99_ms": {
+          "budget": 2.0,
+          "note": "Projection is measured separately."
+        },
+        "projection_worker_cpu_p99_ms": {
+          "baseline": 2.7,
+          "budget": 10.0,
+          "warn_rel": 0.5,
+          "fail_rel": 1.5
+        }
+      }
+    }
+  }
+}
