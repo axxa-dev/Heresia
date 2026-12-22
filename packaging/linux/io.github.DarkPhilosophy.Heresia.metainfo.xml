@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.DarkPhilosophy.Heresia</id>
+  <name>Heresia</name>
+  <summary>Inspect local processes and system resources</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="io.github.darkphilosophy">
+    <name>DarkPhilosophy</name>
+  </developer>
+  <description>
+    <p>A native system workbench for inspecting running applications, processes, services, containers and performance.</p>
+  </description>
+  <url type="homepage">https://heresia.axxa.dev/</url>
+  <launchable type="desktop-id">io.github.DarkPhilosophy.Heresia.desktop</launchable>
+  <categories>
+    <category>System</category>
+    <category>Monitor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.1.0" date="2026-12-20" type="development" />
+  </releases>
+</component>

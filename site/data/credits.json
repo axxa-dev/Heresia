@@ -1,0 +1,26 @@
+{
+  "about": "The credits as the application's own About page lists them (crates/heresia-ui/src/window/settings_view/about.rs). Checked against that file by `python3 site/build.py --claims`; change the application first, then this file.",
+  "groups": [
+    {
+      "title": "Native interface",
+      "credits": [
+        {"name": "Xen", "package": "xen-ui", "license": "Apache-2.0", "purpose": "Windows, input, layout and rendering on software, OpenGL ES, Vulkan and Metal.", "url": "https://xen.axxa.dev"},
+        {"name": "Xen kit", "package": "xen-kit", "license": "Apache-2.0", "purpose": "Standard controls: switches, choices and scrollbars.", "url": "https://github.com/axxa-dev/Xen"},
+        {"name": "tiny-skia", "package": "tiny-skia", "license": "BSD-3-Clause", "purpose": "Vector rasterisation for outlines, text and the interface glyphs.", "url": "https://github.com/linebender/tiny-skia"},
+        {"name": "resvg", "package": "resvg", "license": "Apache-2.0 OR MIT", "purpose": "Reading the interface glyphs from SVG.", "url": "https://github.com/linebender/resvg"},
+        {"name": "HarfRust", "package": "harfrust", "license": "MIT", "purpose": "Text shaping.", "url": "https://github.com/harfbuzz/harfrust"},
+        {"name": "Fontations", "package": "read-fonts", "license": "MIT OR Apache-2.0", "purpose": "Reading font files.", "url": "https://github.com/googlefonts/fontations"},
+        {"name": "Noto Sans", "package": "ttf-noto-sans", "license": "Apache-2.0", "purpose": "Fallback typeface embedded by the drawing library. Copyright 2012 Google Inc.", "url": "https://github.com/gifnksm/ttf-noto-sans"},
+        {"name": "IconPark", "package": null, "license": "Apache-2.0", "purpose": "Adapted interface glyphs. Copyright 2019-present Bytedance Inc.", "url": "https://github.com/bytedance/IconPark"},
+        {"name": "Quicksand", "package": null, "license": "OFL-1.1", "purpose": "The interface typeface, embedded in the program. Copyright 2011 The Quicksand Project Authors.", "url": "https://github.com/andrew-paglinawan/QuicksandFamily"}
+      ]
+    },
+    {
+      "title": "Monitoring and extensions",
+      "credits": [
+        {"name": "sysinfo", "package": "sysinfo", "license": "MIT", "purpose": "Process and system resource measurements.", "url": "https://github.com/GuillaumeGomez/sysinfo"},
+        {"name": "Wasmi", "package": "wasmi", "license": "MIT OR Apache-2.0", "purpose": "WebAssembly interpreter for bounded guest processes.", "url": "https://github.com/wasmi-labs/wasmi"}
+      ]
+    }
+  ]
+}

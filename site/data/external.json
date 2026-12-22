@@ -1,0 +1,11 @@
+{
+  "about": "The only places a page of this site links out to, besides the credits in data/credits.json. check.py refuses any other external address; each one is opened by the visitor's own click, never loaded by the page.",
+  "allowed": [
+    "https://github.com/axxa-dev/Heresia",
+    "https://ko-fi.com/DarkPhilosophy",
+    "https://github.com/DarkPhilosophy",
+    "https://www.apache.org/licenses/LICENSE-2.0",
+    "https://github.com/rsms/inter",
+    "https://fontsource.org/fonts/inter"
+  ]
+}

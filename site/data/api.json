@@ -1,0 +1,36 @@
+{
+  "about": "What the extensions page and the home page say about permissions and host services. Every row is checked against docs/api/manifests.md and docs/api/host-services.md by `python3 site/build.py --claims`; change the docs first, then this file.",
+  "capabilities": [
+    {"id": "workspace", "label": "Workspace", "prompt": "Add a page to the main navigation."},
+    {"id": "hosted-page", "label": "Page lifecycle", "prompt": "Receive events for this extension's open pages and panels."},
+    {"id": "canvas", "label": "Hosted canvas", "prompt": "Draw and receive local activation in this extension's own pages and panels."},
+    {"id": "side-panel", "label": "Side panels", "prompt": "Add panels and receive their placement in the window."},
+    {"id": "attached-window", "label": "Attached windows", "prompt": "Offer small windows attached to the sides of the Heresia window, and receive where they stand."},
+    {"id": "process-column", "label": "Process columns", "prompt": "Add columns and populate their cells."},
+    {"id": "process-menu", "label": "Process menu", "prompt": "Add actions that receive the targeted process, including its executable path."},
+    {"id": "inspector-tab", "label": "Process inspector", "prompt": "Add an inspector tab and receive the selected process, including its executable path."},
+    {"id": "status", "label": "Status bar", "prompt": "Add information and actions to the status bar."},
+    {"id": "settings-section", "label": "Settings", "prompt": "Add a section to this plugin's settings."},
+    {"id": "notifications", "label": "Notifications", "prompt": "Show notifications in the window and, when asked for, on the desktop while the window is not in front."},
+    {"id": "device-card", "label": "Device cards", "prompt": "Add a selectable card and its details to Performance."},
+    {"id": "process-data", "label": "Process inventory", "prompt": "Read the process count and changes to process IDs, names, start times and executable paths."},
+    {"id": "app-control", "label": "Control application", "prompt": "Override built-in UI, change panel layouts and invoke host commands."},
+    {"id": "service-bridge", "label": "Extension services", "prompt": "Exchange messages only with named extensions on approved service routes."},
+    {"id": "search-commands", "label": "Search commands", "prompt": "Handle registered commands submitted in Search, without receiving other search text."},
+    {"id": "network", "label": "Network", "prompt": "Send HTTPS requests to the origins this extension declares."},
+    {"id": "executable-read", "label": "Executable contents", "prompt": "Read and hash executables of processes this extension receives."},
+    {"id": "storage", "label": "Private storage", "prompt": "Keep this extension's own data between runs."},
+    {"id": "history", "label": "Recorded history", "prompt": "Read the recorded measurements of this computer's devices over time, not its processes."}
+  ],
+  "host_methods": [
+    {"route": "http.request", "grants": ["network"], "summary": "HTTPS GET, POST or PUT to an origin the manifest declares. A file upload also needs executable-read and a one-use confirmation."},
+    {"route": "files.sha256", "grants": ["process-data", "executable-read"], "summary": "The SHA-256 and size of the executable of a process the extension was given; never its bytes."},
+    {"route": "storage.get", "grants": ["storage"], "summary": "Read a JSON value and its revision from the extension's own namespace."},
+    {"route": "storage.put", "grants": ["storage"], "summary": "Write a value, optionally only if the revision still matches (compare and set)."},
+    {"route": "storage.delete", "grants": ["storage"], "summary": "Delete a key, optionally only at an expected revision."},
+    {"route": "storage.list", "grants": ["storage"], "summary": "List the extension's own keys."},
+    {"route": "history.read", "grants": ["history"], "summary": "The recorded measurements of a time: mean and highest value of each point, and the times nothing was recorded; never a process."},
+    {"route": "time.now", "grants": [], "summary": "The host's wall-clock time in milliseconds."},
+    {"route": "time.sleep", "grants": [], "summary": "A timer: a reply after 1 ms to 1 hour."}
+  ]
+}

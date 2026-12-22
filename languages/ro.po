@@ -1,0 +1,152 @@
+# Romanian for the native interface.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"X-Language-Name: Română\n"
+"X-Translation: ai\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+msgid "A renderer change takes effect after restarting the application."
+msgstr "Schimbarea motorului de randare intră în vigoare după repornirea aplicației."
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Accent color"
+msgstr "Culoare de accent"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "Apps"
+msgstr "Aplicații"
+
+msgid "Binds"
+msgstr "Scurtături"
+
+msgid "Blue"
+msgstr "Albastru"
+
+msgid "Choose the language of the interface. Untranslated text stays in English."
+msgstr "Alege limba interfeței. Textele netraduse rămân în engleză."
+
+msgid "Close settings"
+msgstr "Închide setările"
+
+msgid "Close window"
+msgstr "Închide fereastra"
+
+msgid "Containers"
+msgstr "Containere"
+
+msgid "Dark theme"
+msgstr "Temă întunecată"
+
+msgid "Demo · read-only example data"
+msgstr "Demo · date de exemplu, doar pentru citire"
+
+msgid "Diagnostics"
+msgstr "Diagnosticare"
+
+msgid "Edit or clear the search to see other settings."
+msgstr "Modifică sau golește căutarea ca să vezi alte setări."
+
+msgid "Every panel has a fine border. At 0 the panels touch and the borders read as lines; the most is 24."
+msgstr "Fiecare panou are un chenar fin. La 0 panourile se ating, iar chenarele se citesc ca linii; maximul este 24."
+
+msgid "Extensions"
+msgstr "Extensii"
+
+msgid "Give text its own size; the rest of the interface keeps the size above."
+msgstr "Alege o dimensiune separată pentru text. Restul interfeței păstrează dimensiunea de mai sus."
+
+msgid "Graphics renderer"
+msgstr "Motor de randare"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Interface"
+msgstr "Interfață"
+
+msgid "Interface and text"
+msgstr "Interfață și text"
+
+msgid "Interface scaling"
+msgstr "Scalarea interfeței"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Maximize window"
+msgstr "Maximizează fereastra"
+
+msgid "Minimize window"
+msgstr "Minimizează fereastra"
+
+msgid "Monitoring"
+msgstr "Monitorizare"
+
+msgid "Moving"
+msgstr "Se mută"
+
+msgid "Navigation layout"
+msgstr "Navigare"
+
+msgid "No matching settings"
+msgstr "Nicio setare nu corespunde"
+
+msgid "Panels"
+msgstr "Panouri"
+
+msgid "Performance"
+msgstr "Performanță"
+
+msgid "Permissions"
+msgstr "Permisiuni"
+
+msgid "Pure black across the window, tables, panels and controls."
+msgstr "Negru pur în fereastră, tabele, panouri și controale."
+
+msgid "Red"
+msgstr "Roșu"
+
+msgid "Reduce motion"
+msgstr "Redu animațiile"
+
+msgid "Reset"
+msgstr "Resetează"
+
+msgid "Restore window"
+msgstr "Restaurează fereastra"
+
+msgid "Save preferences"
+msgstr "Salvează preferințele"
+
+msgid "Scale text separately"
+msgstr "Scalează textul separat"
+
+msgid "Services"
+msgstr "Servicii"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Settings dialog"
+msgstr "Fereastra de setări"
+
+msgid "Space between panels"
+msgstr "Spațiu între panouri"
+
+msgid "Switch workspaces, open docks and search without transitions."
+msgstr "Schimbă spațiile de lucru, deschide panourile și caută fără animații."
+
+msgid "Tables & columns"
+msgstr "Tabele și coloane"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Theme"
+msgstr "Temă"

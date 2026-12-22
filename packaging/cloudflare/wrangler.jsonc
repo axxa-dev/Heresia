@@ -1,0 +1,17 @@
+// The website at heresia.axxa.dev: the stage of site/build.py served as static assets, no Worker code. The custom
+// domain makes its own DNS record and certificate. Stage first (README.md).
+{
+  "name": "heresia-site",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "../../target/site-stage",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "heresia.axxa.dev", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}

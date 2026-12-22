@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Derived from IconPark source/Character/close.svg at 8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0, Copyright 2019-present Bytedance Inc. Changed: stroke uses the role colour #EE7B64 (warm) that glyph.rs substitutes. -->
+  <path d="M8 8L40 40" stroke="#EE7B64" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M8 40L40 8" stroke="#EE7B64" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

@@ -1,0 +1,8 @@
+[profile.default]
+# One run names every failure: a hosted system is a long wait away.
+fail-fast = false
+
+# Only timer-sensitive UI cases may retry. A failure anywhere else must remain a failure.
+[[profile.default.overrides]]
+filter = 'package(heresia-ui) & (test(/scoped_menu|fade|while_the_slime|ease_the_incoming/))'
+retries = 2

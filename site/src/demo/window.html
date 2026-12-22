@@ -1,0 +1,107 @@
+<div class="appwin" id="window-model" data-appwin role="region" aria-label="Heresia, an interactive model of the application window">
+<header class="appwin-bar">
+<div class="appwin-lead">
+<button class="w-icon" type="button" data-act="devices" aria-label="Show hardware selector" aria-pressed="false">{{glyph sidebar}}</button>
+<button class="w-icon" type="button" data-act="quick" aria-label="Quick graphs" aria-pressed="false">{{glyph graph}}</button>
+</div>
+<div class="appwin-tabs" role="tablist" aria-label="Views of the application">
+<button class="w-tab" type="button" role="tab" id="w-tab-performance" aria-controls="w-view-performance" aria-selected="false" tabindex="-1" data-view="performance">{{glyph performance}}<span class="w-tab-name">Performance</span></button>
+<button class="w-tab" type="button" role="tab" id="w-tab-apps" aria-controls="w-view-apps" aria-selected="true" data-view="apps">{{glyph apps}}<span class="w-tab-name">Apps</span></button>
+<button class="w-tab" type="button" role="tab" id="w-tab-services" aria-controls="w-view-services" aria-selected="false" tabindex="-1" data-view="services">{{glyph services}}<span class="w-tab-name">Services</span></button>
+<button class="w-tab" type="button" role="tab" id="w-tab-containers" aria-controls="w-view-containers" aria-selected="false" tabindex="-1" data-view="containers">{{glyph containers}}<span class="w-tab-name">Containers</span></button>
+</div>
+<div class="appwin-trail">
+<button class="w-icon" type="button" data-act="more" aria-label="Actions for this view" aria-haspopup="menu" aria-expanded="false">{{glyph more}}</button>
+<button class="w-icon" type="button" data-act="find" aria-label="Search (Ctrl+F)" aria-haspopup="true" aria-expanded="false">{{glyph search}}</button>
+<button class="w-icon" type="button" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">{{glyph bell}}</button>
+<div class="appwin-discs" role="group" aria-label="Window">
+<button class="w-disc is-accent" type="button" data-act="settings" aria-label="Settings" aria-pressed="false">{{glyph settings}}</button>
+<button class="w-disc is-amber" type="button" data-act="minimize" aria-label="Minimize window"><svg class="w-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M8.5 13h9"/></svg></button>
+<button class="w-disc is-green" type="button" data-act="maximize" aria-label="Maximize window" aria-pressed="false"><svg class="w-mark mark-max" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="9" height="9"/></svg><svg class="w-mark mark-restore" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M10.5 8h7.5v7.5"/><rect x="8" y="10.5" width="7.5" height="7.5"/></svg></button>
+<button class="w-disc is-coral" type="button" data-act="close" aria-label="Close window"><svg class="w-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M9 9l8 8M17 9l-8 8"/></svg></button>
+</div>
+</div>
+</header>
+<div class="appwin-find" id="w-find" hidden>
+<span class="w-find-icon" aria-hidden="true">{{glyph search}}</span>
+<div class="w-find-box" id="w-find-box" role="searchbox" contenteditable="true" spellcheck="false" autocapitalize="off" aria-label="Filter the list" aria-describedby="w-find-hint" data-placeholder="Type to filter this list"></div>
+<span class="w-find-hint" id="w-find-hint">Ctrl+F filters this model · Escape clears</span>
+<button class="w-icon" type="button" data-act="find-close" aria-label="Close search">{{glyph close}}</button>
+</div>
+<div class="appwin-main">
+<aside class="w-devices" id="w-devices" aria-label="Devices" hidden><h2 class="visually-hidden">Devices</h2><div class="w-device-list" id="w-device-list"></div></aside>
+<div class="appwin-views">
+<div class="w-quick" id="w-quick" hidden></div>
+<section class="w-view" id="w-view-apps" role="tabpanel" aria-labelledby="w-tab-apps" tabindex="0" data-view="apps">
+<div class="w-scroll">
+<table class="w-table w-apps" aria-label="Processes grouped by application">
+<caption class="visually-hidden">Processes, under the application they belong to</caption>
+<thead><tr><th scope="col">Name</th><th scope="col" class="w-num w-col-pid">PID</th><th scope="col" class="w-num w-col-mem">Memory</th><th scope="col" class="w-num w-col-cpu">CPU %</th><th scope="col" class="w-num w-col-gpu">GPU %</th><th scope="col" class="w-num w-col-gpumem">GPU memory</th><th scope="col" class="w-num w-col-threads">Threads</th></tr></thead>
+<tbody id="w-rows"></tbody>
+</table>
+<p class="w-empty" id="w-empty" hidden></p>
+</div>
+<noscript><p class="w-fallback">This interactive model needs JavaScript. The pictures further down the page show the same screens on example data.</p></noscript>
+</section>
+<section class="w-view" id="w-view-performance" role="tabpanel" aria-labelledby="w-tab-performance" tabindex="0" data-view="performance" hidden>
+<div class="w-perf">
+<div class="w-detail">
+<div class="w-detail-head"><h2 class="w-detail-title" id="w-device-title">CPU</h2><span class="w-detail-desc" id="w-device-desc"></span></div>
+<div class="w-graphs" id="w-graph-list"></div>
+<div class="w-measure"><h3>Live measurements</h3><div class="w-scroll w-measure-scroll"><table class="w-table w-measure-table" aria-label="Readings of the selected device"><caption class="visually-hidden">Current readings, with the ones the system does not expose left unavailable</caption><thead><tr><th scope="col">Metric</th><th scope="col" class="w-num">Value</th></tr></thead><tbody id="w-measure-rows"></tbody></table></div></div>
+</div>
+</div>
+</section>
+<section class="w-view" id="w-view-services" role="tabpanel" aria-labelledby="w-tab-services" tabindex="0" data-view="services" hidden>
+<div class="w-toolbar">
+<div class="w-chips" role="group" aria-label="Scope"><button class="w-chip" type="button" data-scope="System" aria-pressed="true">System</button><button class="w-chip" type="button" data-scope="User" aria-pressed="false">User</button></div>
+<button class="w-textbutton" type="button" data-act="service-state" aria-haspopup="menu" aria-expanded="false">State filter: All states</button>
+<button class="w-textbutton" type="button" data-act="service-refresh">Refresh</button>
+<p class="w-toolbar-note" id="w-service-note">Native services on example data; listing them changes nothing.</p>
+</div>
+<h2 class="visually-hidden">Native services, by scope</h2>
+<div class="w-scroll"><table class="w-table w-services" aria-label="Native services"><caption class="visually-hidden">Services of the selected scope</caption><thead><tr><th scope="col">Name</th><th scope="col" class="w-num w-col-pid">PID</th><th scope="col">State</th><th scope="col" class="w-col-desc">Description</th></tr></thead><tbody id="w-service-rows"></tbody></table><p class="w-empty" id="w-service-empty" hidden></p></div>
+</section>
+<section class="w-view" id="w-view-containers" role="tabpanel" aria-labelledby="w-tab-containers" tabindex="0" data-view="containers" hidden>
+<div class="w-toolbar">
+<div class="w-chips" role="group" aria-label="Engine"><button class="w-chip" type="button" data-engine="All" aria-pressed="true">All</button><button class="w-chip" type="button" data-engine="Docker" aria-pressed="false">Docker</button><button class="w-chip" type="button" data-engine="Podman" aria-pressed="false">Podman</button></div>
+<button class="w-textbutton" type="button" data-act="container-state" aria-haspopup="menu" aria-expanded="false">State filter: All states</button>
+<button class="w-textbutton" type="button" data-act="container-refresh">Refresh containers</button>
+<p class="w-toolbar-note" id="w-container-note">Docker: connected · Podman: connected</p>
+</div>
+<h2 class="visually-hidden">Local containers</h2>
+<div class="w-scroll"><table class="w-table w-containers" aria-label="Local containers"><caption class="visually-hidden">Containers found through the local engine sockets</caption><thead><tr><th scope="col">Name</th><th scope="col" class="w-col-image">Image</th><th scope="col">Engine</th><th scope="col">State</th></tr></thead><tbody id="w-container-rows"></tbody></table><p class="w-empty" id="w-container-empty" hidden></p></div>
+</section>
+</div>
+<aside class="appwin-dock" id="w-dock" aria-label="Properties" hidden></aside>
+</div>
+<div class="appwin-status"><p id="w-status" role="status">An interactive model on example data. Nothing here reads your computer.</p></div>
+<template id="w-icon-program">{{glyph program}}</template>
+<template id="w-icon-app">{{glyph apps}}</template>
+<template id="w-icon-service">{{glyph services}}</template>
+<template id="w-icon-container">{{glyph containers}}</template>
+<template id="w-icon-close">{{glyph close}}</template>
+<div class="appwin-menu" id="w-menu" role="menu" aria-label="Actions" hidden></div>
+<div class="appwin-menu w-submenu" id="w-submenu" role="menu" aria-label="More actions" hidden></div>
+<div class="appwin-layer" id="w-dialog" hidden>
+<div class="appwin-dialog" role="dialog" aria-modal="true" aria-labelledby="w-dialog-title" aria-describedby="w-dialog-target w-dialog-caution">
+<h2 class="w-dialog-title" id="w-dialog-title">Confirm an action</h2>
+<p class="w-dialog-target" id="w-dialog-target"></p>
+<p class="w-dialog-caution" id="w-dialog-caution"></p>
+<p class="w-dialog-model">This is an interactive model: confirming only shows what the application would ask its system to do. Nothing here changes anything.</p>
+<div class="w-dialog-actions"><button class="w-button is-default" type="button" data-act="dialog-cancel">Cancel</button><button class="w-button is-danger" type="button" data-act="dialog-accept">Confirm</button></div>
+</div>
+</div>
+<div class="appwin-layer" id="w-settings" hidden>
+<div class="appwin-dialog w-sheet" role="dialog" aria-modal="true" aria-labelledby="w-settings-title">
+<div class="w-sheet-head"><h2 class="w-dialog-title" id="w-settings-title">Settings</h2><button class="w-icon" type="button" data-act="settings-close" aria-label="Close settings">{{glyph close}}</button></div>
+<p class="w-dialog-caution">Appearance, on example data. The theme follows this website; the accent is the model's own.</p>
+<div class="w-field"><span class="w-field-name">Accent</span><div class="w-swatches" role="group" aria-label="Accent colour"><button class="w-swatch is-sky" type="button" data-accent="sky" aria-label="Sky accent" aria-pressed="true"></button><button class="w-swatch is-mint" type="button" data-accent="mint" aria-label="Mint accent" aria-pressed="false"></button><button class="w-swatch is-amber" type="button" data-accent="amber" aria-label="Amber accent" aria-pressed="false"></button><button class="w-swatch is-violet" type="button" data-accent="violet" aria-label="Violet accent" aria-pressed="false"></button></div></div>
+<div class="w-field"><span class="w-field-name">Theme</span><span class="w-field-value">Follows this page. Use the button in the site header to change both.</span></div>
+<div class="w-field"><span class="w-field-name">Interface scale</span><span class="w-field-value">The model scales to the frame the page gives it.</span></div>
+<p class="w-sheet-foot">The application's own Settings offers appearance, the renderer, devices, notifications and extensions. The model shows only the accent.</p>
+<div class="w-dialog-actions"><button class="w-button" type="button" data-act="settings-close">Close</button></div>
+</div>
+</div>
+<div class="appwin-cover" id="w-cover" hidden><p class="w-cover-line" id="w-cover-line">Minimized in this model.</p><button class="w-button w-cover-button" type="button" data-act="cover-restore">Bring the window back</button></div>
+</div>
