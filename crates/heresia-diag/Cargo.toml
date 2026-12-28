@@ -11,7 +11,7 @@ publish.workspace = true
 # Safe wrappers over ptrace(2) and waitpid(2).
 nix = { version = "0.32", default-features = false, features = ["ptrace", "signal", "process"] }
 # Writes the minidump of a stopped process from outside it (the format Firefox and Chromium use).
-minidump-writer = "0.14"
+minidump-writer = "0.15"
 libc = "0.2"
 
 [dev-dependencies]
