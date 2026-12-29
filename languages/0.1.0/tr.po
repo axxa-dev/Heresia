@@ -1518,6 +1518,9 @@ msgstr "Yerel Docker ve Podman motorlarını bulmak için boş bırakın."
 msgid "Left panel"
 msgstr "Sol panel"
 
+msgid "Let go to agree"
+msgstr "Onaylamak için bırak"
+
 msgid "Let go: a window over the others"
 msgstr "Bırak: diğerlerinin üzerinde bir pencere"
 
@@ -2159,6 +2162,9 @@ msgstr "Tercihler kaydedildi."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "İşlemleri için bir noktaya basın, aralık için sürükleyin."
+
+msgid "Press again to agree"
+msgstr "Onaylamak için tekrar bas"
 
 msgid "Press keys…"
 msgstr "Tuşlara basın…"

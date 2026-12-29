@@ -1518,6 +1518,9 @@ msgstr "Laat leeg om lokale Docker- en Podman-engines te detecteren."
 msgid "Left panel"
 msgstr "Linkerpaneel"
 
+msgid "Let go to agree"
+msgstr "Loslaten om te bevestigen"
+
 msgid "Let go: a window over the others"
 msgstr "Loslaten: een venster boven de andere vensters"
 
@@ -2159,6 +2162,9 @@ msgstr "Voorkeuren opgeslagen."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Druk op een tijdstip voor de bijbehorende processen, sleep voor een interval."
+
+msgid "Press again to agree"
+msgstr "Opnieuw indrukken om te bevestigen"
 
 msgid "Press keys…"
 msgstr "Druk op toetsen…"

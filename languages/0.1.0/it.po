@@ -1518,6 +1518,9 @@ msgstr "Lascia vuoto per rilevare i motori Docker e Podman locali."
 msgid "Left panel"
 msgstr "Pannello sinistro"
 
+msgid "Let go to agree"
+msgstr "Rilascia per confermare"
+
 msgid "Let go: a window over the others"
 msgstr "Rilascia: una finestra sopra le altre"
 
@@ -2159,6 +2162,9 @@ msgstr "Preferenze salvate."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Premi un istante per i relativi processi, trascina per un intervallo."
+
+msgid "Press again to agree"
+msgstr "Premi di nuovo per confermare"
 
 msgid "Press keys…"
 msgstr "Premi i tasti…"

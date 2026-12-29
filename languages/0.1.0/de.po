@@ -1518,6 +1518,9 @@ msgstr "Leer lassen, um lokale Docker- und Podman-Engines zu erkennen."
 msgid "Left panel"
 msgstr "Linke Leiste"
 
+msgid "Let go to agree"
+msgstr "Loslassen zum Bestätigen"
+
 msgid "Let go: a window over the others"
 msgstr "Loslassen: Ein Fenster über den anderen"
 
@@ -2159,6 +2162,9 @@ msgstr "Einstellungen gespeichert."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Einen Moment für dessen Prozesse drücken, für einen Zeitraum ziehen."
+
+msgid "Press again to agree"
+msgstr "Erneut drücken zum Bestätigen"
 
 msgid "Press keys…"
 msgstr "Tasten drücken…"

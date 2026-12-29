@@ -1518,6 +1518,9 @@ msgstr "Ponechte prázdné pro vyhledání místních enginů Docker a Podman."
 msgid "Left panel"
 msgstr "Levý panel"
 
+msgid "Let go to agree"
+msgstr "Pusťte pro souhlas"
+
 msgid "Let go: a window over the others"
 msgstr "Pustit: okno nad ostatními"
 
@@ -2159,6 +2162,9 @@ msgstr "Předvolby uloženy."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Klepnutím na okamžik zobrazíte jeho procesy, tažením vyberete interval."
+
+msgid "Press again to agree"
+msgstr "Stiskněte znovu pro souhlas"
 
 msgid "Press keys…"
 msgstr "Stiskněte klávesy…"

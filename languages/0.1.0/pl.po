@@ -1518,6 +1518,9 @@ msgstr "Pozostaw puste, aby wykryć lokalne silniki Docker i Podman."
 msgid "Left panel"
 msgstr "Lewy panel"
 
+msgid "Let go to agree"
+msgstr "Puść, aby zaakceptować"
+
 msgid "Let go: a window over the others"
 msgstr "Puść: okno ponad pozostałymi"
 
@@ -2159,6 +2162,9 @@ msgstr "Zapisano preferencje."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Kliknij moment, aby wyświetlić jego procesy; przeciągnij, aby zaznaczyć przedział."
+
+msgid "Press again to agree"
+msgstr "Naciśnij ponownie, aby zaakceptować"
 
 msgid "Press keys…"
 msgstr "Naciśnij klawisze…"

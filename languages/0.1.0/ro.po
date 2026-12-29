@@ -1517,6 +1517,9 @@ msgstr "Lasă necompletat pentru a descoperi motoarele Docker și Podman locale.
 msgid "Left panel"
 msgstr "Panoul din stânga"
 
+msgid "Let go to agree"
+msgstr "Eliberați pentru a accepta"
+
 msgid "Let go: a window over the others"
 msgstr "Eliberează: o fereastră peste celelalte"
 
@@ -2158,6 +2161,9 @@ msgstr "Preferințele au fost salvate."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Apasă pe un moment pentru procesele lui, trage pentru un interval."
+
+msgid "Press again to agree"
+msgstr "Apăsați din nou pentru a accepta"
 
 msgid "Press keys…"
 msgstr "Apasă tastele…"

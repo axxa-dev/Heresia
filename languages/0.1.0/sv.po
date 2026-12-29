@@ -1518,6 +1518,9 @@ msgstr "Lämna tomt för att hitta lokala Docker- och Podman-motorer."
 msgid "Left panel"
 msgstr "Vänster panel"
 
+msgid "Let go to agree"
+msgstr "Släpp för att godkänna"
+
 msgid "Let go: a window over the others"
 msgstr "Släpp: ett fönster över de andra"
 
@@ -2159,6 +2162,9 @@ msgstr "Inställningarna sparades."
 
 msgid "Press a moment for its processes, drag for an interval."
 msgstr "Tryck på en tidpunkt för dess processer, dra för ett intervall."
+
+msgid "Press again to agree"
+msgstr "Tryck igen för att godkänna"
 
 msgid "Press keys…"
 msgstr "Tryck på tangenter…"
