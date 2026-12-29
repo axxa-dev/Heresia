@@ -1,0 +1,4177 @@
+msgid ""
+msgstr ""
+"Language: pl\n"
+"X-Language-Name: Polski\n"
+"X-Translation: ai\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid " Removing it gives the key back to the shortcut it replaced."
+msgstr " Usunięcie go zwraca klawisz skrótowi, który zastąpiło."
+
+msgid " · limit reached"
+msgstr " · osiągnięto limit"
+
+msgid " · unit not found"
+msgstr " · nie znaleziono jednostki"
+
+msgid " · up to {value}"
+msgstr " · do {value}"
+
+msgid "(name not kept)"
+msgstr "(nazwy nie zachowano)"
+
+msgid "+{more} more"
+msgstr "+{more} więcej"
+
+msgid ", ended"
+msgstr ", zakończony"
+
+msgid ", since {millis}"
+msgstr ", od {millis}"
+
+msgid ", still running: show it in the live list"
+msgstr ", nadal działa: pokaż go na liście na żywo"
+
+msgid "1 min"
+msgstr "1 min"
+
+msgid "1,234"
+msgstr "1234"
+
+msgid "1,234,567.8"
+msgstr "1 234 567,8"
+
+msgid "15 min"
+msgstr "15 min"
+
+msgid "5 min"
+msgstr "5 min"
+
+msgid "60 seconds ago"
+msgstr "60 sekund temu"
+
+msgid "; consumer also needs {prompt}"
+msgstr "; konsument potrzebuje też {prompt}"
+
+msgid "A Heresia process with no window goes on recording after the last window closes, reading the system every 5 seconds, and lets go of the files when a window opens. Without it, the time Heresia is closed shows as a gap."
+msgstr "Proces Heresia bez okna kontynuuje zapisywanie po zamknięciu ostatniego okna, odczytując system co 5 sekund, i zwalnia pliki, gdy otworzy się okno. Bez niego czas, gdy Heresia jest zamknięta, pojawia się jako luka."
+
+msgid "A file from the store could not be read"
+msgstr "Nie można odczytać pliku ze sklepu"
+
+msgid "A keyring update for this setting is already pending."
+msgstr "Dla tego ustawienia oczekuje już aktualizacja keyringu."
+
+msgid "A newer version was published, but not for this kind of installation"
+msgstr "Opublikowano nowszą wersję, ale nie dla tego rodzaju instalacji"
+
+msgid "A part of this time could not be read from the disk."
+msgstr "Części tego czasu nie udało się odczytać z dysku."
+
+msgid "A process with one of these names is kept whenever it runs, however little it uses."
+msgstr "Proces o jednej z tych nazw jest zachowywany zawsze, gdy działa, niezależnie od tego, jak mało zużywa."
+
+msgid "A renderer change takes effect after restarting the application."
+msgstr "Zmiana renderera zacznie obowiązywać po ponownym uruchomieniu aplikacji."
+
+msgid "A small piece of GNOME Shell, kept with your extensions. It answers only while Heresia asks which window you press, names that window's process and title, and changes nothing."
+msgstr "Mały fragment GNOME Shell, trzymany z Twoimi dodatkami. Odpowiada tylko wtedy, gdy Heresia pyta, które okno wybierzesz, podaje proces i tytuł tego okna i niczego nie zmienia."
+
+msgid "A tip buys no product, service, access or reward. Processor fees may apply. This is not a tax-deductible charitable donation."
+msgstr "Napiwek nie kupuje produktu, usługi, dostępu ani nagrody. Mogą obowiązywać opłaty operatora płatności. To nie jest darowizna charytatywna odliczana od podatku."
+
+msgid "A verified update is available"
+msgstr "Dostępna jest zweryfikowana aktualizacja"
+
+msgid "A widget is arranged with the graphs it holds"
+msgstr "Widget jest układany z wykresami, które zawiera"
+
+msgid "About"
+msgstr "O aplikacji"
+
+msgid "Above normal"
+msgstr "Powyżej normalnego"
+
+msgid "Accent color"
+msgstr "Kolor akcentu"
+
+msgid "Accept TOS"
+msgstr "Akceptuj TOS"
+
+msgid "Access denied. The file must be readable."
+msgstr "Brak dostępu. Plik musi być czytelny."
+
+msgid "Actions"
+msgstr "Akcje"
+
+msgid "Active time"
+msgstr "Czas aktywny"
+
+msgid "Add a file…"
+msgstr "Dodaj plik…"
+
+msgid "Add argument"
+msgstr "Dodaj argument"
+
+msgid "Add quick graph"
+msgstr "Dodaj szybki wykres"
+
+msgid "Add shortcut: {command}"
+msgstr "Dodaj skrót: {command}"
+
+msgid "Add to GNOME Shell"
+msgstr "Dodaj do GNOME Shell"
+
+msgid "Add up to three shortcuts per action. Select a shortcut to replace it, Backspace to remove it, or Escape to cancel recording."
+msgstr "Dodaj do trzech skrótów na akcję. Wybierz skrót, aby go zastąpić, Backspace, aby go usunąć, lub Escape, aby anulować nagrywanie."
+
+msgid "Added by you"
+msgstr "Dodane przez Ciebie"
+
+msgid "Added, but every extension is switched off in GNOME. The Extensions application has the switch."
+msgstr "Dodano, ale wszystkie dodatki są wyłączone w GNOME. Przełącznik znajduje się w aplikacji Extensions."
+
+msgid "Added, but switched off in GNOME's extensions. Add it again to switch it on."
+msgstr "Dodano, ale wyłączono w dodatkach GNOME. Dodaj go ponownie, aby go włączyć."
+
+msgid "Added. GNOME loads it when a session starts: sign out and in again."
+msgstr "Dodano. GNOME ładuje go przy rozpoczęciu sesji: wyloguj się i zaloguj ponownie."
+
+msgid "Ag"
+msgstr "Ag"
+
+msgid "Aggregate receive"
+msgstr "Łączny odbiór"
+
+msgid "Aggregate send"
+msgstr "Łączna wysyłka"
+
+msgid "Aggregate traffic"
+msgstr "Łączny ruch"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "All PIDs"
+msgstr "Wszystkie PID-y"
+
+msgid "All devices hidden"
+msgstr "Wszystkie urządzenia ukryte"
+
+msgid "All interfaces"
+msgstr "Wszystkie interfejsy"
+
+msgid "All metrics"
+msgstr "Wszystkie metryki"
+
+msgid "All states"
+msgstr "Wszystkie stany"
+
+msgid "Allow"
+msgstr "Zezwól"
+
+msgid "Allow plugin content and replacements. When built-in status is hidden, plugin content appears at the bottom."
+msgstr "Zezwalaj na treści i zamienniki wtyczek. Gdy wbudowany status jest ukryty, treść wtyczki pojawia się na dole."
+
+msgid "Allowed HTTPS origins:\n{value}"
+msgstr "Dozwolone źródła HTTPS:\n{value}"
+
+msgid "Allowed consumers: {value}"
+msgstr "Dozwoleni konsumenci: {value}"
+
+msgid "Also while the window is not in front"
+msgstr "Także gdy okno nie jest na wierzchu"
+
+msgid "Always shown"
+msgstr "Zawsze widoczne"
+
+msgid "Always shown, always last"
+msgstr "Zawsze widoczne, zawsze na końcu"
+
+msgid "An extension approval is not signed by the store"
+msgstr "Zatwierdzenie dodatku nie jest podpisane przez sklep"
+
+msgid "An older copy is working. Add it again to update it; GNOME loads the new copy the next time you sign in."
+msgstr "Działa starsza kopia. Dodaj ją ponownie, aby ją zaktualizować; GNOME załaduje nową kopię przy następnym logowaniu."
+
+msgid "An update is already being worked on"
+msgstr "Aktualizacja jest już w trakcie przygotowania"
+
+msgid "An update was installed; restart the application to use it"
+msgstr "Zainstalowano aktualizację. Uruchom aplikację ponownie, aby z niej korzystać"
+
+msgid "An update was interrupted; recovery files remain beside the application"
+msgstr "Aktualizacja została przerwana; pliki odzyskiwania pozostają obok aplikacji"
+
+msgid "Android did not open its page about this application."
+msgstr "Android nie otworzył swojej strony o tej aplikacji."
+
+msgid "Android did not say which services run."
+msgstr "Android nie podał, które usługi działają."
+
+msgid "Android does not offer this for the service of an application."
+msgstr "Android nie oferuje tego dla usługi aplikacji."
+
+msgid "Android lets only its own application stop this service. End the application to stop it."
+msgstr "Tylko własna aplikacja Androida może zatrzymać tę usługę. Zakończ aplikację, aby ją zatrzymać."
+
+msgid "Android refused to stop this application."
+msgstr "Android odmówił zatrzymania tej aplikacji."
+
+msgid "Android refused to uninstall this application."
+msgstr "Android odmówił odinstalowania tej aplikacji."
+
+msgid "Android shows the services of applications only through Athena or Shizuku. Allow Heresia there."
+msgstr "Android pokazuje usługi aplikacji tylko przez Athena lub Shizuku. Zezwól Heresii tam."
+
+msgid "Another Heresia process is writing the history. Try again in a moment."
+msgstr "Inny proces Heresii zapisuje historię. Spróbuj ponownie za chwilę."
+
+msgid "Another application installation is in progress"
+msgstr "Trwa instalacja innej aplikacji"
+
+msgid "Another distribution operation is in progress"
+msgstr "Trwa inna operacja dystrybucji"
+
+msgid "Another instance is updating settings; retry shortly"
+msgstr "Inna instancja aktualizuje ustawienia; spróbuj ponownie wkrótce"
+
+msgid "Another plugin action is waiting for confirmation."
+msgstr "Inna akcja wtyczki czeka na potwierdzenie."
+
+msgid "Another store operation is pending"
+msgstr "Inna operacja sklepu oczekuje"
+
+msgid "App actions"
+msgstr "Akcje aplikacji"
+
+msgid "App info"
+msgstr "Informacje o aplikacji"
+
+msgid "Appearance"
+msgstr "Wygląd"
+
+msgid "Application"
+msgstr "Aplikacja"
+
+msgid "Application ID"
+msgstr "ID aplikacji"
+
+msgid "Application actions"
+msgstr "Akcje aplikacji"
+
+msgid "Application messages"
+msgstr "Komunikaty aplikacji"
+
+msgid "Application updates"
+msgstr "Aktualizacje aplikacji"
+
+msgid "Application updates are disabled in the store demo"
+msgstr "Aktualizacje aplikacji są wyłączone w wersji demonstracyjnej sklepu"
+
+msgid "Application updates are not set up in this build"
+msgstr "Aktualizacje aplikacji nie są skonfigurowane w tej wersji"
+
+msgid "Application: {name}"
+msgstr "Aplikacja: {name}"
+
+msgid "Applications and the services you confirmed or dismissed in Properties. Removing a choice forgets it."
+msgstr "Aplikacje i usługi potwierdzone lub odrzucone w Właściwościach. Usunięcie wyboru powoduje jego zapomnienie."
+
+msgid "Apply"
+msgstr "Zastosuj"
+
+msgid "Approve as shown"
+msgstr "Zatwierdź jak pokazano"
+
+msgid "Apps"
+msgstr "Aplikacje"
+
+msgid "Apps toolbar graphs"
+msgstr "Wykresy na pasku narzędzi aplikacji"
+
+msgid "Apr"
+msgstr "kwi"
+
+msgid "Architecture"
+msgstr "Architektura"
+
+msgid "Argument {value}"
+msgstr "Argument {value}"
+
+msgid "Arguments"
+msgstr "Argumenty"
+
+msgid "Asking the desktop which windows it can name…"
+msgstr "Pytanie pulpitu o okna, które może nazwać…"
+
+msgid "At the bottom"
+msgstr "Na dole"
+
+msgid "At the top"
+msgstr "Na górze"
+
+msgid "Attach beside the window"
+msgstr "Przypnij obok okna"
+
+msgid "Attach preview"
+msgstr "Przypnij podgląd"
+
+msgid "Attach to the window"
+msgstr "Przypnij do okna"
+
+msgid "Aug"
+msgstr "sie"
+
+msgid "Authorization was refused; nothing was changed."
+msgstr "Autoryzacja została odrzucona; nic nie zostało zmienione."
+
+msgid "Auto-detect local engines"
+msgstr "Automatycznie wykryj lokalne silniki"
+
+msgid "Automatic"
+msgstr "Automatycznie"
+
+msgid "Available"
+msgstr "Dostępne"
+
+msgid "Available payment methods vary. Heresia never handles your card details; payments are handled by the provider."
+msgstr "Dostępne metody płatności mogą się różnić. Heresia nigdy nie przetwarza danych Twojej karty; płatności obsługuje dostawca."
+
+msgid "Back"
+msgstr "Wstecz"
+
+msgid "Back to extensions"
+msgstr "Powrót do dodatków"
+
+msgid "Back to live"
+msgstr "Powrót do widoku na żywo"
+
+msgid "Background operations are unavailable in this session."
+msgstr "Operacje w tle są niedostępne w tej sesji."
+
+msgid "Background processes"
+msgstr "Procesy w tle"
+
+msgid "Background worker disconnected; no operation is still running."
+msgstr "Proces roboczy w tle został rozłączony; żadna operacja już nie trwa."
+
+msgid "Background worker is busy or unavailable. Retry after the current operation."
+msgstr "Proces roboczy w tle jest zajęty lub niedostępny. Spróbuj ponownie po zakończeniu bieżącej operacji."
+
+msgid "Base speed"
+msgstr "Prędkość bazowa"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Below normal"
+msgstr "Poniżej normalnego"
+
+msgid "Beside the window"
+msgstr "Obok okna"
+
+msgid "Binds"
+msgstr "Skróty"
+
+msgid "Blue"
+msgstr "Niebieski"
+
+msgid "Board sensors not assigned to another device"
+msgstr "Czujniki płyty nieprzypisane do innego urządzenia"
+
+msgid "Bottom"
+msgstr "Dół"
+
+msgid "Browse…"
+msgstr "Przeglądaj…"
+
+msgid "Build"
+msgstr "Kompilacja"
+
+msgid "Busiest processes kept every few seconds"
+msgstr "Najbardziej zajęte procesy zapisywane co kilka sekund"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "CPU UI construction only; not input latency or GPU presentation"
+msgstr "Tylko budowa interfejsu na CPU; nie opóźnienie wejścia ani prezentacja GPU"
+
+msgid "CPU {cpu_percent}%"
+msgstr "CPU {cpu_percent}%"
+
+msgid "CPU · machine"
+msgstr "CPU · maszyna"
+
+msgid "CPU —"
+msgstr "CPU —"
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Cancel (Esc)"
+msgstr "Anuluj (Esc)"
+
+msgid "Cannot enumerate services with current permissions."
+msgstr "Nie można wyliczyć usług przy bieżących uprawnieniach."
+
+msgid "Cannot open the process to change its priority."
+msgstr "Nie można otworzyć procesu, aby zmienić jego priorytet."
+
+msgid "Cannot read process mappings."
+msgstr "Nie można odczytać mapowań procesu."
+
+msgid "Capacity"
+msgstr "Pojemność"
+
+msgid "Capture crashes"
+msgstr "Rejestruj awarie"
+
+msgid "Card carried"
+msgstr "Karta przeniesiona"
+
+msgid "Case"
+msgstr "Obudowa"
+
+msgid "Charts will appear once the first measurements arrive."
+msgstr "Wykresy pojawią się po nadejściu pierwszych pomiarów."
+
+msgid "Check for updates"
+msgstr "Sprawdź aktualizacje"
+
+msgid "Checking for signed updates…"
+msgstr "Sprawdzanie podpisanych aktualizacji…"
+
+msgid "Checksum ready."
+msgstr "Suma kontrolna gotowa."
+
+msgid "Chip"
+msgstr "Układ"
+
+msgid "Choose a file to inspect"
+msgstr "Wybierz plik do sprawdzenia"
+
+msgid "Choose a language file"
+msgstr "Wybierz plik językowy"
+
+msgid "Choose a native .exe executable."
+msgstr "Wybierz natywny plik wykonywalny .exe."
+
+msgid "Choose a regular file."
+msgstr "Wybierz zwykły plik."
+
+msgid "Choose metrics"
+msgstr "Wybierz metryki"
+
+msgid "Choose visible devices"
+msgstr "Wybierz widoczne urządzenia"
+
+msgid "Clear"
+msgstr "Wyczyść"
+
+msgid "Clear all"
+msgstr "Wyczyść wszystko"
+
+msgid "Clear filters"
+msgstr "Wyczyść filtry"
+
+msgid "Clear quick graphs"
+msgstr "Wyczyść szybkie wykresy"
+
+msgid "Clear search"
+msgstr "Wyczyść wyszukiwanie"
+
+msgid "Clear search / deselect process"
+msgstr "Wyczyść wyszukiwanie / odznacz proces"
+
+msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
+msgstr "Kliknij okno. Na tym pulpicie można rozpoznać tylko okna programów X11; kliknięcie prawym przyciskiem anuluje."
+
+msgid "Click a window. Right click or Escape cancels."
+msgstr "Kliknij okno. Kliknięcie prawym przyciskiem lub Escape anuluje."
+
+msgid "Click a window: it comes forward and is named here. The same key again cancels."
+msgstr "Kliknij okno: przejdzie na wierzch, a jego nazwa pojawi się tutaj. Ponowne naciśnięcie tego samego klawisza anuluje."
+
+msgid "Click the X11 window to end"
+msgstr "Kliknij okno X11, aby zakończyć proces"
+
+msgid "Click the window of an X11 program"
+msgstr "Kliknij okno programu X11"
+
+msgid "Click the window to end"
+msgstr "Kliknij okno, aby zakończyć proces"
+
+msgid "Click the window to identify"
+msgstr "Kliknij okno, aby je zidentyfikować"
+
+msgid "Clock speed"
+msgstr "Częstotliwość taktowania"
+
+msgid "Close container properties"
+msgstr "Zamknij właściwości kontenera"
+
+msgid "Close properties"
+msgstr "Zamknij właściwości"
+
+msgid "Close service properties"
+msgstr "Zamknij właściwości usługi"
+
+msgid "Close settings"
+msgstr "Zamknij ustawienia"
+
+msgid "Close window"
+msgstr "Zamknij okno"
+
+msgid "Closed or inaccessible"
+msgstr "Zamknięty lub niedostępny"
+
+msgid "Code name"
+msgstr "Nazwa kodowa"
+
+msgid "Collapse"
+msgstr "Zwiń"
+
+msgid "Collapse all children"
+msgstr "Zwiń wszystkie elementy podrzędne"
+
+msgid "Collecting process data"
+msgstr "Zbieranie danych o procesach"
+
+msgid "Columns"
+msgstr "Kolumny"
+
+msgid "Columns position"
+msgstr "Pozycja kolumn"
+
+msgid "Columns…"
+msgstr "Kolumny…"
+
+msgid "Combined over 1 process"
+msgstr "Połączono dane z 1 procesu"
+
+msgid "Combined over {count} processes"
+msgstr "Łącznie dla {count} procesów"
+
+msgid "Command"
+msgstr "Polecenie"
+
+msgid "Command line"
+msgstr "Wiersz polecenia"
+
+msgid "Compact"
+msgstr "Kompaktowy"
+
+msgid "Compute SHA-256"
+msgstr "Oblicz SHA-256"
+
+msgid "Computing SHA-256…"
+msgstr "Obliczanie SHA-256…"
+
+msgid "Configure quick graphs"
+msgstr "Skonfiguruj szybkie wykresy"
+
+msgid "Confirm"
+msgstr "Potwierdź"
+
+msgid "Confirmed"
+msgstr "Potwierdzono"
+
+msgid "Container action completed"
+msgstr "Operacja na kontenerze zakończona"
+
+msgid "Container action failed or was not confirmed"
+msgstr "Operacja na kontenerze nie powiodła się lub nie została potwierdzona"
+
+msgid "Container overlay title bar"
+msgstr "Pasek tytułu nakładki kontenera"
+
+msgid "Container properties"
+msgstr "Właściwości kontenera"
+
+msgid "Containers"
+msgstr "Kontenery"
+
+msgid "Containers columns"
+msgstr "Kolumny kontenerów"
+
+msgid "Containers unavailable"
+msgstr "Kontenery niedostępne"
+
+msgid "Contains the exact standardized EICAR antivirus test marker; this is test-string evidence, not a malware classification."
+msgstr "Zawiera dokładny, standardowy znacznik testowy antywirusa EICAR; jest to dowód w postaci ciągu testowego, a nie klasyfikacja złośliwego oprogramowania."
+
+msgid "Copied."
+msgstr "Skopiowano."
+
+msgid "Copy"
+msgstr "Kopiuj"
+
+msgid "Copy PID"
+msgstr "Kopiuj PID"
+
+msgid "Copy SHA-256"
+msgstr "Kopiuj SHA-256"
+
+msgid "Copy command line"
+msgstr "Kopiuj wiersz polecenia"
+
+msgid "Copy diagnostic summary"
+msgstr "Skopiuj podsumowanie diagnostyki"
+
+msgid "Could not attach system operations to the desktop owner"
+msgstr "Nie udało się powiązać operacji systemowych z właścicielem pulpitu"
+
+msgid "Could not connect to the adjacent desktop owner. No local collector was started."
+msgstr "Nie można połączyć się z sąsiednim właścicielem pulpitu. Nie uruchomiono lokalnego modułu zbierającego dane."
+
+msgid "Could not copy the command line: metadata worker disconnected."
+msgstr "Nie można skopiować wiersza polecenia: proces roboczy metadanych rozłączył się."
+
+msgid "Could not create settings directory"
+msgstr "Nie można utworzyć katalogu ustawień"
+
+msgid "Could not create temporary settings file"
+msgstr "Nie można utworzyć tymczasowego pliku ustawień"
+
+msgid "Could not delete all diagnostic reports."
+msgstr "Nie można usunąć wszystkich raportów diagnostycznych."
+
+msgid "Could not encode settings"
+msgstr "Nie można zakodować ustawień"
+
+msgid "Could not load services"
+msgstr "Nie można wczytać usług"
+
+msgid "Could not open a browser. You can open {KO_FI_URL} manually."
+msgstr "Nie można otworzyć przeglądarki. Możesz otworzyć {KO_FI_URL} ręcznie."
+
+msgid "Could not open a browser. You can open {url} manually."
+msgstr "Nie można otworzyć przeglądarki. Możesz otworzyć {url} ręcznie."
+
+msgid "Could not open settings lock"
+msgstr "Nie można otworzyć blokady ustawień"
+
+msgid "Could not open the file manager."
+msgstr "Nie można otworzyć menedżera plików."
+
+msgid "Could not preserve unusable settings; the original was not changed"
+msgstr "Nie można zachować nieużywalnych ustawień; oryginał nie został zmieniony"
+
+msgid "Could not queue the diagnostic report request. Try again."
+msgstr "Nie można zakolejkować żądania raportu diagnostycznego. Spróbuj ponownie."
+
+msgid "Could not read GNOME's extension settings."
+msgstr "Nie można odczytać ustawień dodatków GNOME."
+
+msgid "Could not read diagnostic reports."
+msgstr "Nie można odczytać raportów diagnostycznych."
+
+msgid "Could not read settings; existing file was not changed"
+msgstr "Nie można odczytać ustawień; istniejący plik nie został zmieniony"
+
+msgid "Could not read the command line. Retry when the metadata worker is available."
+msgstr "Nie można odczytać wiersza poleceń. Spróbuj ponownie, gdy proces roboczy metadanych będzie dostępny."
+
+msgid "Could not replace settings; original remains intact"
+msgstr "Nie można zastąpić ustawień; oryginał pozostał nienaruszony"
+
+msgid "Could not save workspace settings: settings worker unavailable."
+msgstr "Nie można zapisać ustawień obszaru roboczego: proces roboczy ustawień jest niedostępny."
+
+msgid "Could not start process view worker"
+msgstr "Nie można uruchomić procesu roboczego widoku procesów"
+
+msgid "Could not start projection benchmark worker"
+msgstr "Nie można uruchomić procesu roboczego testu wydajności projekcji"
+
+msgid "Could not start the desktop shortcut worker."
+msgstr "Nie można uruchomić procesu roboczego skrótu pulpitu."
+
+msgid "Could not start the executable."
+msgstr "Nie można uruchomić pliku wykonywalnego."
+
+msgid "Could not start the window picker worker."
+msgstr "Nie można uruchomić procesu roboczego wybierania okna."
+
+msgid "Could not take the piece out of GNOME's extension directory."
+msgstr "Nie można usunąć elementu z katalogu dodatków GNOME."
+
+msgid "Could not update the secret in the system keyring."
+msgstr "Nie można zaktualizować sekretu w systemowym pęku kluczy."
+
+msgid "Could not verify that the process is still running."
+msgstr "Nie można sprawdzić, czy proces nadal działa."
+
+msgid "Could not write GNOME's extension settings."
+msgstr "Nie można zapisać ustawień dodatków GNOME."
+
+msgid "Could not write settings"
+msgstr "Nie można zapisać ustawień"
+
+msgid "Could not write the piece into GNOME's extension directory."
+msgstr "Nie można zapisać elementu w katalogu dodatków GNOME."
+
+msgid "Crash capture"
+msgstr "Przechwytywanie awarii"
+
+msgid "Crash capture is available on Linux only"
+msgstr "Rejestrowanie awarii jest dostępne tylko w systemie Linux"
+
+msgid "Crash reports"
+msgstr "Raporty o awariach"
+
+msgid "Crash reports: not loaded"
+msgstr "Raporty o awariach: nie wczytano"
+
+msgid "Crash reports: {reports}"
+msgstr "Raporty o awariach: {reports}"
+
+msgid "Ctrl+Shift+Esc belongs to Task Manager on Windows. Heresia can take Task Manager's place in Settings, with administrator approval, or you can bind another shortcut for Open Heresia above."
+msgstr "Ctrl+Shift+Esc należy do Menedżera zadań w systemie Windows. Heresia może zastąpić Menedżera zadań w Ustawieniach za zgodą administratora albo możesz powyżej przypisać inny skrót do opcji Otwórz Heresię."
+
+msgid "Ctrl+Shift+Escape"
+msgstr "Ctrl+Shift+Escape"
+
+msgid "Ctrl+Shift+Escape opens Heresia when registered with the desktop, even while Heresia is not running."
+msgstr "Ctrl+Shift+Escape otwiera Heresię po zarejestrowaniu w pulpicie, nawet gdy Heresia nie jest uruchomiona."
+
+msgid "Customize menu…"
+msgstr "Dostosuj menu…"
+
+msgid "Customize right-click menu"
+msgstr "Dostosuj menu kontekstowe"
+
+msgid "Dark theme"
+msgstr "Ciemny motyw"
+
+msgid "Days kept"
+msgstr "Dni przechowywania"
+
+msgid "Days older than a week are kept as one reading a minute. When the space is used up the oldest days go first."
+msgstr "Dni starsze niż tydzień są przechowywane jako jeden odczyt na minutę. Gdy zabraknie miejsca, najpierw usuwane są najstarsze dni."
+
+msgid "Dec"
+msgstr "Gru"
+
+msgid "Dedicated memory"
+msgstr "Pamięć dedykowana"
+
+msgid "Delete reports"
+msgstr "Usuń raporty"
+
+msgid "Demo preview: no processes were changed."
+msgstr "Podgląd demonstracyjny: nie zmieniono żadnych procesów."
+
+msgid "Demo preview: the screen is not made a target."
+msgstr "Podgląd demonstracyjny: ekran nie jest ustawiany jako cel."
+
+msgid "Demo · read-only example data"
+msgstr "Demo · przykładowe dane tylko do odczytu"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid "Desktop"
+msgstr "Pulpit"
+
+msgid "Desktop backend"
+msgstr "Mechanizm pulpitu"
+
+msgid "Desktop backend: {backend}"
+msgstr "Mechanizm pulpitu: {backend}"
+
+msgid "Desktop shortcut"
+msgstr "Skrót na pulpicie"
+
+msgid "Detaching"
+msgstr "Odłączanie"
+
+msgid "Details"
+msgstr "Szczegóły"
+
+msgid "Details position"
+msgstr "Położenie szczegółów"
+
+msgid "Device"
+msgstr "Urządzenie"
+
+msgid "Device information"
+msgstr "Informacje o urządzeniu"
+
+msgid "Devices"
+msgstr "Urządzenia"
+
+msgid "Diagnostics"
+msgstr "Diagnostyka"
+
+msgid "Direct children"
+msgstr "Bezpośrednie procesy podrzędne"
+
+msgid "Disable"
+msgstr "Wyłącz"
+
+msgid "Disable at startup"
+msgstr "Wyłącz przy uruchamianiu"
+
+msgid "Disabled · No worker running"
+msgstr "Wyłączone · brak uruchomionego procesu roboczego"
+
+msgid "Disk read"
+msgstr "Odczyt dysku"
+
+msgid "Disk written"
+msgstr "Zapis dysku"
+
+msgid "Dismiss"
+msgstr "Odrzuć"
+
+msgid "Dismiss notification"
+msgstr "Odrzuć powiadomienie"
+
+msgid "Dismissed"
+msgstr "Odrzucono"
+
+msgid "Dock preview"
+msgstr "Podgląd w doku"
+
+msgid "Dock to the left"
+msgstr "Przypnij po lewej"
+
+msgid "Dock to the right"
+msgstr "Przypnij po prawej"
+
+msgid "Docker"
+msgstr "Docker"
+
+msgid "Docker: {value} · Podman: {value2}"
+msgstr "Docker: {value} · Podman: {value2}"
+
+msgid "Done"
+msgstr "Gotowe"
+
+msgid "Done editing devices"
+msgstr "Zakończ edycję urządzeń"
+
+msgid "Download and install newer builds after verification."
+msgstr "Pobieraj i instaluj nowsze kompilacje po weryfikacji."
+
+msgid "Downloaded"
+msgstr "Pobrano"
+
+msgid "Downloading and verifying the update…"
+msgstr "Pobieranie i weryfikowanie aktualizacji…"
+
+msgid "Drag a graph over the page to keep it in the panel above or below what the page shows, in every view."
+msgstr "Przeciągnij wykres na stronę, aby umieścić go w panelu nad lub pod zawartością strony w każdym widoku."
+
+msgid "Drag it further out to keep it over the other windows."
+msgstr "Przeciągnij go dalej, aby pozostawał nad innymi oknami."
+
+msgid "Drag it out of the window to keep it in a window of its own, over the other windows."
+msgstr "Przeciągnij go poza okno, aby umieścić go w osobnym oknie nad innymi oknami."
+
+msgid "Drag it out to a side of the window to attach it there, in a window of its own that moves with this one."
+msgstr "Przeciągnij go na bok okna, aby go tam przypiąć, w osobnym oknie, które porusza się razem z tym."
+
+msgid "Drag to reorder"
+msgstr "Przeciągnij, aby zmienić kolejność"
+
+msgid "Drag to reorder. Uncheck to hide an entry. Properties always stays last."
+msgstr "Przeciągnij, aby zmienić kolejność. Odznacz, aby ukryć wpis. Właściwości zawsze pozostają na końcu."
+
+msgid "Drop {title} here"
+msgstr "Upuść {title} tutaj"
+
+msgid "Duplicate or excessive devices in reorder"
+msgstr "Zduplikowane lub nadmiarowe urządzenia w kolejności"
+
+msgid "Duplicate performance identifiers"
+msgstr "Zduplikowane identyfikatory wydajności"
+
+msgid "Duplicate widget identifiers"
+msgstr "Zduplikowane identyfikatory widżetów"
+
+msgid "Each switch is saved as you change it and restarts the extension."
+msgstr "Każdy przełącznik jest zapisywany przy zmianie i powoduje ponowne uruchomienie rozszerzenia."
+
+msgid "Each switch is saved as you change it. Permissions do not start the extension: enable it in Settings → Extensions."
+msgstr "Każdy przełącznik jest zapisywany przy zmianie. Uprawnienia nie uruchamiają rozszerzenia: włącz je w Ustawieniach → Rozszerzenia."
+
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "Edit hardware devices"
+msgstr "Edytuj urządzenia sprzętowe"
+
+msgid "Edit or clear the hardware search."
+msgstr "Edytuj lub wyczyść wyszukiwanie sprzętu."
+
+msgid "Edit or clear the search or state filter, or select another engine."
+msgstr "Edytuj lub wyczyść wyszukiwanie lub filtr stanu albo wybierz inny silnik."
+
+msgid "Edit or clear the search to see more of this page."
+msgstr "Edytuj lub wyczyść wyszukiwanie, aby zobaczyć więcej na tej stronie."
+
+msgid "Edit or clear the search to see other settings."
+msgstr "Edytuj lub wyczyść wyszukiwanie, aby zobaczyć inne ustawienia."
+
+msgid "Edit or clear the service filter."
+msgstr "Edytuj lub wyczyść filtr usług."
+
+msgid "Enable"
+msgstr "Włącz"
+
+msgid "Enable at startup"
+msgstr "Włącz przy starcie"
+
+msgid "End"
+msgstr "Zakończ"
+
+msgid "End all"
+msgstr "Zakończ wszystkie"
+
+msgid "End all processes"
+msgstr "Zakończ wszystkie procesy"
+
+msgid "End all processes?"
+msgstr "Zakończyć wszystkie procesy?"
+
+msgid "End process tree"
+msgstr "Zakończ drzewo procesów"
+
+msgid "End task"
+msgstr "Zakończ zadanie"
+
+msgid "Ended"
+msgstr "Zakończono"
+
+msgid "Ending or suspending processes and changing their priority affect running programs. Ending a process can lose unsaved work; system process controls can disrupt the session."
+msgstr "Kończenie lub wstrzymywanie procesów oraz zmienianie ich priorytetów wpływa na działające programy. Zakończenie procesu może spowodować utratę niezapisanej pracy; sterowanie procesami systemowymi może zakłócić sesję."
+
+msgid "Engine"
+msgstr "Silnik"
+
+msgid "Engine socket"
+msgstr "Gniazdo silnika"
+
+msgid "English comes with Heresia. Every other language is a file from GitHub; what it does not say stays in English."
+msgstr "Angielski jest wbudowany w Heresię. Każdy inny język to plik z GitHuba; brakujące teksty pozostają po angielsku."
+
+msgid "English is part of Heresia and needs no file."
+msgstr "Angielski jest częścią Heresii i nie wymaga pliku."
+
+msgid "Enter a local Windows named pipe."
+msgstr "Wprowadź lokalny potok nazwany systemu Windows."
+
+msgid "Enter an absolute Unix socket path."
+msgstr "Wprowadź bezwzględną ścieżkę gniazda Unix."
+
+msgid "Enter an executable name or absolute path"
+msgstr "Wprowadź nazwę pliku wykonywalnego lub ścieżkę bezwzględną"
+
+msgid "Enter an executable name or an absolute path."
+msgstr "Wprowadź nazwę pliku wykonywalnego lub ścieżkę bezwzględną."
+
+msgid "Enter the package folder or its heresia-plugin.toml file. The folder must also contain the extension service, LICENSE and NOTICE."
+msgstr "Wprowadź folder pakietu lub jego plik heresia-plugin.toml. Folder musi także zawierać usługę rozszerzenia, LICENSE i NOTICE."
+
+msgid "Every panel has a fine border. At 0 the panels touch and the borders read as lines; the most is 24."
+msgstr "Każdy panel ma cienką ramkę. Przy 0 panele stykają się, a ramki wyglądają jak linie; maksymalnie 24."
+
+msgid "Every process of this application is ended, children first. Unsaved work in it is lost."
+msgstr "Wszystkie procesy tej aplikacji zostaną zakończone, najpierw procesy podrzędne. Niezapisana praca w niej zostanie utracona."
+
+msgid "Every process of this application stops immediately without saving its work."
+msgstr "Wszystkie procesy tej aplikacji zostaną natychmiast zatrzymane bez zapisania pracy."
+
+msgid "Everything recorded is removed, on disk and in memory. This cannot be undone."
+msgstr "Wszystkie zapisane dane zostaną usunięte z dysku i pamięci. Tej operacji nie można cofnąć."
+
+msgid "Executable"
+msgstr "Plik wykonywalny"
+
+msgid "Executable inspection"
+msgstr "Inspekcja pliku wykonywalnego"
+
+msgid "Executable name or path"
+msgstr "Nazwa lub ścieżka pliku wykonywalnego"
+
+msgid "Executable not found."
+msgstr "Nie znaleziono pliku wykonywalnego."
+
+msgid "Executable path"
+msgstr "Ścieżka pliku wykonywalnego"
+
+msgid "Executable · {value}"
+msgstr "Plik wykonywalny · {value}"
+
+msgid "Execution scope"
+msgstr "Zakres wykonywania"
+
+msgid "Exited or inaccessible"
+msgstr "Zakończone lub niedostępne"
+
+msgid "Expand"
+msgstr "Rozwiń"
+
+msgid "Expand all children"
+msgstr "Rozwiń wszystkie elementy podrzędne"
+
+msgid "Expand or collapse"
+msgstr "Rozwiń lub zwiń"
+
+msgid "Exported API routes"
+msgstr "Wyeksportowane trasy API"
+
+msgid "Exported service"
+msgstr "Wyeksportowana usługa"
+
+msgid "Extension"
+msgstr "Rozszerzenie"
+
+msgid "Extension manifest"
+msgstr "Manifest rozszerzenia"
+
+msgid "Extension operation failed"
+msgstr "Operacja rozszerzenia nie powiodła się"
+
+msgid "Extension package path"
+msgstr "Ścieżka pakietu rozszerzenia"
+
+msgid "Extension package updated"
+msgstr "Zaktualizowano pakiet rozszerzenia"
+
+msgid "Extension permissions"
+msgstr "Uprawnienia rozszerzenia"
+
+msgid "Extension settings"
+msgstr "Ustawienia rozszerzenia"
+
+msgid "Extension tags:\n{first} — {author}"
+msgstr "Tagi rozszerzenia:\n{first} — {author}"
+
+msgid "Extension workers: {workers}"
+msgstr "Procesy robocze rozszerzenia: {workers}"
+
+msgid "Extensions"
+msgstr "Rozszerzenia"
+
+msgid "Extensions are optional. Extensions you grant network and executable access can send data to their declared destinations. Review the permissions and each explicit action before approving them."
+msgstr "Rozszerzenia są opcjonalne. Rozszerzenia, którym przyznasz dostęp do sieci i plików wykonywalnych, mogą wysyłać dane do zadeklarowanych miejsc docelowych. Przed zatwierdzeniem sprawdź uprawnienia i każdą jawną akcję."
+
+msgid "Extensions request access. Only the permissions you switch on here are granted by the application."
+msgstr "Dodatki proszą o dostęp. Aplikacja przyznaje tylko uprawnienia włączone tutaj."
+
+msgid "Fallback typeface embedded by the drawing library. Copyright 2012 Google Inc."
+msgstr "Zastępcza czcionka osadzona w bibliotece rysującej. Copyright 2012 Google Inc."
+
+msgid "Fan speed"
+msgstr "Prędkość wentylatora"
+
+msgid "Feb"
+msgstr "lut"
+
+msgid "File handles"
+msgstr "Uchwyty plików"
+
+msgid "File inspection operation failed."
+msgstr "Operacja sprawdzania pliku nie powiodła się."
+
+msgid "File not found. Check the executable path."
+msgstr "Nie znaleziono pliku. Sprawdź ścieżkę pliku wykonywalnego."
+
+msgid "Filter by state…"
+msgstr "Filtruj według stanu…"
+
+msgid "Filter processes · >name to jump"
+msgstr "Filtruj procesy · >nazwa, aby przejść"
+
+msgid "Findings position"
+msgstr "Pozycja trafień"
+
+msgid "Find…"
+msgstr "Znajdź…"
+
+msgid "Firmware"
+msgstr "Oprogramowanie układowe"
+
+msgid "Float in the middle"
+msgstr "Pływające na środku"
+
+msgid "Float preview"
+msgstr "Pływający podgląd"
+
+msgid "Focus search"
+msgstr "Przenieś fokus do wyszukiwania"
+
+msgid "Follow"
+msgstr "Śledź"
+
+msgid "Follow a process"
+msgstr "Śledź proces"
+
+msgid "Followed processes"
+msgstr "Śledzone procesy"
+
+msgid "Force end"
+msgstr "Wymuś zakończenie"
+
+msgid "Force end all"
+msgstr "Wymuś zakończenie wszystkich"
+
+msgid "Force end all processes"
+msgstr "Wymuś zakończenie wszystkich procesów"
+
+msgid "Force end all processes?"
+msgstr "Wymusić zakończenie wszystkich procesów?"
+
+msgid "Force end process tree"
+msgstr "Wymuś zakończenie drzewa procesów"
+
+msgid "Force stop"
+msgstr "Wymuś zatrzymanie"
+
+msgid "Forgot the saved choice for {name}."
+msgstr "Usunięto zapisany wybór dla {name}."
+
+msgid "Format"
+msgstr "Format"
+
+msgid "From {name} · right-click to hide it or manage its permissions"
+msgstr "Od {name} · kliknij prawym przyciskiem, aby ukryć lub zarządzać uprawnieniami"
+
+msgid "GPU %"
+msgstr "GPU %"
+
+msgid "GPU memory"
+msgstr "Pamięć GPU"
+
+msgid "General metadata must use the verified query entrypoint."
+msgstr "Ogólne metadane muszą używać zweryfikowanego punktu wejścia zapytań."
+
+msgid "GiB"
+msgstr "GiB"
+
+msgid "GitHub is limiting requests from this network for now; the store will try again later"
+msgstr "GitHub tymczasowo ogranicza żądania z tej sieci; sklep spróbuje ponownie później"
+
+msgid "Give Ctrl+Shift+Esc back to Task Manager"
+msgstr "Oddaj Ctrl+Shift+Esc Menedżerowi zadań"
+
+msgid "Give text its own size; the rest of the interface keeps the size above."
+msgstr "Tekst ma własny rozmiar; reszta interfejsu zachowuje rozmiar powyżej."
+
+msgid "Go to parent process"
+msgstr "Przejdź do procesu nadrzędnego"
+
+msgid "Go to process"
+msgstr "Przejdź do procesu"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Graphics device"
+msgstr "Urządzenie graficzne"
+
+msgid "Graphics device: {device}"
+msgstr "Urządzenie graficzne: {device}"
+
+msgid "Graphics renderer"
+msgstr "Renderer grafiki"
+
+msgid "Graphs at bottom"
+msgstr "Wykresy na dole"
+
+msgid "Graphs at top"
+msgstr "Wykresy na górze"
+
+msgid "Green"
+msgstr "Zielony"
+
+msgid "Group child processes below their owning application."
+msgstr "Grupuj procesy podrzędne pod aplikacją, do której należą."
+
+msgid "Handle"
+msgstr "Uchwyt"
+
+msgid "Handles"
+msgstr "Uchwyty"
+
+msgid "Hang up"
+msgstr "Rozłącz"
+
+msgid "Heresia"
+msgstr "Heresia"
+
+msgid "Heresia already holds the key of another shortcut; remove Heresia's shortcut first."
+msgstr "Heresia zajmuje już klawisz innego skrótu; najpierw usuń skrót Heresii."
+
+msgid "Heresia asks before its process is ended."
+msgstr "Heresia pyta przed zakończeniem swojego procesu."
+
+msgid "Heresia asks in its window whether to end it."
+msgstr "Heresia pyta w swoim oknie, czy ją zakończyć."
+
+msgid "Heresia checks the publisher’s signature and package digest. You still review the license and notice. Installation grants no permissions."
+msgstr "Heresia sprawdza podpis wydawcy i skrót pakietu. Nadal sprawdzasz licencję i informacje. Instalacja nie przyznaje uprawnień."
+
+msgid "Heresia could not find its own launcher program."
+msgstr "Heresia nie mogła znaleźć własnego programu uruchamiającego."
+
+msgid "Heresia goes on with no window: the extensions, the history and the samples. The next window attaches to it and shows the same state. Switched off, closing the window ends Heresia."
+msgstr "Heresia działa dalej bez okna: dodatki, historia i próbki. Następne okno dołącza do niej i pokazuje ten sam stan. Po wyłączeniu zamknięcie okna kończy Heresię."
+
+msgid "Heresia graph"
+msgstr "Wykres Heresii"
+
+msgid "Heresia has no launcher or no Open Heresia shortcut to register."
+msgstr "Heresia nie ma programu uruchamiającego ani skrótu „Otwórz Heresię” do zarejestrowania."
+
+msgid "Heresia is running from a temporary location. Move it to the Applications folder and open it again to start it with your session."
+msgstr "Heresia działa z lokalizacji tymczasowej. Przenieś ją do folderu Aplikacje i otwórz ponownie, aby uruchamiała się z twoją sesją."
+
+msgid "Heresia is running with no window, but this window could not use it; it may be an older version. End it and open Heresia again."
+msgstr "Heresia działa bez okna, ale to okno nie może jej użyć; może to być starsza wersja. Zakończ ją i otwórz Heresię ponownie."
+
+msgid "Heresia monitors processes and system resources and helps you investigate what is running."
+msgstr "Heresia monitoruje procesy i zasoby systemowe oraz pomaga sprawdzać, co jest uruchomione."
+
+msgid "Heresia needs Athena or Shizuku to stop an application."
+msgstr "Heresia potrzebuje Athena lub Shizuku, aby zatrzymać aplikację."
+
+msgid "Heresia notifications"
+msgstr "Powiadomienia Heresii"
+
+msgid "Heresia starts at your next sign-in."
+msgstr "Heresia uruchomi się przy następnym logowaniu."
+
+msgid "Heresia {value}"
+msgstr "Heresia {value}"
+
+msgid "Hidden: {name} · {part}"
+msgstr "Ukryte: {name} · {part}"
+
+msgid "Hide"
+msgstr "Ukryj"
+
+msgid "Hide built-in status"
+msgstr "Ukryj wbudowany status"
+
+msgid "Hide devices"
+msgstr "Ukryj urządzenia"
+
+msgid "Hide hardware selector"
+msgstr "Ukryj selektor sprzętu"
+
+msgid "Hide this item"
+msgstr "Ukryj ten element"
+
+msgid "Hide {title}"
+msgstr "Ukryj {title}"
+
+msgid "Hide {title} column"
+msgstr "Ukryj kolumnę {title}"
+
+msgid "Hide {title} entry"
+msgstr "Ukryj wpis {title}"
+
+msgid "High"
+msgstr "Wysoki"
+
+msgid "History"
+msgstr "Historia"
+
+msgid "Hold to agree"
+msgstr "Przytrzymaj, aby zaakceptować"
+
+msgid "I/O · interval"
+msgstr "I/O · interwał"
+
+msgid "IMPORTANT: SYSTEM AND DATA RISKS"
+msgstr "WAŻNE: ZAGROŻENIA DLA SYSTEMU I DANYCH"
+
+msgid "Identify a window"
+msgstr "Zidentyfikuj okno"
+
+msgid "Identify window"
+msgstr "Zidentyfikuj okno"
+
+msgid "Identify window…"
+msgstr "Zidentyfikuj okno…"
+
+msgid "Identity"
+msgstr "Tożsamość"
+
+msgid "If Heresia is useful to you, you can leave a voluntary tip. All app functions remain free, with no ads, paid features or priority access."
+msgstr "Jeśli Heresia Ci się przydaje, możesz dobrowolnie zostawić napiwek. Wszystkie funkcje aplikacji pozostają bezpłatne, bez reklam, płatnych funkcji i priorytetowego dostępu."
+
+msgid "Image"
+msgstr "Obraz"
+
+msgid "Imported service"
+msgstr "Zaimportowana usługa"
+
+msgid "In memory only"
+msgstr "Tylko w pamięci"
+
+msgid "Initial UI contributions"
+msgstr "Początkowe elementy interfejsu"
+
+msgid "Inspect executable"
+msgstr "Sprawdź plik wykonywalny"
+
+msgid "Inspect executable / API"
+msgstr "Sprawdź plik wykonywalny / API"
+
+msgid "Inspect locally"
+msgstr "Sprawdź lokalnie"
+
+msgid "Inspecting executable…"
+msgstr "Sprawdzanie pliku wykonywalnego…"
+
+msgid "Install a local package to get started. The application also works without extensions."
+msgstr "Zainstaluj pakiet lokalny, aby zacząć. Aplikacja działa również bez dodatków."
+
+msgid "Install a package in Settings → Extensions first."
+msgstr "Najpierw zainstaluj pakiet w Ustawieniach → Dodatki."
+
+msgid "Install local extension"
+msgstr "Zainstaluj lokalny dodatek"
+
+msgid "Install local extension…"
+msgstr "Zainstaluj lokalny dodatek…"
+
+msgid "Install notice · package outside the store"
+msgstr "Komunikat o instalacji · pakiet spoza sklepu"
+
+msgid "Install update"
+msgstr "Zainstaluj aktualizację"
+
+msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
+msgstr "Instaluj, włączaj, wyłączaj lub odinstalowuj pakiety. Uprawnienia dostępu zarządzasz w Ustawieniach → Uprawnienia."
+
+msgid "Installed application metadata · not a signature verification"
+msgstr "Metadane zainstalowanej aplikacji · to nie weryfikacja podpisu"
+
+msgid "Installed package vendor · not a signature verification"
+msgstr "Dostawca zainstalowanego pakietu · to nie weryfikacja podpisu"
+
+msgid "Installed {id}. Review its requested access in Settings → Permissions before enabling it."
+msgstr "Zainstalowano {id}. Przed włączeniem sprawdź żądany dostęp w Ustawieniach → Uprawnienia."
+
+msgid "Installed: {packages} · Approved: {approved} · Running: {workers} · Responded: {responded}"
+msgstr "Zainstalowane: {packages} · Zatwierdzone: {approved} · Działające: {workers} · Odpowiedziały: {responded}"
+
+msgid "Intel GPU"
+msgstr "GPU Intel"
+
+msgid "Interface"
+msgstr "Interfejs"
+
+msgid "Interface and text"
+msgstr "Interfejs i tekst"
+
+msgid "Interface scale"
+msgstr "Skala interfejsu"
+
+msgid "Interface scaling"
+msgstr "Skalowanie interfejsu"
+
+msgid "Internal storage"
+msgstr "Pamięć wewnętrzna"
+
+msgid "Interrupt"
+msgstr "Przerwij"
+
+msgid "Invalid Properties resource charts"
+msgstr "Nieprawidłowe wykresy zasobów w Właściwościach"
+
+msgid "Invalid history settings"
+msgstr "Nieprawidłowe ustawienia historii"
+
+msgid "Invalid inventory column layout"
+msgstr "Nieprawidłowy układ kolumn inwentarza"
+
+msgid "Invalid legacy process column layout"
+msgstr "Nieprawidłowy układ kolumn procesów w starym formacie"
+
+msgid "Invalid performance identifier"
+msgstr "Nieprawidłowy identyfikator wydajności"
+
+msgid "Invalid plugin preferences"
+msgstr "Nieprawidłowe preferencje wtyczki"
+
+msgid "Invalid process column count"
+msgstr "Nieprawidłowa liczba kolumn procesów"
+
+msgid "Invalid process column layout"
+msgstr "Nieprawidłowy układ kolumn procesów"
+
+msgid "Invalid process column width count"
+msgstr "Nieprawidłowa liczba szerokości kolumn procesów"
+
+msgid "Invalid process graph columns"
+msgstr "Nieprawidłowe kolumny wykresu procesów"
+
+msgid "Invalid service links"
+msgstr "Nieprawidłowe linki usług"
+
+msgid "Invalid service name."
+msgstr "Nieprawidłowa nazwa usługi."
+
+msgid "Invalid service-manager response."
+msgstr "Nieprawidłowa odpowiedź menedżera usług."
+
+msgid "Invalid service-manager text."
+msgstr "Nieprawidłowy tekst menedżera usług."
+
+msgid "Invalid settings document"
+msgstr "Nieprawidłowy dokument ustawień"
+
+msgid "Invalid workspace layout; Processes must remain visible and each tab must appear once"
+msgstr "Nieprawidłowy układ obszaru roboczego; Procesy muszą pozostać widoczne, a każda karta musi wystąpić raz"
+
+msgid "Invalid workspace tab positions"
+msgstr "Nieprawidłowe pozycje kart obszaru roboczego"
+
+msgid "It comes forward. "
+msgstr "Wychodzi na wierzch. "
+
+msgid "Its process is named here and shown in Apps."
+msgstr "Jego proces jest tu nazwany i widoczny w Aplikacjach."
+
+msgid "Jan"
+msgstr "sty"
+
+msgid "Join preview"
+msgstr "Dołącz do podglądu"
+
+msgid "Jul"
+msgstr "lip"
+
+msgid "Jun"
+msgstr "cze"
+
+msgid "Keep a history on disk"
+msgstr "Zapisuj historię na dysku"
+
+msgid "Keep holding"
+msgstr "Nie puszczaj"
+
+msgid "Keep it"
+msgstr "Zachowaj"
+
+msgid "Keep recording after the window closes"
+msgstr "Nagrywaj dalej po zamknięciu okna"
+
+msgid "Keep running after the window closes"
+msgstr "Działaj dalej po zamknięciu okna"
+
+msgid "Kernel"
+msgstr "Jądro"
+
+msgid "Kill window"
+msgstr "Zabij okno"
+
+msgid "Kill window…"
+msgstr "Zabij okno…"
+
+msgid "Language"
+msgstr "Język"
+
+msgid "Languages cannot be fetched: {error}"
+msgstr "Nie można pobrać języków: {error}"
+
+msgid "Last 15 minutes"
+msgstr "Ostatnie 15 minut"
+
+msgid "Last 24 hours"
+msgstr "Ostatnie 24 godziny"
+
+msgid "Last 30 days"
+msgstr "Ostatnie 30 dni"
+
+msgid "Last 5 minutes"
+msgstr "Ostatnie 5 minut"
+
+msgid "Last 6 hours"
+msgstr "Ostatnie 6 godzin"
+
+msgid "Last 7 days"
+msgstr "Ostatnie 7 dni"
+
+msgid "Last hour"
+msgstr "Ostatnia godzina"
+
+msgid "Last minute, live"
+msgstr "Ostatnia minuta, na żywo"
+
+msgid "Latest sample"
+msgstr "Najnowsza próbka"
+
+msgid "Leave empty to discover local Docker and Podman engines."
+msgstr "Pozostaw puste, aby wykryć lokalne silniki Docker i Podman."
+
+msgid "Left panel"
+msgstr "Lewy panel"
+
+msgid "Let go: a window over the others"
+msgstr "Puść: okno ponad pozostałymi"
+
+msgid "License"
+msgstr "Licencja"
+
+msgid "Linked services"
+msgstr "Powiązane usługi"
+
+msgid "List truncated"
+msgstr "Lista skrócona"
+
+msgid "Live measurements"
+msgstr "Pomiary na żywo"
+
+msgid "Load in this time"
+msgstr "Obciążenie w tym czasie"
+
+msgid "Loading…"
+msgstr "Ładowanie…"
+
+msgid "Local diagnostics"
+msgstr "Diagnostyka lokalna"
+
+msgid "Local inspection complete. Absence of findings is not a clean verdict."
+msgstr "Lokalna kontrola zakończona. Brak znalezisk nie oznacza czystego wyniku."
+
+msgid "Local package · Awaiting review · Not installed"
+msgstr "Pakiet lokalny · Oczekuje na weryfikację · Niezainstalowany"
+
+msgid "Logical processors"
+msgstr "Procesory logiczne"
+
+msgid "Look again"
+msgstr "Sprawdź ponownie"
+
+msgid "Looking for languages…"
+msgstr "Szukanie języków…"
+
+msgid "Looking for {id}…"
+msgstr "Szukam {id}…"
+
+msgid "Low"
+msgstr "Niski"
+
+msgid "Main PID"
+msgstr "Główny PID"
+
+msgid "Main process"
+msgstr "Główny proces"
+
+msgid "Main process state"
+msgstr "Stan głównego procesu"
+
+msgid "Mainboard"
+msgstr "Płyta główna"
+
+msgid "Make a window of its own over the other windows"
+msgstr "Utwórz osobne okno nad pozostałymi oknami"
+
+msgid "Maker"
+msgstr "Producent"
+
+msgid "Manager"
+msgstr "Menedżer"
+
+msgid "Manifest"
+msgstr "Manifest"
+
+msgid "Manual order"
+msgstr "Kolejność ręczna"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "Maximize window"
+msgstr "Maksymalizuj okno"
+
+msgid "May"
+msgstr "maj"
+
+msgid "Memory"
+msgstr "Pamięć"
+
+msgid "Memory and transfer units"
+msgstr "Jednostki pamięci i transferu"
+
+msgid "Memory clock"
+msgstr "Taktowanie pamięci"
+
+msgid "Memory mappings are inaccessible for this process."
+msgstr "Mapowania pamięci są niedostępne dla tego procesu."
+
+msgid "Memory used"
+msgstr "Użyta pamięć"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Metadata source"
+msgstr "Źródło metadanych"
+
+msgid "Metal"
+msgstr "Metal"
+
+msgid "MiB"
+msgstr "MiB"
+
+msgid "Minimize window"
+msgstr "Minimalizuj okno"
+
+msgid "Minimum host version"
+msgstr "Minimalna wersja hosta"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Module"
+msgstr "Moduł"
+
+msgid "Modules"
+msgstr "Moduły"
+
+msgid "Monitoring"
+msgstr "Monitorowanie"
+
+msgid "Monitoring and extensions"
+msgstr "Monitorowanie i dodatki"
+
+msgid "Monitoring is read-only. Unavailable driver counters are not replaced with zeros."
+msgstr "Monitorowanie jest tylko do odczytu. Niedostępne liczniki sterownika nie są zastępowane zerami."
+
+msgid "Monitoring reads process metadata visible to the current user. Command-line details are bounded and redact sensitive arguments. Publisher metadata is provenance, not a digital-signature verdict."
+msgstr "Monitorowanie odczytuje metadane procesów widoczne dla bieżącego użytkownika. Szczegóły wiersza poleceń są ograniczone i ukrywają wrażliwe argumenty. Metadane wydawcy wskazują pochodzenie, a nie wynik weryfikacji podpisu cyfrowego."
+
+msgid "Move tab left"
+msgstr "Przenieś kartę w lewo"
+
+msgid "Move tab right"
+msgstr "Przenieś kartę w prawo"
+
+msgid "Move the graph widget"
+msgstr "Przenieś widżet wykresu"
+
+msgid "Move {title}"
+msgstr "Przenieś {title}"
+
+msgid "Move {title} {direction}"
+msgstr "Przenieś {title} {direction}"
+
+msgid "Moving"
+msgstr "Przenoszenie"
+
+msgid "Moving process {name}"
+msgstr "Przenoszenie procesu {name}"
+
+msgid "Moving the graph widget"
+msgstr "Przenoszenie widżetu wykresu"
+
+msgid "Moving {name}"
+msgstr "Przenoszenie {name}"
+
+msgid "Moving {title}"
+msgstr "Przenoszenie {title}"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Native extensions also require the operating-system sandbox."
+msgstr "Natywne rozszerzenia również wymagają piaskownicy systemu operacyjnego."
+
+msgid "Native interface"
+msgstr "Interfejs natywny"
+
+msgid "Native library"
+msgstr "Biblioteka natywna"
+
+msgid "Native library ABI {abi} · {file}"
+msgstr "Biblioteka natywna ABI {abi} · {file}"
+
+msgid "Native service enumeration is unavailable on this platform."
+msgstr "Natywne wyliczanie usług jest niedostępne na tej platformie."
+
+msgid "Native window ready"
+msgstr "Okno natywne gotowe"
+
+msgid "Navigation layout"
+msgstr "Układ nawigacji"
+
+msgid "Network interface"
+msgstr "Interfejs sieciowy"
+
+msgid "Network namespace"
+msgstr "Przestrzeń nazw sieci"
+
+msgid "Network received"
+msgstr "Odebrane dane sieciowe"
+
+msgid "Network sent"
+msgstr "Wysłane dane sieciowe"
+
+msgid "Next"
+msgstr "Dalej"
+
+msgid "No application is known to run this service."
+msgstr "Żadna znana aplikacja nie uruchamia tej usługi."
+
+msgid "No containers"
+msgstr "Brak kontenerów"
+
+msgid "No containers match the selected engine."
+msgstr "Brak kontenerów pasujących do wybranego silnika."
+
+msgid "No crash reports."
+msgstr "Brak raportów o awariach."
+
+msgid "No extensions installed"
+msgstr "Brak zainstalowanych rozszerzeń"
+
+msgid "No installed extension, pending package or verified listing for {id}."
+msgstr "Brak zainstalowanego rozszerzenia, oczekującego pakietu lub zweryfikowanego wpisu dla {id}."
+
+msgid "No installed extensions"
+msgstr "Brak zainstalowanych rozszerzeń"
+
+msgid "No local Docker or Podman engine is reachable."
+msgstr "Nie można połączyć się z żadnym lokalnym silnikiem Docker ani Podman."
+
+msgid "No matching containers"
+msgstr "Brak pasujących kontenerów"
+
+msgid "No matching content"
+msgstr "Brak pasującej zawartości"
+
+msgid "No matching devices"
+msgstr "Brak pasujących urządzeń"
+
+msgid "No matching processes"
+msgstr "Brak pasujących procesów"
+
+msgid "No matching services"
+msgstr "Brak pasujących usług"
+
+msgid "No matching settings"
+msgstr "Brak pasujących ustawień"
+
+msgid "No process is running in this container."
+msgstr "W tym kontenerze nie działa żaden proces."
+
+msgid "No process of this service is running."
+msgstr "Nie działa żaden proces tej usługi."
+
+msgid "No processes recorded near this time"
+msgstr "Brak zarejestrowanych procesów w pobliżu tej chwili."
+
+msgid "No samples for this measurement"
+msgstr "Brak próbek dla tego pomiaru"
+
+msgid "No selection"
+msgstr "Brak zaznaczenia"
+
+msgid "No services in this scope"
+msgstr "Brak usług w tym zakresie"
+
+msgid "No session events yet."
+msgstr "Brak zdarzeń sesji."
+
+msgid "No subprocesses"
+msgstr "Brak procesów podrzędnych"
+
+msgid "No update is available"
+msgstr "Brak dostępnych aktualizacji"
+
+msgid "No user data directory available; supply --config"
+msgstr "Brak dostępnego katalogu danych użytkownika; podaj --config"
+
+msgid "No visible devices"
+msgstr "Brak widocznych urządzeń"
+
+msgid "No window was picked."
+msgstr "Nie wybrano żadnego okna."
+
+msgid "No worker running"
+msgstr "Brak działającego procesu roboczego"
+
+msgid "None"
+msgstr "Brak"
+
+msgid "None running"
+msgstr "Brak uruchomionych"
+
+msgid "Normal"
+msgstr "Normalny"
+
+msgid "Not added. On GNOME only the shell can say whose window was pressed: without this piece, Identify window and Kill window reach the windows of X11 applications only."
+msgstr "Nie dodano. W GNOME tylko powłoka może wskazać, którego okna dotyczy naciśnięcie: bez tego elementu Zidentyfikuj okno i Zakończ okno docierają wyłącznie do okien aplikacji X11."
+
+msgid "Not approved yet. Approve it as shown, or switch on what it may use."
+msgstr "Jeszcze nie zatwierdzono. Zatwierdź je tak, jak pokazano, lub włącz to, z czego może korzystać."
+
+msgid "Not available from OS metadata"
+msgstr "Niedostępne w metadanych systemu operacyjnego"
+
+msgid "Not checked yet"
+msgstr "Jeszcze nie sprawdzono"
+
+msgid "Not enough memory for static inspection. Use Compute SHA-256 instead."
+msgstr "Za mało pamięci do inspekcji statycznej. Użyj zamiast tego opcji Oblicz SHA-256."
+
+msgid "Not in metadata"
+msgstr "Brak w metadanych"
+
+msgid "Not registered. The desktop starts Heresia when you press the key, even after it was closed."
+msgstr "Nie zarejestrowano. Pulpit uruchamia program Heresia po naciśnięciu klawisza, nawet po jego zamknięciu."
+
+msgid "Not running"
+msgstr "Nie działa"
+
+msgid "Nothing on disk yet"
+msgstr "Nic jeszcze nie ma na dysku"
+
+msgid "Nothing on this phone shows files to choose."
+msgstr "Na tym telefonie nic nie wyświetla plików do wyboru."
+
+msgid "Nothing saved yet."
+msgstr "Jeszcze nic nie zapisano."
+
+msgid "Nothing was changed."
+msgstr "Nic nie zostało zmienione."
+
+msgid "Nothing was recorded in this time."
+msgstr "W tym czasie nic nie zarejestrowano."
+
+msgid "Nothing was recorded near this time."
+msgstr "W pobliżu tej chwili nic nie zarejestrowano."
+
+msgid "Nothing was recorded of this measurement in this time"
+msgstr "W tym czasie nie zarejestrowano żadnych danych tego pomiaru."
+
+msgid "Nothing watched stayed at nine tenths of its limit for half a minute."
+msgstr "Żaden obserwowany zasób nie pozostał przez pół minuty na poziomie dziewięciu dziesiątych swojego limitu."
+
+msgid "Notices"
+msgstr "Informacje"
+
+msgid "Notification list"
+msgstr "Lista powiadomień"
+
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+msgid "Notifications outside the window"
+msgstr "Powiadomienia poza oknem"
+
+msgid "Nov"
+msgstr "lis"
+
+msgid "Now"
+msgstr "Teraz"
+
+msgid "Observed process I/O"
+msgstr "Obserwowane we/wy procesu"
+
+msgid "Observed process reads"
+msgstr "Obserwowane odczyty procesu"
+
+msgid "Observed process writes"
+msgstr "Obserwowane zapisy procesu"
+
+msgid "Oct"
+msgstr "paź"
+
+msgid "Of each ranking: processor, memory, transfer and graphics. While a window is open, transfer and graphics are those the window measures."
+msgstr "Dla każdego rankingu: procesor, pamięć, transfer i grafika. Gdy okno jest otwarte, transfer i grafika to wartości mierzone przez okno."
+
+msgid "Off"
+msgstr "Wyłączone"
+
+msgid "Off: a click only selects. Press Enter, double-click or use the menu to open it."
+msgstr "Wył.: kliknięcie tylko zaznacza. Naciśnij Enter, kliknij dwukrotnie lub użyj menu, aby otworzyć."
+
+msgid "On GNOME only the desktop's own shell can say which window you click. Add the window picker here once, then sign out and in: from then on every window is marked under the pointer."
+msgstr "W GNOME tylko powłoka pulpitu może wskazać, w które okno klikasz. Dodaj tutaj raz selektor okien, a potem wyloguj się i zaloguj: od tej pory każde okno będzie oznaczone pod wskaźnikiem."
+
+msgid "On GNOME only the shell can say whose window was pressed. Heresia can add a small piece to GNOME Shell for that, but not from inside Flatpak: here Identify window and Kill window reach the windows of X11 applications only."
+msgstr "W GNOME tylko powłoka może wskazać, do którego okna kliknięto. Heresia może w tym celu dodać mały element do powłoki GNOME, ale nie z wnętrza Flatpaka: tutaj Zidentyfikuj okno i Zabij okno działają tylko na oknach aplikacji X11."
+
+msgid "On GitHub"
+msgstr "W serwisie GitHub"
+
+msgid "On Linux, capture writes local minidumps when the desktop backend or this window crashes, or when the window stops answering during a frame. Minidumps contain process memory; share them only with someone you trust. Nothing is sent automatically. Text incident reports are separate from this switch."
+msgstr "W systemie Linux przechwytywanie zapisuje lokalne minizrzuty, gdy backend pulpitu lub to okno ulegnie awarii albo gdy okno przestanie odpowiadać podczas klatki. Minizrzuty zawierają pamięć procesu; udostępniaj je tylko zaufanym osobom. Nic nie jest wysyłane automatycznie. Tekstowe raporty incydentów są oddzielne od tego przełącznika."
+
+msgid "On the left"
+msgstr "Po lewej"
+
+msgid "On the right"
+msgstr "Po prawej"
+
+msgid "Only .service units can be controlled."
+msgstr "Można sterować tylko jednostkami .service."
+
+msgid "Only .service units have details."
+msgstr "Tylko jednostki .service mają szczegóły."
+
+msgid "Only Heresia itself is shown. Start Athena or Shizuku to see the other apps."
+msgstr "Pokazywana jest tylko sama Heresia. Uruchom Athena lub Shizuku, aby zobaczyć pozostałe aplikacje."
+
+msgid "Only Heresia itself is shown. The other apps need your permission."
+msgstr "Pokazywana jest tylko sama Heresia. Pozostałe aplikacje wymagają twojej zgody."
+
+msgid "Only the native Settings control changes a workspace option."
+msgstr "Tylko natywna kontrolka w Ustawieniach zmienia opcję obszaru roboczego."
+
+msgid "Only {state}"
+msgstr "Tylko {state}"
+
+msgid "Only {value}"
+msgstr "Tylko {value}"
+
+msgid "Open Heresia"
+msgstr "Otwórz aplikację Heresia"
+
+msgid "Open Ko-fi"
+msgstr "Otwórz Ko-fi"
+
+msgid "Open Performance actions to choose which devices to show."
+msgstr "Otwórz akcje Wydajności, aby wybrać wyświetlane urządzenia."
+
+msgid "Open Properties when selecting a process"
+msgstr "Otwieraj Właściwości po zaznaczeniu procesu"
+
+msgid "Open Settings → Extensions to check its status."
+msgstr "Otwórz Ustawienia → Rozszerzenia, aby sprawdzić jego stan."
+
+msgid "Open file location"
+msgstr "Otwórz lokalizację pliku"
+
+msgid "Open folder"
+msgstr "Otwórz folder"
+
+msgid "Open settings"
+msgstr "Otwórz ustawienia"
+
+msgid "Open {name} (PID {pid})"
+msgstr "Otwórz {name} (PID {pid})"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Opened Apps"
+msgstr "Otwarto Aplikacje"
+
+msgid "Opened Containers"
+msgstr "Otwarto Kontenery"
+
+msgid "Opened Device information"
+msgstr "Otwarto informacje o urządzeniu"
+
+msgid "Opened Performance"
+msgstr "Otwarto Wydajność"
+
+msgid "Opened Services"
+msgstr "Otwarto Usługi"
+
+msgid "Opened an extension workspace"
+msgstr "Otwarto obszar roboczy rozszerzenia"
+
+msgid "Opened executable inspection"
+msgstr "Otwarto inspekcję pliku wykonywalnego"
+
+msgid "Opened plugin settings"
+msgstr "Otwarto ustawienia wtyczki"
+
+msgid "Overview"
+msgstr "Przegląd"
+
+msgid "PCI Express link"
+msgstr "Łącze PCI Express"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "PID namespace"
+msgstr "Przestrzeń nazw PID"
+
+msgid "PID {pid}"
+msgstr "PID {pid}"
+
+msgid "PID {pid} (not visible)"
+msgstr "PID {pid} (niewidoczny)"
+
+msgid "PID {pid} · start {start_time}"
+msgstr "PID {pid} · start {start_time}"
+
+msgid "POSIX path of (choose file with prompt \"{title}\")"
+msgstr "POSIX path of (choose file with prompt \"{title}\")"
+
+msgid "Package"
+msgstr "Pakiet"
+
+msgid "Package folder or manifest path"
+msgstr "Ścieżka folderu pakietu lub manifestu"
+
+msgid "Package notice"
+msgstr "Komunikat pakietu"
+
+msgid "Package temperature"
+msgstr "Temperatura pakietu"
+
+msgid "Page size"
+msgstr "Rozmiar strony"
+
+msgid "Page sizes must be between 0.75 and 2 for Apps, Services and Containers"
+msgstr "Rozmiary stron muszą wynosić od 0,75 do 2 dla Aplikacji, Usług i Kontenerów"
+
+msgid "Panels"
+msgstr "Panele"
+
+msgid "Parent PID"
+msgstr "PID nadrzędny"
+
+msgid "Parent process"
+msgstr "Proces nadrzędny"
+
+msgid "Pause / resume sampling"
+msgstr "Wstrzymaj / wznów próbkowanie"
+
+msgid "Pause live updates"
+msgstr "Wstrzymaj aktualizacje na żywo"
+
+msgid "Pause updates"
+msgstr "Wstrzymaj aktualizacje"
+
+msgid "Per-process DRM accounting: GPU % is the busiest engine; GPU memory is resident buffers across video and system memory. Shared buffers can be counted in more than one process. Unsupported drivers or denied access show Unavailable."
+msgstr "Rozliczanie DRM na proces: GPU % to najbardziej obciążony silnik; pamięć GPU to bufory rezydentne w pamięci wideo i systemowej. Bufory współdzielone mogą być liczone w więcej niż jednym procesie. W przypadku nieobsługiwanych sterowników lub odmowy dostępu wyświetla się Niedostępne."
+
+msgid "Performance"
+msgstr "Wydajność"
+
+msgid "Performance actions"
+msgstr "Akcje wydajności"
+
+msgid "Performance activation exhausted"
+msgstr "Wyczerpano limit aktywacji wydajności"
+
+msgid "Performance changes are not saved: settings worker disconnected."
+msgstr "Nie zapisano zmian wydajności: proces roboczy ustawień został rozłączony."
+
+msgid "Performance changes are not saved: settings worker unavailable."
+msgstr "Nie zapisano zmian wydajności: proces roboczy ustawień jest niedostępny."
+
+msgid "Performance layout saved."
+msgstr "Zapisano układ wydajności."
+
+msgid "Performance measurements are unavailable."
+msgstr "Pomiary wydajności są niedostępne."
+
+msgid "Performance preference limit exceeded"
+msgstr "Przekroczono limit preferencji wydajności"
+
+msgid "Performance preferences changed; reload the current revision before applying commands"
+msgstr "Zmieniono preferencje wydajności; wczytaj ponownie bieżącą rewizję przed zastosowaniem poleceń"
+
+msgid "Performance revision exhausted"
+msgstr "Wyczerpano limit rewizji wydajności"
+
+msgid "Permission denied when starting the executable."
+msgstr "Odmowa uprawnień podczas uruchamiania pliku wykonywalnego."
+
+msgid "Permissions"
+msgstr "Uprawnienia"
+
+msgid "Permissions could not be saved."
+msgstr "Nie można zapisać uprawnień."
+
+msgid "Permissions could not be saved. The extension is stopped; restarting may restore the last saved permissions."
+msgstr "Nie można zapisać uprawnień. Rozszerzenie jest zatrzymane; ponowne uruchomienie może przywrócić ostatnio zapisane uprawnienia."
+
+msgid "Permissions for {name}"
+msgstr "Uprawnienia dla {name}"
+
+msgid "Permissions for {name}…"
+msgstr "Uprawnienia dla {name}…"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Physical RAM"
+msgstr "Pamięć fizyczna RAM"
+
+msgid "Physical memory and swap"
+msgstr "Pamięć fizyczna i swap"
+
+msgid "Pin"
+msgstr "Przypnij"
+
+msgid "Pinned measurement"
+msgstr "Przypięty pomiar"
+
+msgid "Platform: {consts} {consts2}"
+msgstr "Platforma: {consts} {consts2}"
+
+msgid "Platform: {consts} · {consts2}"
+msgstr "Platforma: {consts} · {consts2}"
+
+msgid "Platforms"
+msgstr "Platformy"
+
+msgid "Plugin"
+msgstr "Wtyczka"
+
+msgid "Plugin segments"
+msgstr "Segmenty wtyczki"
+
+msgid "Plugin workspace unavailable"
+msgstr "Obszar roboczy wtyczki jest niedostępny"
+
+msgid "Podman"
+msgstr "Podman"
+
+msgid "Power draw"
+msgstr "Pobór mocy"
+
+msgid "Preferences are not saved: settings worker disconnected."
+msgstr "Nie zapisano preferencji: proces roboczy ustawień został rozłączony."
+
+msgid "Preferences could not be saved."
+msgstr "Nie można zapisać preferencji."
+
+msgid "Preferences save failed"
+msgstr "Nie udało się zapisać preferencji"
+
+msgid "Preferences saved"
+msgstr "Zapisano preferencje"
+
+msgid "Preferences saved."
+msgstr "Zapisano preferencje."
+
+msgid "Press a moment for its processes, drag for an interval."
+msgstr "Kliknij moment, aby wyświetlić jego procesy; przeciągnij, aby zaznaczyć przedział."
+
+msgid "Press keys…"
+msgstr "Naciśnij klawisze…"
+
+msgid "Priority"
+msgstr "Priorytet"
+
+msgid "Priority changed."
+msgstr "Zmieniono priorytet."
+
+msgid "Priority changes are not supported on this platform."
+msgstr "Zmiana priorytetu nie jest obsługiwana na tej platformie."
+
+msgid "Probably related (same name)"
+msgstr "Prawdopodobnie powiązany (ta sama nazwa)"
+
+msgid "Probably related (same path and name)"
+msgstr "Prawdopodobnie powiązany (ta sama ścieżka i nazwa)"
+
+msgid "Process I/O"
+msgstr "We/Wy procesu"
+
+msgid "Process action completed"
+msgstr "Zakończono operację na procesie"
+
+msgid "Process action failed or was only partly applied"
+msgstr "Operacja na procesie nie powiodła się lub została wykonana tylko częściowo"
+
+msgid "Process actions"
+msgstr "Operacje na procesach"
+
+msgid "Process and system resource measurements."
+msgstr "Pomiary procesów i zasobów systemowych."
+
+msgid "Process control is not supported on this platform."
+msgstr "Sterowanie procesami nie jest obsługiwane na tej platformie."
+
+msgid "Process count and selection"
+msgstr "Liczba procesów i zaznaczenie"
+
+msgid "Process details are inaccessible; permission may be required."
+msgstr "Szczegóły procesu są niedostępne; mogą być wymagane uprawnienia."
+
+msgid "Process details are unavailable in this session."
+msgstr "Szczegóły procesu są niedostępne w tej sesji."
+
+msgid "Process details are unsupported on this platform."
+msgstr "Szczegóły procesu nie są obsługiwane na tej platformie."
+
+msgid "Process is no longer available."
+msgstr "Proces nie jest już dostępny."
+
+msgid "Process metadata worker disconnected."
+msgstr "Rozłączono proces roboczy metadanych procesów."
+
+msgid "Process name"
+msgstr "Nazwa procesu"
+
+msgid "Process overlay title bar"
+msgstr "Pasek tytułu nakładki procesu"
+
+msgid "Process properties"
+msgstr "Właściwości procesu"
+
+msgid "Process snapshot is inaccessible or has incompatible bitness."
+msgstr "Migawka procesu jest niedostępna lub ma niezgodną architekturę bitową."
+
+msgid "Process started · PID {pid}"
+msgstr "Uruchomiono proces · PID {pid}"
+
+msgid "Process state"
+msgstr "Stan procesu"
+
+msgid "Process status badges"
+msgstr "Plakietki stanu procesu"
+
+msgid "Process tree"
+msgstr "Drzewo procesów"
+
+msgid "Process view"
+msgstr "Widok procesów"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Processes are kept for the times Heresia was recording. Choose a time outside the hatched parts of the plot."
+msgstr "Procesy są przechowywane z okresów, w których Heresia prowadziła rejestrację. Wybierz czas poza zakreskowanymi częściami wykresu."
+
+msgid "Processes inside the container can be terminated after five seconds."
+msgstr "Procesy w kontenerze można zakończyć po pięciu sekundach."
+
+msgid "Processes position"
+msgstr "Pozycja procesów"
+
+msgid "Processes recorded at {value}"
+msgstr "Procesy zapisane o {value}"
+
+msgid "Processes recorded from {value} to {value2}"
+msgstr "Procesy zapisane od {value} do {value2}"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Properties"
+msgstr "Właściwości"
+
+msgid "Publisher"
+msgstr "Wydawca"
+
+msgid "Pure black across the window, tables, panels and controls."
+msgstr "Czysta czerń w całym oknie, tabelach, panelach i kontrolkach."
+
+msgid "Put back in the graph bar"
+msgstr "Przywróć na pasek wykresów"
+
+msgid "Put graphs on the home screen"
+msgstr "Umieść wykresy na ekranie głównym"
+
+msgid "Quick graphs"
+msgstr "Szybkie wykresy"
+
+msgid "Read binary metadata or compute SHA-256 locally. The file is not executed or uploaded."
+msgstr "Odczytaj metadane binarne lub oblicz SHA-256 lokalnie. Plik nie jest wykonywany ani przesyłany."
+
+msgid "Read speed"
+msgstr "Szybkość odczytu"
+
+msgid "Read to the end"
+msgstr "Odczytaj do końca"
+
+msgid "Read · interval"
+msgstr "Odczyt · interwał"
+
+msgid "Reading GNOME's extension settings…"
+msgstr "Odczytuję ustawienia rozszerzenia GNOME…"
+
+msgid "Reading containers…"
+msgstr "Wczytywanie kontenerów…"
+
+msgid "Reading device telemetry…"
+msgstr "Odczytuję telemetrię urządzenia…"
+
+msgid "Reading font files."
+msgstr "Odczytuję pliki czcionek."
+
+msgid "Reading from the service manager…"
+msgstr "Odczytuję dane z menedżera usług…"
+
+msgid "Reading process details…"
+msgstr "Odczytuję szczegóły procesu…"
+
+msgid "Reading process properties…"
+msgstr "Odczytuję właściwości procesu…"
+
+msgid "Reading service manager…"
+msgstr "Odczytuję dane menedżera usług…"
+
+msgid "Reading the container's processes…"
+msgstr "Odczytuję procesy kontenera…"
+
+msgid "Reading the container's resources…"
+msgstr "Odczytuję zasoby kontenera…"
+
+msgid "Reading the desktop's shortcut settings…"
+msgstr "Odczytuję ustawienia skrótów pulpitu…"
+
+msgid "Reading the history folder…"
+msgstr "Odczytuję folder historii…"
+
+msgid "Reading the history…"
+msgstr "Odczytuję historię…"
+
+msgid "Reading the interface glyphs from SVG."
+msgstr "Odczytuję glify interfejsu z SVG."
+
+msgid "Reading…"
+msgstr "Odczytuję…"
+
+msgid "Receive"
+msgstr "Odbierz"
+
+msgid "Recorded history: press a moment to list its processes"
+msgstr "Zapisana historia: wybierz moment, aby wyświetlić jego procesy"
+
+msgid "Recording"
+msgstr "Zapisywanie"
+
+msgid "Red"
+msgstr "Czerwony"
+
+msgid "Reduce motion"
+msgstr "Ogranicz animacje"
+
+msgid "Refresh"
+msgstr "Odśwież"
+
+msgid "Refresh Store"
+msgstr "Odśwież sklep"
+
+msgid "Refresh containers"
+msgstr "Odśwież kontenery"
+
+msgid "Refresh interval"
+msgstr "Interwał odświeżania"
+
+msgid "Refresh interval · {interval_ms} ms"
+msgstr "Interwał odświeżania · {interval_ms} ms"
+
+msgid "Refresh must be between 250 and 60000 ms"
+msgstr "Interwał odświeżania musi mieścić się w zakresie od 250 do 60000 ms"
+
+msgid "Refresh now"
+msgstr "Odśwież teraz"
+
+msgid "Refresh paused"
+msgstr "Odświeżanie wstrzymane"
+
+msgid "Refresh reports"
+msgstr "Odśwież raporty"
+
+msgid "Refresh services"
+msgstr "Odśwież usługi"
+
+msgid "Refresh status"
+msgstr "Odśwież status"
+
+msgid "Refresh · {interval_ms} ms"
+msgstr "Odśwież · {interval_ms} ms"
+
+msgid "Refresh, Pause / resume sampling and Open Heresia also run while the window is behind another program. Only keys holding Ctrl, Alt or the Windows key are registered; choose a key for Refresh or Pause in the list below to use it outside. The desktop asks you to approve the keys and may give another key where one is taken."
+msgstr "Odświeżanie, wstrzymywanie / wznawianie próbkowania i otwieranie Heresii działają także wtedy, gdy okno jest za innym programem. Rejestrowane są tylko klawisze z Ctrl, Alt lub klawiszem Windows; wybierz z listy poniżej klawisz dla Odśwież lub Wstrzymaj, aby używać go poza oknem. Pulpit poprosi o zatwierdzenie klawiszy i może przydzielić inny klawisz, jeśli jakiś jest zajęty."
+
+msgid "Refresh, Pause / resume sampling and Open Heresia are registered with Windows while Heresia runs. Only keys holding Ctrl, Alt or the Windows key are used; a key another program owns is refused. Ctrl+Shift+Escape belongs to Task Manager. Choose a key for Refresh or Pause in the list below to use it outside."
+msgstr "Odświeżanie, wstrzymywanie / wznawianie próbkowania i otwieranie Heresii są rejestrowane w systemie Windows, gdy Heresia działa. Używane są tylko klawisze z Ctrl, Alt lub klawiszem Windows; klawisz należący do innego programu jest odrzucany. Ctrl+Shift+Escape należy do Menedżera zadań. Wybierz z listy poniżej klawisz dla Odśwież lub Wstrzymaj, aby używać go poza oknem."
+
+msgid "Refused: this is Heresia itself, or what gives it its rights."
+msgstr "Odmowa: to sama Heresia lub to, co nadaje jej uprawnienia."
+
+msgid "Refused: this is the init process, Heresia itself or one of its parents."
+msgstr "Odmowa: to proces init, sama Heresia lub jeden z jej procesów nadrzędnych."
+
+msgid "Register with the desktop"
+msgstr "Zarejestruj w pulpicie"
+
+msgid "Release to attach"
+msgstr "Upuść, aby przyczepić"
+
+msgid "Release to put in the window"
+msgstr "Upuść, aby umieścić w oknie"
+
+msgid "Remove"
+msgstr "Usuń"
+
+msgid "Remove from GNOME Shell"
+msgstr "Usuń z GNOME Shell"
+
+msgid "Remove from the desktop"
+msgstr "Usuń z pulpitu"
+
+msgid "Remove last argument"
+msgstr "Usuń ostatni argument"
+
+msgid "Remove quick graph"
+msgstr "Usuń szybki wykres"
+
+msgid "Remove the helper"
+msgstr "Usuń pomocnika"
+
+msgid "Remove the history"
+msgstr "Usuń historię"
+
+msgid "Remove the history…"
+msgstr "Usuń historię…"
+
+msgid "Remove {title}"
+msgstr "Usuń {title}"
+
+msgid "Renderer: {active}"
+msgstr "Renderer: {active}"
+
+msgid "Renderer: {active} (preference: {saved})"
+msgstr "Renderer: {active} (preferowany: {saved})"
+
+msgid "Renderer: {renderer}"
+msgstr "Renderer: {renderer}"
+
+msgid "Reopen the application after it installs an update automatically."
+msgstr "Ponownie otwórz aplikację po automatycznym zainstalowaniu aktualizacji."
+
+msgid "Reorder {name}"
+msgstr "Zmień kolejność {name}"
+
+msgid "Replace Task Manager"
+msgstr "Zastąp Menedżera zadań"
+
+msgid "Replace the AppImage to update this installation"
+msgstr "Zastąp plik AppImage, aby zaktualizować tę instalację"
+
+msgid "Reports are not loaded."
+msgstr "Raporty nie zostały wczytane."
+
+msgid "Reports stay on this device. Older reports are removed automatically."
+msgstr "Raporty pozostają na tym urządzeniu. Starsze raporty są usuwane automatycznie."
+
+msgid "Requested API routes"
+msgstr "Żądane trasy API"
+
+msgid "Requested permissions"
+msgstr "Żądane uprawnienia"
+
+msgid "Rescan extensions"
+msgstr "Skanuj dodatki ponownie"
+
+msgid "Reset"
+msgstr "Resetuj"
+
+msgid "Reset all shortcuts"
+msgstr "Resetuj wszystkie skróty"
+
+msgid "Reset columns"
+msgstr "Resetuj kolumny"
+
+msgid "Reset to default"
+msgstr "Przywróć domyślne"
+
+msgid "Reset {command}"
+msgstr "Resetuj {command}"
+
+msgid "Reset {heading}"
+msgstr "Resetuj {heading}"
+
+msgid "Resize graph cards"
+msgstr "Zmień rozmiar kart wykresów"
+
+msgid "Resize hardware selector"
+msgstr "Zmień rozmiar selektora sprzętu"
+
+msgid "Resize panel"
+msgstr "Zmień rozmiar panelu"
+
+msgid "Resize properties"
+msgstr "Zmień rozmiar panelu właściwości"
+
+msgid "Resize {title} column"
+msgstr "Zmień rozmiar kolumny {title}"
+
+msgid "Resize {title} tab"
+msgstr "Zmień rozmiar karty {title}"
+
+msgid "Resource charts"
+msgstr "Wykresy zasobów"
+
+msgid "Resources"
+msgstr "Zasoby"
+
+msgid "Restart"
+msgstr "Uruchom ponownie"
+
+msgid "Restart after an update"
+msgstr "Uruchom ponownie po aktualizacji"
+
+msgid "Restart now"
+msgstr "Uruchom ponownie teraz"
+
+msgid "Restart service"
+msgstr "Uruchom ponownie usługę"
+
+msgid "Restore window"
+msgstr "Przywróć rozmiar okna"
+
+msgid "Resume"
+msgstr "Wznów"
+
+msgid "Resume live updates"
+msgstr "Wznów aktualizacje na żywo"
+
+msgid "Resume updates"
+msgstr "Wznów aktualizacje"
+
+msgid "Retry saving changes"
+msgstr "Ponów zapisywanie zmian"
+
+msgid "Review Store package…"
+msgstr "Przejrzyj pakiet ze sklepu…"
+
+msgid "Review Store update to {version}…"
+msgstr "Przejrzyj aktualizację ze sklepu do wersji {version}…"
+
+msgid "Review and install…"
+msgstr "Przejrzyj i zainstaluj…"
+
+msgid "Review and save this package’s permissions before enabling it."
+msgstr "Przejrzyj i zapisz uprawnienia tego pakietu przed jego włączeniem."
+
+msgid "Review network permissions before uploading."
+msgstr "Przejrzyj uprawnienia sieciowe przed przesłaniem."
+
+msgid "Review package"
+msgstr "Przejrzyj pakiet"
+
+msgid "Review permissions"
+msgstr "Przejrzyj uprawnienia"
+
+msgid "Review process data and executable permissions first."
+msgstr "Najpierw przejrzyj dane procesu i uprawnienia do wykonywania."
+
+msgid "Review this package before choosing its pages."
+msgstr "Przejrzyj ten pakiet przed wybraniem jego stron."
+
+msgid "Review this package before uninstalling it."
+msgstr "Przejrzyj ten pakiet przed jego odinstalowaniem."
+
+msgid "Right click or Esc cancels · {seconds} s left"
+msgstr "Kliknięcie prawym przyciskiem lub Esc anuluje · pozostało {seconds} s"
+
+msgid "Right panel"
+msgstr "Prawy panel"
+
+msgid "Root PID"
+msgstr "PID główny"
+
+msgid "Row density"
+msgstr "Gęstość wierszy"
+
+msgid "Rows, pictures and text of this page. The interface and text scales apply on top of it."
+msgstr "Wiersze, obrazy i tekst tej strony. Skala interfejsu i tekstu jest stosowana dodatkowo."
+
+msgid "Run"
+msgstr "Uruchom"
+
+msgid "Run process"
+msgstr "Uruchom proces"
+
+msgid "Run process dialog"
+msgstr "Okno dialogowe uruchamiania procesu"
+
+msgid "Run process…"
+msgstr "Uruchom proces…"
+
+msgid "Running"
+msgstr "Działa"
+
+msgid "Running for"
+msgstr "Czas działania"
+
+msgid "Running in the background"
+msgstr "Działa w tle"
+
+msgid "Runs as service: {value}"
+msgstr "Działa jako usługa: {value}"
+
+msgid "Runs in another profile: {profile}"
+msgstr "Działa w innym profilu: {profile}"
+
+msgid "Runs until it is stopped"
+msgstr "Działa do zatrzymania"
+
+msgid "Runs until it is stopped, one connection"
+msgstr "Działa do zatrzymania, jedno połączenie"
+
+msgid "Runs while it is used, one connection"
+msgstr "Działa, gdy jest używane, jedno połączenie"
+
+msgid "SHA-256"
+msgstr "SHA-256"
+
+msgid "Same as this device"
+msgstr "Tak samo jak to urządzenie"
+
+msgid "Sample interval"
+msgstr "Interwał próbkowania"
+
+msgid "Sampler is busy; retry refresh."
+msgstr "Próbnik jest zajęty; ponów odświeżanie."
+
+msgid "Sampling"
+msgstr "Próbkowanie"
+
+msgid "Sampling settings"
+msgstr "Ustawienia próbkowania"
+
+msgid "Save pending Performance changes before making more edits."
+msgstr "Zapisz oczekujące zmiany na stronie Wydajność przed dalszą edycją."
+
+msgid "Save preferences"
+msgstr "Zapisz preferencje"
+
+msgid "Saved in the system keyring"
+msgstr "Zapisano w systemowym pęku kluczy"
+
+msgid "Saved preference: {renderer}"
+msgstr "Zapisana preferencja: {renderer}"
+
+msgid "Saving Performance layout…"
+msgstr "Zapisywanie układu strony Wydajność…"
+
+msgid "Saving permissions…"
+msgstr "Zapisywanie uprawnień…"
+
+msgid "Saving preferences…"
+msgstr "Zapisywanie preferencji…"
+
+msgid "Scale text separately"
+msgstr "Skaluj tekst osobno"
+
+msgid "Scaling driver"
+msgstr "Sterownik skalowania"
+
+msgid "Scaling governor"
+msgstr "Regulator skalowania"
+
+msgid "Screen"
+msgstr "Ekran"
+
+msgid "Search"
+msgstr "Szukaj"
+
+msgid "Search (filter active)"
+msgstr "Szukaj (filtr aktywny)"
+
+msgid "Search commands"
+msgstr "Szukaj poleceń"
+
+msgid "Search containers"
+msgstr "Szukaj kontenerów"
+
+msgid "Search hardware devices"
+msgstr "Szukaj urządzeń sprzętowych"
+
+msgid "Search services"
+msgstr "Szukaj usług"
+
+msgid "Search settings"
+msgstr "Szukaj w ustawieniach"
+
+msgid "Search this plugin page"
+msgstr "Szukaj na tej stronie wtyczki"
+
+msgid "Security update"
+msgstr "Aktualizacja zabezpieczeń"
+
+msgid "Select a running executable or use run-file for this action."
+msgstr "Wybierz działający plik wykonywalny lub użyj run-file dla tej akcji."
+
+msgid "Select another scope or refresh the list."
+msgstr "Wybierz inny zakres lub odśwież listę."
+
+msgid "Send"
+msgstr "Wyślij"
+
+msgid "Sensitive options and positional values are hidden."
+msgstr "Wrażliwe opcje i wartości pozycyjne są ukryte."
+
+msgid "Sensor"
+msgstr "Czujnik"
+
+msgid "Sep"
+msgstr "Wrz"
+
+msgid "Service"
+msgstr "Usługa"
+
+msgid "Service action completed"
+msgstr "Akcja usługi zakończona"
+
+msgid "Service action failed"
+msgstr "Akcja usługi nie powiodła się"
+
+msgid "Service actions"
+msgstr "Akcje usługi"
+
+msgid "Service control is unavailable on this platform."
+msgstr "Sterowanie usługami jest niedostępne na tej platformie."
+
+msgid "Service details are unavailable on this platform."
+msgstr "Szczegóły usług są niedostępne na tej platformie."
+
+msgid "Service executables are unavailable on this platform."
+msgstr "Pliki wykonywalne usług są niedostępne na tej platformie."
+
+msgid "Service inventory exceeded the safety limit."
+msgstr "Wykaz usług przekroczył limit bezpieczeństwa."
+
+msgid "Service manager unavailable or access denied."
+msgstr "Menedżer usług jest niedostępny lub odmówiono dostępu."
+
+msgid "Service manager unavailable."
+msgstr "Menedżer usług jest niedostępny."
+
+msgid "Service manager unavailable. Heresia keeps trying."
+msgstr "Menedżer usług jest niedostępny. Heresia próbuje dalej."
+
+msgid "Service overlay title bar"
+msgstr "Pasek tytułu nakładki usługi"
+
+msgid "Service properties"
+msgstr "Właściwości usługi"
+
+msgid "Service worker is unavailable. Restart the application to reconnect."
+msgstr "Proces roboczy usługi jest niedostępny. Uruchom ponownie aplikację, aby połączyć się ponownie."
+
+msgid "Service: {action} done."
+msgstr "Usługa: {action} — gotowe."
+
+msgid "Service: {name}"
+msgstr "Usługa: {name}"
+
+msgid "Services"
+msgstr "Usługi"
+
+msgid "Services columns"
+msgstr "Kolumny usług"
+
+msgid "Services of {name}"
+msgstr "Usługi: {name}"
+
+msgid "Session started"
+msgstr "Rozpoczęto sesję"
+
+msgid "Session timeline"
+msgstr "Oś czasu sesji"
+
+msgid "Setting cannot be saved."
+msgstr "Nie można zapisać ustawienia."
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Settings dialog"
+msgstr "Okno ustawień"
+
+msgid "Settings document is too large"
+msgstr "Dokument ustawień jest zbyt duży"
+
+msgid "Settings were replaced, but directory persistence could not be confirmed"
+msgstr "Ustawienia zostały zastąpione, ale nie można potwierdzić utrwalenia katalogu"
+
+msgid "Settings worker disconnected; the latest changes may not be saved."
+msgstr "Proces roboczy ustawień rozłączył się; najnowsze zmiany mogą nie zostać zapisane."
+
+msgid "Shared memory"
+msgstr "Pamięć współdzielona"
+
+msgid "Shortened to 32 KiB; sensitive options and positional values are hidden."
+msgstr "Skrócono do 32 KiB; wrażliwe opcje i wartości pozycyjne są ukryte."
+
+msgid "Show"
+msgstr "Pokaż"
+
+msgid "Show all device measurements"
+msgstr "Pokaż wszystkie pomiary urządzeń"
+
+msgid "Show all extensions"
+msgstr "Pokaż wszystkie dodatki"
+
+msgid "Show devices"
+msgstr "Pokaż urządzenia"
+
+msgid "Show each process's reported state next to its icon."
+msgstr "Pokaż zgłaszany stan każdego procesu obok jego ikony."
+
+msgid "Show hardware selector"
+msgstr "Pokaż wybór sprzętu"
+
+msgid "Show on approach"
+msgstr "Pokazuj po zbliżeniu"
+
+msgid "Show plugin workspace tabs"
+msgstr "Pokaż karty obszaru roboczego wtyczek"
+
+msgid "Show service"
+msgstr "Pokaż usługę"
+
+msgid "Show the parent identity in Properties."
+msgstr "Pokaż tożsamość procesu nadrzędnego we Właściwościach."
+
+msgid "Show {name} · {part}"
+msgstr "Pokaż {name} · {part}"
+
+msgid "Show {title} as numbers only"
+msgstr "Pokaż {title} tylko jako liczby"
+
+msgid "Show {title} column"
+msgstr "Pokaż kolumnę {title}"
+
+msgid "Show {title} entry"
+msgstr "Pokaż wpis {title}"
+
+msgid "Show {title} over a graph"
+msgstr "Pokaż {title} na wykresie"
+
+msgid "Showing {id}"
+msgstr "Wyświetlanie: {id}"
+
+msgid "Shown by the {name} extension"
+msgstr "Wyświetlane przez dodatek {name}"
+
+msgid "Shows pages currently published by enabled plugins in the main navigation."
+msgstr "Pokazuje strony obecnie publikowane przez włączone wtyczki w głównej nawigacji."
+
+msgid "Signal"
+msgstr "Sygnał"
+
+msgid "Size"
+msgstr "Rozmiar"
+
+msgid "Slowest extension start: {millis} ms"
+msgstr "Najwolniejsze uruchomienie dodatku: {millis} ms"
+
+msgid "Sockets"
+msgstr "Gniazda"
+
+msgid "Software"
+msgstr "Oprogramowanie"
+
+msgid "Sort ascending"
+msgstr "Sortuj rosnąco"
+
+msgid "Sort by state"
+msgstr "Sortuj według stanu"
+
+msgid "Sort by {title}"
+msgstr "Sortuj według {title}"
+
+msgid "Sort descending"
+msgstr "Sortuj malejąco"
+
+msgid "Space between panels"
+msgstr "Odstęp między panelami"
+
+msgid "Space between tabs"
+msgstr "Odstęp między kartami"
+
+msgid "Space on disk at most"
+msgstr "Miejsce na dysku co najwyżej"
+
+msgid "Spacious"
+msgstr "Przestronny"
+
+msgid "Speed"
+msgstr "Szybkość"
+
+msgid "Standard"
+msgstr "Standardowy"
+
+msgid "Standard controls: switches, choices and scrollbars."
+msgstr "Standardowe kontrolki: przełączniki, opcje i paski przewijania."
+
+msgid "Start"
+msgstr "Uruchom"
+
+msgid "Start recording when you sign in"
+msgstr "Rozpocznij nagrywanie po zalogowaniu"
+
+msgid "Start service"
+msgstr "Uruchom usługę"
+
+msgid "Start the helper with Windows"
+msgstr "Uruchamiaj pomocnika przy starcie Windows"
+
+msgid "Start when you sign in"
+msgstr "Uruchamiaj po zalogowaniu"
+
+msgid "Started in {millis} ms"
+msgstr "Uruchomiono w {millis} ms"
+
+msgid "Starting"
+msgstr "Uruchamianie"
+
+msgid "Starting Heresia with your session is not available on this system."
+msgstr "Uruchamianie programu Heresia wraz z sesją nie jest dostępne w tym systemie."
+
+msgid "Starting · Reading stored setting status"
+msgstr "Uruchamianie · Odczyt zapisanego stanu ustawienia"
+
+msgid "Starting · Verifying package and launching worker"
+msgstr "Uruchamianie · Weryfikowanie pakietu i uruchamianie procesu roboczego"
+
+msgid "Starting, stopping or restarting containers acts on real workloads. A stop or restart may terminate processes inside the container."
+msgstr "Uruchamianie, zatrzymywanie lub ponowne uruchamianie kontenerów wpływa na rzeczywiste obciążenia. Zatrzymanie lub ponowne uruchomienie może zakończyć procesy wewnątrz kontenera."
+
+msgid "Starting…"
+msgstr "Uruchamianie…"
+
+msgid "Starts: {launcher}"
+msgstr "Uruchamia: {launcher}"
+
+msgid "Startup"
+msgstr "Autostart"
+
+msgid "State"
+msgstr "Stan"
+
+msgid "State filter: {value}"
+msgstr "Filtr stanu: {value}"
+
+msgid "State: {text}"
+msgstr "Stan: {text}"
+
+msgid "Static findings ({findings})"
+msgstr "Statyczne wyniki ({findings})"
+
+msgid "Static imports ({imports}) · not observed calls"
+msgstr "Statyczne importy ({imports}) · niezaobserwowane wywołania"
+
+msgid "Static imports exceed the report limit. Use Compute SHA-256 instead."
+msgstr "Statyczne importy przekraczają limit raportu. Zamiast tego użyj opcji Oblicz SHA-256."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status at bottom"
+msgstr "Status na dole"
+
+msgid "Status at top"
+msgstr "Status u góry"
+
+msgid "Status bar"
+msgstr "Pasek stanu"
+
+msgid "Status bar settings…"
+msgstr "Ustawienia paska stanu…"
+
+msgid "Stop"
+msgstr "Zatrzymaj"
+
+msgid "Stop following"
+msgstr "Przestań śledzić"
+
+msgid "Stop following {name}"
+msgstr "Przestań śledzić {name}"
+
+msgid "Stop identifying"
+msgstr "Zatrzymaj identyfikację"
+
+msgid "Stop service"
+msgstr "Zatrzymaj usługę"
+
+msgid "Stopped: {error}"
+msgstr "Zatrzymano: {error}"
+
+msgid "Stopping and uninstalling extension…"
+msgstr "Zatrzymywanie i odinstalowywanie dodatku…"
+
+msgid "Stopping or disabling a service can interrupt features that depend on it. The system may ask for authorization."
+msgstr "Zatrzymanie lub wyłączenie usługi może przerwać działanie funkcji, które od niej zależą. System może poprosić o autoryzację."
+
+msgid "Stopping · Waiting for worker cleanup"
+msgstr "Zatrzymywanie · Oczekiwanie na posprzątanie procesu roboczego"
+
+msgid "Storage"
+msgstr "Pamięć"
+
+msgid "Store"
+msgstr "Sklep"
+
+msgid "Store discovery timed out"
+msgstr "Przekroczono limit czasu wykrywania sklepu"
+
+msgid "Store listing · {version}"
+msgstr "Pozycja w sklepie · {version}"
+
+msgid "Subprocesses · {count}"
+msgstr "Podprocesy · {count}"
+
+msgid "Sum of accessible process counters"
+msgstr "Suma dostępnych liczników procesów"
+
+msgid "Sum of interface counters, including virtual interfaces"
+msgstr "Suma liczników interfejsów, w tym interfejsów wirtualnych"
+
+msgid "Support Heresia (entirely optional)"
+msgstr "Wesprzyj projekt Heresia (całkowicie opcjonalnie)"
+
+msgid "Support on Ko-fi (opens browser)"
+msgstr "Wesprzyj na Ko-fi (otwiera przeglądarkę)"
+
+msgid "Suspend"
+msgstr "Wstrzymaj"
+
+msgid "Suspend / resume process"
+msgstr "Wstrzymaj / wznów proces"
+
+msgid "Suspend and resume are unavailable on this platform."
+msgstr "Wstrzymywanie i wznawianie są niedostępne na tej platformie."
+
+msgid "Swap"
+msgstr "Pamięć wymiany"
+
+msgid "Swap used"
+msgstr "Użyta pamięć wymiany"
+
+msgid "Switch to flat list"
+msgstr "Przełącz na płaską listę"
+
+msgid "Switch to process tree"
+msgstr "Przełącz na drzewo procesów"
+
+msgid "Switch workspaces, open docks and search without transitions."
+msgstr "Przełączanie obszarów roboczych, otwieranie doków i wyszukiwanie bez efektów przejścia."
+
+msgid "Synthetic CPU-only Xen scene composition and projection work; native UI submits projection asynchronously. Excludes GPU presentation, scanout, input latency and live OS collection"
+msgstr "Syntetyczna kompozycja i projekcja scen Xen tylko na CPU; natywny interfejs użytkownika przesyła projekcję asynchronicznie. Nie obejmuje prezentacji GPU, skanowania obrazu, opóźnienia wejścia ani bieżącego zbierania danych systemu."
+
+msgid "System"
+msgstr "System"
+
+msgid "System information is not available on this platform."
+msgstr "Informacje o systemie nie są dostępne na tej platformie."
+
+msgid "System processes"
+msgstr "Procesy systemowe"
+
+msgid "System sensors"
+msgstr "Czujniki systemowe"
+
+msgid "System service"
+msgstr "Usługa systemowa"
+
+msgid "System services"
+msgstr "Usługi systemowe"
+
+msgid "Tables & columns"
+msgstr "Tabele i kolumny"
+
+msgid "Take everything back"
+msgstr "Cofnij wszystko"
+
+msgid "Target: {value}"
+msgstr "Cel: {value}"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Temperatures"
+msgstr "Temperatury"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Text scale"
+msgstr "Skala tekstu"
+
+msgid "Text scale must be between 0.75 and 2.5"
+msgstr "Skala tekstu musi mieścić się w zakresie od 0,75 do 2,5"
+
+msgid "Text shaping."
+msgstr "Kształtowanie tekstu."
+
+msgid "That is not a window of a running program."
+msgstr "To nie jest okno działającego programu."
+
+msgid "That is not a window."
+msgstr "To nie jest okno."
+
+msgid "That language is not on this device."
+msgstr "Tego języka nie ma na tym urządzeniu."
+
+msgid "That process has exited."
+msgstr "Ten proces zakończył działanie."
+
+msgid "That value is not valid for this setting."
+msgstr "Ta wartość jest nieprawidłowa dla tego ustawienia."
+
+msgid "That widget holds as many graphs as it can"
+msgstr "Ten widżet mieści tyle wykresów, ile może"
+
+msgid "That window belongs to process {pid}, which is not in the list."
+msgstr "To okno należy do procesu {pid}, którego nie ma na liście."
+
+msgid "That window belongs to {name} · PID {pid}."
+msgstr "To okno należy do {name} · PID {pid}."
+
+msgid "The Heresia the system started is running."
+msgstr "Heresia uruchomiona przez system działa."
+
+msgid "The OS does not allow this command line to be read."
+msgstr "System nie pozwala odczytać tego wiersza poleceń."
+
+msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
+msgstr "Polecenie „Otwórz aplikację Heresia” nie ma skrótu, więc nie ma czego umieścić na pulpicie."
+
+msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
+msgstr "Aplikacja zostanie usunięta z tego profilu wraz ze wszystkimi danymi w nim. Tej operacji nie można cofnąć. Ta sama aplikacja w innym profilu pozostanie."
+
+msgid "The application was uninstalled."
+msgstr "Aplikacja została odinstalowana."
+
+msgid "The author says: “{reason}”"
+msgstr "Autor mówi: „{reason}”"
+
+msgid "The container no longer exists."
+msgstr "Kontener już nie istnieje."
+
+msgid "The container will run its configured command with the engine's privileges."
+msgstr "Kontener uruchomi skonfigurowane polecenie z uprawnieniami silnika."
+
+msgid "The crash capture program did not start"
+msgstr "Program do rejestrowania awarii nie uruchomił się"
+
+msgid "The crash capture program is not installed beside Heresia"
+msgstr "Program do przechwytywania awarii nie jest zainstalowany obok Heresia"
+
+msgid "The desktop accepted every key: {value}."
+msgstr "Pulpit zaakceptował każdy klawisz: {value}."
+
+msgid "The desktop did not accept: {value}. It keeps: {value2}."
+msgstr "Pulpit nie zaakceptował: {value}. Zachowuje: {value2}."
+
+msgid "The desktop did not bind these keys: {error}"
+msgstr "Pulpit nie powiązał tych klawiszy: {error}"
+
+msgid "The desktop did not offer its keys: {error}"
+msgstr "Pulpit nie udostępnił swoich klawiszy: {error}"
+
+msgid "The desktop did not open its file chooser: {error}"
+msgstr "Pulpit nie otworzył swojego okna wyboru plików: {error}"
+
+msgid "The desktop does not offer global keys here."
+msgstr "Pulpit nie udostępnia tutaj globalnych skrótów klawiszowych."
+
+msgid "The desktop entry at Heresia's own path runs something else; Heresia leaves it alone."
+msgstr "Wpis pulpitu w lokalizacji Heresia uruchamia coś innego; Heresia pozostawia go bez zmian."
+
+msgid "The desktop owner connection closed or failed."
+msgstr "Połączenie z właścicielem pulpitu zostało zamknięte lub nie powiodło się."
+
+msgid "The desktop owner requires a private window connection."
+msgstr "Właściciel pulpitu wymaga prywatnego połączenia okna."
+
+msgid "The desktop shortcut worker stopped before answering."
+msgstr "Proces roboczy skrótów pulpitu zatrzymał się przed odpowiedzią."
+
+msgid "The details worker is unavailable."
+msgstr "Proces roboczy szczegółów jest niedostępny."
+
+msgid "The diagnostics worker has stopped."
+msgstr "Proces roboczy diagnostyki zatrzymał się."
+
+msgid "The distribution lock is unavailable"
+msgstr "Blokada dystrybucji jest niedostępna"
+
+msgid "The downloaded package is not the one that was approved"
+msgstr "Pobrany pakiet nie jest tym, który został zatwierdzony"
+
+msgid "The downloaded update is not the one that was published"
+msgstr "Pobrana aktualizacja nie jest tą, która została opublikowana"
+
+msgid "The edge of the screen where a notification is shown over what you are doing while Heresia is not in front."
+msgstr "Krawędź ekranu, na której wyświetla się powiadomienie nad tym, co robisz, gdy Heresia nie jest na pierwszym planie."
+
+msgid "The engine denied access. No permissions were changed."
+msgstr "Silnik odmówił dostępu. Nie zmieniono żadnych uprawnień."
+
+msgid "The engine did not confirm the operation. Refresh to check its current state."
+msgstr "Silnik nie potwierdził operacji. Odśwież, aby sprawdzić bieżący stan."
+
+msgid "The example process is no longer available."
+msgstr "Przykładowy proces nie jest już dostępny."
+
+msgid "The extension owner has stopped."
+msgstr "Właściciel dodatku zatrzymał się."
+
+msgid "The extension owner is busy. Try again shortly."
+msgstr "Właściciel dodatku jest zajęty. Spróbuj ponownie za chwilę."
+
+msgid "The extension owner is not connected."
+msgstr "Właściciel dodatku nie jest połączony."
+
+msgid "The extension store could not be reached"
+msgstr "Nie udało się połączyć ze sklepem z rozszerzeniami"
+
+msgid "The extension store is not set up in this build"
+msgstr "Sklep z rozszerzeniami nie jest skonfigurowany w tej wersji"
+
+msgid "The extension store listing could not be checked"
+msgstr "Nie udało się sprawdzić wpisu w sklepie z dodatkami"
+
+msgid "The extension worker is busy; retry shortly"
+msgstr "Proces roboczy dodatków jest zajęty; spróbuj ponownie za chwilę"
+
+msgid "The extension worker is unavailable"
+msgstr "Proces roboczy dodatków jest niedostępny"
+
+msgid "The file changed while reading. Retry after it stops changing."
+msgstr "Plik zmienił się podczas odczytu. Spróbuj ponownie, gdy przestanie się zmieniać."
+
+msgid "The file could not be read."
+msgstr "Nie udało się odczytać pliku."
+
+msgid "The file could not be read: {reason}"
+msgstr "Nie udało się odczytać pliku: {reason}"
+
+msgid "The file does not say which language it is."
+msgstr "Plik nie określa, jaki to język."
+
+msgid "The file exceeds the 64 MiB inspection limit. Use Compute SHA-256 instead."
+msgstr "Plik przekracza limit 64 MiB dla inspekcji. Użyj zamiast tego polecenia „Oblicz SHA-256”."
+
+msgid "The file is too large."
+msgstr "Plik jest za duży."
+
+msgid "The graph goes here"
+msgstr "Wykres pojawi się tutaj"
+
+msgid "The graph widget could not be drawn with the window's renderer."
+msgstr "Nie udało się narysować widżetu wykresu za pomocą renderera okna."
+
+msgid "The graph widgets are not available on this system."
+msgstr "Widżety wykresów nie są dostępne w tym systemie."
+
+msgid "The graph widgets need an X display and nothing else."
+msgstr "Widżety wykresów wymagają wyłącznie wyświetlacza X."
+
+msgid "The history could not be removed."
+msgstr "Nie udało się usunąć historii."
+
+msgid "The history folder could not be made."
+msgstr "Nie udało się utworzyć folderu historii."
+
+msgid "The history folder could not be read."
+msgstr "Nie udało się odczytać folderu historii."
+
+msgid "The history folder could not be written"
+msgstr "Nie udało się zapisać do folderu historii"
+
+msgid "The history folder could not be written."
+msgstr "Nie udało się zapisać do folderu historii."
+
+msgid "The history is unavailable in this session."
+msgstr "Historia jest niedostępna w tej sesji."
+
+msgid "The history worker has stopped."
+msgstr "Proces roboczy historii zatrzymał się."
+
+msgid "The interface typeface, embedded in the program. Copyright 2011 The Quicksand Project Authors."
+msgstr "Czcionka interfejsu, osadzona w programie. Copyright 2011 The Quicksand Project Authors."
+
+msgid "The language could not be kept: {reason}"
+msgstr "Nie udało się zapisać języka: {reason}"
+
+msgid "The languages can be asked for again in a while."
+msgstr "Języki będzie można pobrać ponownie za jakiś czas."
+
+msgid "The languages could not be fetched. English is shown until they can be."
+msgstr "Nie udało się pobrać języków. Do czasu ich pobrania wyświetlany jest angielski."
+
+msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
+msgstr "Litery tytułów, osadzone w programie. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
+
+msgid "The list will appear when the service manager responds."
+msgstr "Lista pojawi się, gdy menedżer usług odpowie."
+
+msgid "The local API did not return an inventory for this engine. Check its service and refresh."
+msgstr "Lokalne API nie zwróciło wykazu dla tego silnika. Sprawdź jego usługę i odśwież."
+
+msgid "The local container worker is unavailable."
+msgstr "Lokalny mechanizm obsługi kontenerów jest niedostępny."
+
+msgid "The local container worker is unavailable. Refresh to retry."
+msgstr "Lokalny mechanizm obsługi kontenerów jest niedostępny. Odśwież, aby spróbować ponownie."
+
+msgid "The local engine could not complete the request."
+msgstr "Lokalny silnik nie mógł zrealizować żądania."
+
+msgid "The local engine does not provide a supported Docker-compatible API."
+msgstr "Lokalny silnik nie udostępnia obsługiwanego interfejsu API zgodnego z Docker."
+
+msgid "The notification panel could not be drawn with the window's renderer."
+msgstr "Nie udało się narysować panelu powiadomień za pomocą mechanizmu renderującego okna."
+
+msgid "The notification panel is not available on this system."
+msgstr "Panel powiadomień nie jest dostępny w tym systemie."
+
+msgid "The notification panel needs an X display and nothing else."
+msgstr "Panel powiadomień wymaga ekranu X i niczego więcej."
+
+msgid "The operating system refused the priority change (raising priority needs elevated rights)."
+msgstr "System operacyjny odrzucił zmianę priorytetu (podniesienie priorytetu wymaga podwyższonych uprawnień)."
+
+msgid "The operating system refused the priority change."
+msgstr "System operacyjny odrzucił zmianę priorytetu."
+
+msgid "The operating system refused the request (insufficient permissions)."
+msgstr "System operacyjny odrzucił żądanie (niewystarczające uprawnienia)."
+
+msgid "The package could not be unpacked"
+msgstr "Nie udało się rozpakować pakietu"
+
+msgid "The package is not one folder of plain files named for its ID"
+msgstr "Pakiet nie jest pojedynczym folderem zwykłych plików nazwanym jego identyfikatorem"
+
+msgid "The plugin tab is unavailable."
+msgstr "Karta wtyczki jest niedostępna."
+
+msgid "The pointer is held by another program. Close its menu and try again."
+msgstr "Wskaźnik jest przechwycony przez inny program. Zamknij jego menu i spróbuj ponownie."
+
+msgid "The process and every descendant are affected, children first."
+msgstr "Dotyczy procesu i wszystkich procesów potomnych, najpierw procesów potomnych."
+
+msgid "The process changed while enumerating details."
+msgstr "Proces zmienił się podczas pobierania szczegółów."
+
+msgid "The process exited or its PID was reused."
+msgstr "Proces zakończył działanie lub jego PID został ponownie użyty."
+
+msgid "The process exited or its PID was reused; nothing was changed."
+msgstr "Proces zakończył działanie lub jego PID został ponownie użyty; nic nie zostało zmienione."
+
+msgid "The process exited, or access was denied."
+msgstr "Proces zakończył działanie lub odmówiono dostępu."
+
+msgid "The process exposes no command line"
+msgstr "Proces nie udostępnia wiersza poleceń"
+
+msgid "The process has no accessible command line."
+msgstr "Proces nie ma dostępnego wiersza poleceń."
+
+msgid "The process list will appear after the first system sample."
+msgstr "Lista procesów pojawi się po pierwszym pomiarze systemu."
+
+msgid "The process stops immediately without saving its work."
+msgstr "Proces zostanie natychmiast zatrzymany bez zapisania wykonywanej pracy."
+
+msgid "The process worker is busy or unavailable."
+msgstr "Mechanizm obsługi procesów jest zajęty lub niedostępny."
+
+msgid "The program to start could not be located."
+msgstr "Nie można znaleźć programu do uruchomienia."
+
+msgid "The program to start with your session cannot be used."
+msgstr "Nie można użyć programu do uruchomienia z Twoją sesją."
+
+msgid "The published update is missing its file"
+msgstr "W opublikowanej aktualizacji brakuje pliku"
+
+msgid "The published update is too large"
+msgstr "Opublikowana aktualizacja jest zbyt duża"
+
+msgid "The recorder starts at your next sign-in."
+msgstr "Rejestrator uruchomi się przy następnym logowaniu."
+
+msgid "The recorder the system started is running."
+msgstr "Rejestrator uruchomiony przez system działa."
+
+msgid "The saved store state could not be read"
+msgstr "Nie udało się odczytać zapisanego stanu sklepu"
+
+msgid "The saved store state is damaged"
+msgstr "Zapisany stan sklepu jest uszkodzony"
+
+msgid "The saved update state could not be read"
+msgstr "Nie udało się odczytać zapisanego stanu aktualizacji"
+
+msgid "The saved update state is damaged"
+msgstr "Zapisany stan aktualizacji jest uszkodzony"
+
+msgid "The screen stopped answering while a window was being picked."
+msgstr "Ekran przestał odpowiadać podczas wybierania okna."
+
+msgid "The selected executable changed. Select it again."
+msgstr "Wybrany plik wykonywalny zmienił się. Wybierz go ponownie."
+
+msgid "The selected process changed. Select it again."
+msgstr "Wybrany proces zmienił się. Wybierz go ponownie."
+
+msgid "The selected process exited or its PID was reused."
+msgstr "Wybrany proces zakończył działanie lub jego PID został ponownie użyty."
+
+msgid "The selected process has exited."
+msgstr "Wybrany proces zakończył działanie."
+
+msgid "The service did not stop within 10 seconds."
+msgstr "Usługa nie zatrzymała się w ciągu 10 sekund."
+
+msgid "The service file could not be written."
+msgstr "Nie udało się zapisać pliku usługi."
+
+msgid "The service manager denied access."
+msgstr "Menedżer usług odmówił dostępu."
+
+msgid "The service manager did not answer in time: the computer may be busy. Heresia keeps trying."
+msgstr "Menedżer usług nie odpowiedział na czas: komputer może być zajęty. Heresia ponawia próby."
+
+msgid "The service manager does not know this service."
+msgstr "Menedżer usług nie zna tej usługi."
+
+msgid "The service manager keeps no accounting for this unit."
+msgstr "Menedżer usług nie prowadzi ewidencji dla tej jednostki."
+
+msgid "The service manager refused the request (administrator rights may be required)."
+msgstr "Menedżer usług odrzucił żądanie (mogą być wymagane uprawnienia administratora)."
+
+msgid "The signal could not be delivered."
+msgstr "Nie udało się dostarczyć sygnału."
+
+msgid "The signed update does not match the published release tag"
+msgstr "Podpisana aktualizacja nie zgadza się z opublikowanym tagiem wydania"
+
+msgid "The store helper is missing from this installation"
+msgstr "W tej instalacji brakuje pomocnika sklepu"
+
+msgid "The store state could not be saved"
+msgstr "Nie udało się zapisać stanu sklepu"
+
+msgid "The store worker is unavailable"
+msgstr "Mechanizm obsługi sklepu jest niedostępny"
+
+msgid "The summary includes build and renderer details, capture states, report and extension counts, and the session timeline. It excludes names, paths, PIDs and credentials. Nothing is sent automatically."
+msgstr "Podsumowanie zawiera szczegóły kompilacji i mechanizmu renderującego, stany przechwytywania, liczbę raportów i dodatków oraz oś czasu sesji. Nie zawiera nazw, ścieżek, identyfikatorów PID ani danych logowania. Nic nie jest wysyłane automatycznie."
+
+msgid "The system could not be sampled."
+msgstr "Nie udało się pobrać próbki systemu."
+
+msgid "The system does not allow crash capture (ptrace is restricted, or a debugger is attached)"
+msgstr "System nie pozwala na rejestrowanie awarii (ptrace jest ograniczony lub podłączono debugger)"
+
+msgid "The system refused to turn the service off."
+msgstr "System odmówił wyłączenia usługi."
+
+msgid "The system refused to turn the service on."
+msgstr "System odmówił włączenia usługi."
+
+msgid "The system starts Heresia with your session, with no window; opening Heresia then shows its window."
+msgstr "System uruchamia aplikację Heresia wraz z Twoją sesją, bez okna; otwarcie aplikacji Heresia wyświetla jej okno."
+
+msgid "The system starts the recorder with your session, with no window. It records only while the two switches above are on."
+msgstr "System uruchamia rejestrator wraz z Twoją sesją, bez okna. Rejestruje tylko wtedy, gdy oba przełączniki powyżej są włączone."
+
+msgid "The timeline contains application event types and elapsed times only. It does not include extension messages, process names, paths or credentials. Nothing is sent automatically."
+msgstr "Oś czasu zawiera wyłącznie typy zdarzeń aplikacji i czasy, jakie upłynęły. Nie zawiera komunikatów rozszerzeń, nazw procesów, ścieżek ani danych uwierzytelniających. Nic nie jest wysyłane automatycznie."
+
+msgid "The update archive could not be staged"
+msgstr "Nie udało się przygotować archiwum aktualizacji"
+
+msgid "The update could not be checked"
+msgstr "Nie udało się sprawdzić aktualizacji"
+
+msgid "The update could not be written beside the application"
+msgstr "Nie udało się zapisać aktualizacji obok aplikacji"
+
+msgid "The update does not contain exactly the expected desktop programs"
+msgstr "Aktualizacja nie zawiera dokładnie oczekiwanych programów pulpitu"
+
+msgid "The update failed"
+msgstr "Aktualizacja nie powiodła się"
+
+msgid "The update files were replaced, but could not be synchronized"
+msgstr "Pliki aktualizacji zostały zastąpione, ale nie udało się ich zsynchronizować"
+
+msgid "The update is for another release channel"
+msgstr "Aktualizacja dotyczy innego kanału wydań"
+
+msgid "The update is installed, but the application could not restart"
+msgstr "Aktualizacja została zainstalowana, ale nie udało się ponownie uruchomić aplikacji"
+
+msgid "The update is not signed by this application's publisher"
+msgstr "Aktualizacja nie jest podpisana przez wydawcę tej aplikacji"
+
+msgid "The update listing could not be checked"
+msgstr "Nie udało się sprawdzić listy aktualizacji"
+
+msgid "The update offered is not the release already seen under that version"
+msgstr "Oferowana aktualizacja nie jest wydaniem widzianym już pod tym numerem wersji"
+
+msgid "The update offered is older than one already seen"
+msgstr "Oferowana aktualizacja jest starsza niż już widziana"
+
+msgid "The update programs do not match their signed digests"
+msgstr "Programy aktualizacji nie zgadzają się z ich podpisanymi skrótami"
+
+msgid "The update state could not be saved"
+msgstr "Nie udało się zapisać stanu aktualizacji"
+
+msgid "The whole application stops, with everything it does in the background, until it is opened again."
+msgstr "Cała aplikacja zatrzymuje się wraz ze wszystkimi działaniami w tle do czasu jej ponownego otwarcia."
+
+msgid "The window picker was added and starts with your next session: sign out and in again."
+msgstr "Dodano selektor okien, który uruchomi się wraz z następną sesją: wyloguj się i zaloguj ponownie."
+
+msgid "The window picker worker stopped before answering."
+msgstr "Proces roboczy selektora okien zatrzymał się przed udzieleniem odpowiedzi."
+
+msgid "The worker disconnected. Verify whether the process started before retrying."
+msgstr "Proces roboczy rozłączył się. Przed ponowną próbą sprawdź, czy proces został uruchomiony."
+
+msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
+msgstr "Proces roboczy zostanie zatrzymany, a jego efekty znikną. Pakiet zostanie przeniesiony do folderu odzyskiwania, a prywatne dane dodatku zostaną usunięte. Nową instalację trzeba będzie ponownie sprawdzić."
+
+msgid "Theme"
+msgstr "Motyw"
+
+msgid "There are no verified extensions to show."
+msgstr "Brak zweryfikowanych dodatków do wyświetlenia."
+
+msgid "There are too many widgets: attach one to another"
+msgstr "Za dużo widżetów: dołącz jeden do drugiego"
+
+msgid "There is no user data directory for GNOME's extensions."
+msgstr "Brak katalogu danych użytkownika dla dodatków GNOME."
+
+msgid "This account has no home folder, so Heresia cannot be started with your session."
+msgstr "To konto nie ma folderu domowego, więc Heresia nie może zostać uruchomiona wraz z sesją."
+
+msgid "This application is a part of the phone. App info can turn it off."
+msgstr "Ta aplikacja jest częścią telefonu. Można ją wyłączyć w informacjach o aplikacji."
+
+msgid "This build is current"
+msgstr "Ta kompilacja jest aktualna"
+
+msgid "This desktop does not say whose window that is."
+msgstr "Ten pulpit nie podaje, czyje to okno."
+
+msgid "This desktop has no shortcut settings Heresia knows; register the launcher in its keyboard settings instead."
+msgstr "Ten pulpit nie ma ustawień skrótów, które obsługuje Heresia; zarejestruj aktywator w jego ustawieniach klawiatury."
+
+msgid "This desktop keeps its other windows to itself. "
+msgstr "Ten pulpit nie udostępnia innych okien. "
+
+msgid "This device"
+msgstr "To urządzenie"
+
+msgid "This extension is already installed at this version or newer"
+msgstr "Ten dodatek jest już zainstalowany w tej wersji lub nowszej"
+
+msgid "This extension is no longer available."
+msgstr "Ten dodatek nie jest już dostępny."
+
+msgid "This extension is not managed by the store"
+msgstr "Ten dodatek nie jest zarządzany przez sklep"
+
+msgid "This extension listing changed; choose it again"
+msgstr "Pozycja tego dodatku uległa zmianie; wybierz go ponownie"
+
+msgid "This extension requests no application permissions."
+msgstr "Ten dodatek nie żąda żadnych uprawnień aplikacji."
+
+msgid "This home screen takes them only from its own list of widgets."
+msgstr "Ten ekran główny pobiera je wyłącznie z własnej listy widżetów."
+
+msgid "This installation is not a Heresia user installation; update it with its installer"
+msgstr "Ta instalacja nie jest instalacją użytkownika Heresia; zaktualizuj ją za pomocą instalatora"
+
+msgid "This installation is updated by Flatpak"
+msgstr "Ta instalacja jest aktualizowana przez Flatpak"
+
+msgid "This is a part of Android, not an application that can be stopped."
+msgstr "To jest część systemu Android, a nie aplikacja, którą można zatrzymać."
+
+msgid "This is a system process; ending or pausing it can affect the whole machine."
+msgstr "To proces systemowy; zakończenie go lub wstrzymanie może wpłynąć na cały komputer."
+
+msgid "This is no language file."
+msgstr "To nie jest plik językowy."
+
+msgid "This is the process of the window you picked.\n\n{caution}"
+msgstr "To proces wybranego okna.\n\n{caution}"
+
+msgid "This is the process of the window “{title}”.\n\n{caution}"
+msgstr "To proces okna “{title}”.\n\n{caution}"
+
+msgid "This package did not come through a verified store. Its author and contents have not been reviewed. Install only if you trust the source. Installing records your acceptance of the license and notice for these exact files. It does not grant permissions or start the plugin. You review its permissions separately."
+msgstr "Ten pakiet nie pochodzi ze zweryfikowanego sklepu. Jego autor i zawartość nie zostały sprawdzone. Instaluj tylko wtedy, gdy ufasz źródłu. Instalacja zapisuje akceptację licencji i informacji dla tych konkretnych plików. Nie przyznaje uprawnień ani nie uruchamia wtyczki. Uprawnienia wtyczki należy sprawdzić osobno."
+
+msgid "This platform does not support in-app installation; use its installer"
+msgstr "Ta platforma nie obsługuje instalacji z poziomu aplikacji; użyj jej instalatora"
+
+msgid "This process action is not supported on this platform."
+msgstr "Ta operacja na procesie nie jest obsługiwana na tej platformie."
+
+msgid "This process has no window to close gracefully; use Force end."
+msgstr "Ten proces nie ma okna, które można zamknąć w normalny sposób; użyj opcji Wymuś zakończenie."
+
+msgid "This session"
+msgstr "Ta sesja"
+
+msgid "This signal is not supported on Windows."
+msgstr "Ten sygnał nie jest obsługiwany w systemie Windows."
+
+msgid "This system has no desktop shortcut settings that Heresia can write."
+msgstr "Ten system nie udostępnia ustawień skrótów pulpitu, do których Heresia może zapisywać."
+
+msgid "This system has no way to register keys outside the window; every shortcut works while the window is in front."
+msgstr "Ten system nie umożliwia rejestrowania klawiszy poza oknem; każdy skrót działa, gdy okno jest na pierwszym planie."
+
+msgid "This window"
+msgstr "To okno"
+
+msgid "This window does not report a native renderer."
+msgstr "To okno nie zgłasza natywnego renderera."
+
+msgid "This window: {words}"
+msgstr "To okno: {words}"
+
+msgid "Thread"
+msgstr "Wątek"
+
+msgid "Threads"
+msgstr "Wątki"
+
+msgid "Too many Performance commands in one transaction"
+msgstr "Za dużo poleceń modułu Wydajność w jednej transakcji"
+
+msgid "Too many saved service links; remove some in Settings."
+msgstr "Za dużo zapisanych linków usług; usuń niektóre w Ustawieniach."
+
+msgid "Top"
+msgstr "Góra"
+
+msgid "Translate Heresia (opens browser)"
+msgstr "Przetłumacz aplikację Heresia (otwiera przeglądarkę)"
+
+msgid "Translated by AI"
+msgstr "Przetłumaczone przez AI"
+
+msgid "Try again"
+msgstr "Spróbuj ponownie"
+
+msgid "Typing opens search"
+msgstr "Wpisywanie otwiera wyszukiwanie"
+
+msgid "UI scale must be between 0.75 and 2.5"
+msgstr "Skala interfejsu musi wynosić od 0,75 do 2,5"
+
+msgid "Unavailable"
+msgstr "Niedostępne"
+
+msgid "Unclassified · OS information unavailable"
+msgstr "Niesklasyfikowane · informacje o systemie niedostępne"
+
+msgid "Uninstall"
+msgstr "Odinstaluj"
+
+msgid "Uninstall extension"
+msgstr "Odinstaluj dodatek"
+
+msgid "Uninstall extension?"
+msgstr "Odinstalować dodatek?"
+
+msgid "Uninstalled {id}. Package saved in the plugin folder under {recovery}."
+msgstr "Odinstalowano {id}. Pakiet zapisano w folderze wtyczek w lokalizacji {recovery}."
+
+msgid "Uninstall…"
+msgstr "Odinstaluj…"
+
+msgid "Unit CPU time"
+msgstr "Czas CPU jednostki"
+
+msgid "Unit file"
+msgstr "Plik jednostki"
+
+msgid "Unit memory"
+msgstr "Pamięć jednostki"
+
+msgid "Unit tasks"
+msgstr "Zadania jednostki"
+
+msgid "Unknown"
+msgstr "Nieznane"
+
+msgid "Unknown performance device"
+msgstr "Nieznane urządzenie wydajności"
+
+msgid "Unknown performance metric"
+msgstr "Nieznany wskaźnik wydajności"
+
+msgid "Unknown widget"
+msgstr "Nieznany widżet"
+
+msgid "Unlink"
+msgstr "Odłącz"
+
+msgid "Unpin"
+msgstr "Odepnij"
+
+msgid "Unsupported Performance preferences version"
+msgstr "Nieobsługiwana wersja preferencji Wydajności"
+
+msgid "Unsupported process column layout version"
+msgstr "Nieobsługiwana wersja układu kolumn procesów"
+
+msgid "Unsupported settings version"
+msgstr "Nieobsługiwana wersja ustawień"
+
+msgid "Unterminated service-manager text."
+msgstr "Niezakończony tekst menedżera usług."
+
+msgid "Unusable settings were preserved beside the settings file; valid settings were recovered."
+msgstr "Nieprzydatne ustawienia zachowano obok pliku ustawień; prawidłowe ustawienia odzyskano."
+
+msgid "Up time"
+msgstr "Czas pracy"
+
+msgid "Update automatically"
+msgstr "Aktualizuj automatycznie"
+
+msgid "Update installed; restart to use the new build"
+msgstr "Zaktualizowano; uruchom ponownie, aby użyć nowej kompilacji"
+
+msgid "Updating reports…"
+msgstr "Aktualizowanie raportów…"
+
+msgid "Uptime"
+msgstr "Czas działania"
+
+msgid "Use at most 128 arguments and 16 KiB of text."
+msgstr "Użyj co najwyżej 128 argumentów i 16 KiB tekstu."
+
+msgid "Use the key for Heresia instead of “{name}”"
+msgstr "Użyj klawisza Heresii zamiast „{name}”"
+
+msgid "Use the platform installer to update this build"
+msgstr "Użyj instalatora platformy, aby zaktualizować tę kompilację"
+
+msgid "Used capacity"
+msgstr "Wykorzystana pojemność"
+
+msgid "Used {times} since Heresia started, last {ago}{what}"
+msgstr "Użyto {times} od uruchomienia Heresii, ostatnio {ago}{what}"
+
+msgid "User"
+msgstr "Użytkownik"
+
+msgid "User service"
+msgstr "Usługa użytkownika"
+
+msgid "User services"
+msgstr "Usługi użytkownika"
+
+msgid "User session"
+msgstr "Sesja użytkownika"
+
+msgid "User signal 1"
+msgstr "Sygnał użytkownika 1"
+
+msgid "User signal 2"
+msgstr "Sygnał użytkownika 2"
+
+msgid "Utilization"
+msgstr "Wykorzystanie"
+
+msgid "Validating the local package files."
+msgstr "Sprawdzanie lokalnych plików pakietu."
+
+msgid "Vector rasterisation for outlines, text and the interface glyphs."
+msgstr "Rasteryzacja wektorowa obrysów, tekstu i glifów interfejsu."
+
+msgid "Version"
+msgstr "Wersja"
+
+msgid "Visible columns"
+msgstr "Widoczne kolumny"
+
+msgid "Visible process columns"
+msgstr "Widoczne kolumny procesów"
+
+msgid "Volume capacity"
+msgstr "Pojemność woluminu"
+
+msgid "Vulkan"
+msgstr "Vulkan"
+
+msgid "Wait a minute before refreshing the store again"
+msgstr "Odczekaj minutę przed ponownym odświeżeniem sklepu"
+
+msgid "Waiting for a response from the local engine."
+msgstr "Oczekiwanie na odpowiedź lokalnego silnika."
+
+msgid "Waiting for the first telemetry sample…"
+msgstr "Oczekiwanie na pierwszą próbkę telemetrii…"
+
+msgid "Waiting for the recorder with no window to let go of the files"
+msgstr "Oczekiwanie, aż rejestrator bez okna zwolni pliki"
+
+msgid "Waiting for the worker to stop before moving the package."
+msgstr "Oczekiwanie na zatrzymanie procesu roboczego przed przeniesieniem pakietu."
+
+msgid "Waiting for your answer about the other apps."
+msgstr "Oczekiwanie na odpowiedź w sprawie innych aplikacji."
+
+msgid "Warming up…"
+msgstr "Rozgrzewanie…"
+
+msgid "Watch what runs. Question it."
+msgstr "Obserwuj, co działa. Kwestionuj to."
+
+msgid "Watching"
+msgstr "Monitorowanie aktywne"
+
+msgid "WebAssembly"
+msgstr "WebAssembly"
+
+msgid "WebAssembly ABI {abi} · {file}"
+msgstr "WebAssembly ABI {abi} · {file}"
+
+msgid "WebAssembly interpreter for bounded guest processes."
+msgstr "Interpreter WebAssembly dla ograniczonych procesów gościa."
+
+msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
+msgstr "Mierzone dane i najbardziej obciążające procesy są zapisywane w folderze historii tego profilu wyłącznie jako liczby i nazwy procesów. Nigdy nie są nigdzie wysyłane. Po wyłączeniu ostatnia godzina tego uruchomienia pozostaje w pamięci."
+
+msgid "When off, typing in Apps jumps to a name."
+msgstr "Gdy wyłączone, wpisywanie w widoku Aplikacje przeskakuje do nazwy."
+
+msgid "Window buttons"
+msgstr "Przyciski okna"
+
+msgid "Window controls"
+msgstr "Sterowanie oknem"
+
+msgid "Window picker for GNOME"
+msgstr "Wybór okna dla GNOME"
+
+msgid "Window {value}"
+msgstr "Okno {value}"
+
+msgid "Window: {title}"
+msgstr "Okno: {title}"
+
+msgid "Windows cannot be picked from the screen in this session."
+msgstr "W tej sesji nie można wybrać okien z ekranu."
+
+msgid "Windows cannot be picked from the screen on this desktop."
+msgstr "Na tym pulpicie nie można wybrać okien z ekranu."
+
+msgid "Windows cannot be picked from the screen on this system."
+msgstr "W tym systemie nie można wybrać okien z ekranu."
+
+msgid "Windows cannot register {stroke}."
+msgstr "Windows nie może zarejestrować skrótu {stroke}."
+
+msgid "Windows did not accept these keys."
+msgstr "Windows nie zaakceptował tych klawiszy."
+
+msgid "Windows did not accept {stroke} ({command}): another program owns it."
+msgstr "Windows nie zaakceptował skrótu {stroke} ({command}): należy on do innego programu."
+
+msgid "Windows exposes services through the system service manager."
+msgstr "Windows udostępnia usługi przez menedżera usług systemowych."
+
+msgid "Windows keeps the Windows key for itself: {stroke}."
+msgstr "Windows zachowuje klawisz Windows dla siebie: {stroke}."
+
+msgid "Windows, input, layout and rendering on software, OpenGL ES, Vulkan and Metal."
+msgstr "Windows, dane wejściowe, układ i renderowanie programowe, OpenGL ES, Vulkan i Metal."
+
+msgid "Worker running · API response received"
+msgstr "Proces roboczy działa · otrzymano odpowiedź API"
+
+msgid "Worker running · no API response yet"
+msgstr "Proces roboczy działa · brak odpowiedzi API"
+
+msgid "Working in background…"
+msgstr "Praca w tle…"
+
+msgid "Working until you sign out: its files are no longer there."
+msgstr "Działa do wylogowania: jego plików już nie ma."
+
+msgid "Working with extension package…"
+msgstr "Praca z pakietem dodatku…"
+
+msgid "Working: Identify window and Kill window reach every window."
+msgstr "Działa: Zidentyfikuj okno i Zabij okno docierają do każdego okna."
+
+msgid "Working…"
+msgstr "Working…"
+
+msgid "Workspace tabs"
+msgstr "Karty obszarów roboczych"
+
+msgid "Write speed"
+msgstr "Prędkość zapisu"
+
+msgid "Write · interval"
+msgstr "Zapis · interwał"
+
+msgid "core/view/{view}"
+msgstr "core/view/{view}"
+
+msgid "just now"
+msgstr "przed chwilą"
+
+msgid "not connected"
+msgstr "nie połączono"
+
+msgid "pinned measurement"
+msgstr "przypięty pomiar"
+
+msgid "plugin:{id}"
+msgstr "plugin:{id}"
+
+msgid "private · no allowed consumers"
+msgstr "prywatna · brak dozwolonych odbiorców"
+
+msgid "runs in this service"
+msgstr "działa w tej usłudze"
+
+msgid "service graph"
+msgstr "graf usług"
+
+msgid "service:{scope}:{name}"
+msgstr "service:{scope}:{name}"
+
+msgid "up to {clock} MHz"
+msgstr "do {clock} MHz"
+
+msgid "via service"
+msgstr "przez usługę"
+
+msgid "{action} container?"
+msgstr "{action} kontener?"
+
+msgid "{action} request completed."
+msgstr "{action}: żądanie zakończone."
+
+msgid "{action} service?"
+msgstr "{action} usługę?"
+
+msgid "{capabilities} requested · Not approved"
+msgstr "{capabilities} żądane · niezatwierdzone"
+
+msgid "{caution}\n\nDemo preview: no processes will be changed."
+msgstr "{caution}\n\nPodgląd demonstracyjny: żadne procesy nie zostaną zmienione."
+
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} proces"
+msgstr[1] "{count} procesy"
+msgstr[2] "{count} procesów"
+
+msgid "{count} tags"
+msgstr "{count} tagów"
+
+msgid "{count} window"
+msgid_plural "{count} windows"
+msgstr[0] "{count} okno"
+msgstr[1] "{count} okna"
+msgstr[2] "{count} okien"
+
+msgid "{count} {unit}{value} ago"
+msgstr "{count} {unit}{value} temu"
+
+msgid "{current} · {channel} channel"
+msgstr "{current} · kanał {channel}"
+
+msgid "{days} {value} on disk, {bytes}{value2}"
+msgstr "{days} {value} na dysku, {bytes}{value2}"
+
+msgid "{description} · Both extensions need Extension services{extra}."
+msgstr "{description} · Oba dodatki wymagają usług dodatków{extra}."
+
+msgid "{div_ceil} KiB"
+msgstr "{div_ceil} KiB"
+
+msgid "{error}. Local packages are reviewed separately; they are not Store approvals."
+msgstr "{error}. Pakiety lokalne są weryfikowane osobno; nie są zatwierdzeniami Sklepu."
+
+msgid "{filter} unavailable"
+msgstr "{filter} niedostępny"
+
+msgid "{grant_count} / {capabilities} granted"
+msgstr "{grant_count} / {capabilities} przyznanych"
+
+msgid "{id} · {version} · API {api_version}"
+msgstr "{id} · {version} · API {api_version}"
+
+msgid "{id} · {version} · WebAssembly"
+msgstr "{id} · {version} · WebAssembly"
+
+msgid "{id} · {version} · {runtime} · Installed"
+msgstr "{id} · {version} · {runtime} · Zainstalowano"
+
+msgid "{id}/temperature"
+msgstr "{id}/temperature"
+
+msgid "{interval} ms"
+msgstr "{interval} ms"
+
+msgid "{kind} position"
+msgstr "pozycja {kind}"
+
+msgid "{label} · {affected} of {named} affected, {failed} refused: {first_error}"
+msgstr "{label} · {affected} z {named} objętych, {failed} odrzuconych: {first_error}"
+
+msgid "{label} · {affected} of {named} process(es)."
+msgstr "{label} · {affected} z {named} procesów."
+
+msgid "{language}, translated by AI"
+msgstr "{language}, tłumaczenie AI"
+
+msgid "{length} items{value}"
+msgstr "{length} elementów{value}"
+
+msgid "{many} services"
+msgstr "{many} usług"
+
+msgid "{millis} ms"
+msgstr "{millis} ms"
+
+msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
+msgstr "{name} jest zarządzany przez usługę {service} i może zostać przez nią ponownie uruchomiony. Zatrzymanie usługi sprawi, że nie wróci.\n\n{caution}"
+
+msgid "{name} is no longer part of {name}."
+msgstr "{name} nie jest już częścią {name}."
+
+msgid "{name} now includes {name2}."
+msgstr "{name} zawiera teraz {name2}."
+
+msgid "{name} width"
+msgstr "szerokość {name}"
+
+msgid "{name} will not be suggested for {name}."
+msgstr "{name} nie będzie już sugerowany dla {name}."
+
+msgid "{name} · PID {pid}"
+msgstr "{name} · PID {pid}"
+
+msgid "{name} · main"
+msgstr "{name} · główny"
+
+msgid "{name} · via service"
+msgstr "{name} · przez usługę"
+
+msgid "{name} · {named} process(es)"
+msgstr "{name} · procesów: {named}"
+
+msgid "{percent}% · {place}"
+msgstr "{percent}% · {place}"
+
+msgid "{plugin} · {version} · Store · {div_ceil} KiB"
+msgstr "{plugin} · {version} · Sklep · {div_ceil} KiB"
+
+msgid "{policy} · restarted once"
+msgstr "{policy} · uruchomiono ponownie raz"
+
+msgid "{policy} · restarted {count} times"
+msgstr "{policy} · uruchomiono ponownie {count} razy"
+
+msgid "{provider} / {service} v{version} · methods: {value} · events: {value2}"
+msgstr "{provider} / {service} v{version} · metody: {value} · zdarzenia: {value2}"
+
+msgid "{rows} kept · processor, transfer and graphics are means over the interval, memory is the highest. The busiest of each ranking, not everyone that ran."
+msgstr "Zachowano {rows} wierszy · procesor, transfer i grafika to średnie z interwału, pamięć jest najwyższą wartością. Najbardziej obciążone w każdym rankingu, a nie wszystkie, które działały."
+
+msgid "{rows} kept, from the record of {value} · the busiest of each ranking, not everyone that ran."
+msgstr "Zachowano {rows} wierszy z zapisu {value} · najbardziej obciążone w każdym rankingu, a nie wszystkie, które działały."
+
+msgid "{rows} shown / {processes} processes"
+msgstr "wyświetlono {rows} / {processes} procesów"
+
+msgid "{seconds} s left"
+msgstr "pozostało {seconds} s"
+
+msgid "{text}\n\nRequested by the {owner} extension."
+msgstr "{text}\n\nZażądane przez dodatek {owner}."
+
+msgid "{times} times"
+msgstr "{times} razy"
+
+msgid "{title} width"
+msgstr "szerokość {title}"
+
+msgid "{title} · Step {position} of {steps}"
+msgstr "{title} · krok {position} z {steps}"
+
+msgid "{used} of {limit}"
+msgstr "{used} z {limit}"
+
+msgid "{value} Additional measurements ({extra})"
+msgstr "{value} Dodatkowe pomiary ({extra})"
+
+msgid "{value} GiB"
+msgstr "{value} GiB"
+
+msgid "{value} KiB"
+msgstr "{value} KiB"
+
+msgid "{value} KiB/s"
+msgstr "{value} KiB/s"
+
+msgid "{value} MiB"
+msgstr "{value} MiB"
+
+msgid "{value} Services · {shown}"
+msgstr "{value} usług · {shown}"
+
+msgid "{value} h {value2} min"
+msgstr "{value} godz. {value2} min"
+
+msgid "{value} min"
+msgstr "{value} min"
+
+msgid "{value} subprocesses of {name}"
+msgstr "{value} podprocesów {name}"
+
+msgid "{value} threads"
+msgstr "{value} wątków"
+
+msgid "{value} {metric} chart"
+msgstr "wykres {value} {metric}"
+
+msgid "{value} · {affected} affected, {failed} refused: {first_error}"
+msgstr "{value} · dotknięto {affected}, odmówiono {failed}: {first_error}"
+
+msgid "{value} · {affected} process(es)."
+msgstr "{value} · {affected} proces(ów)."
+
+msgid "{value}, process {pid}{value2}"
+msgstr "{value}, proces {pid}{value2}"
+
+msgid "{what}, {when}: list the processes of this time"
+msgstr "{what}, {when}: wyświetl procesy z tego okresu"
+
+msgid "“{title}” belongs to {name} · PID {pid}."
+msgstr "„{title}” należy do {name} · PID {pid}."

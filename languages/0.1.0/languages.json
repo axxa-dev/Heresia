@@ -1,0 +1,94 @@
+{
+  "release": "0.1.0",
+  "messages": 1388,
+  "languages": [
+    {
+      "language": "cs",
+      "name": "Čeština",
+      "translated": 1388,
+      "bytes": 127953,
+      "machine": true,
+      "sum": "8541e55aadad7ec070ffdf27d9ef6e9de3c223ce3c13030991a4f8d9b1656427"
+    },
+    {
+      "language": "de",
+      "name": "Deutsch",
+      "translated": 1388,
+      "bytes": 132116,
+      "machine": true,
+      "sum": "c9c7ee0efababd171d186415a2d5497bd7abfdda856724b86a89f28b6ad582b5"
+    },
+    {
+      "language": "es",
+      "name": "Español",
+      "translated": 1388,
+      "bytes": 131323,
+      "machine": true,
+      "sum": "3b56623fb56e4ff103592137d010fc903edb3764d31c9a9da469063618c2c0b3"
+    },
+    {
+      "language": "fr",
+      "name": "Français",
+      "translated": 1388,
+      "bytes": 135811,
+      "machine": true,
+      "sum": "c9677a07424fd467147602bb484cc3fd6adce4fa91f6a357a91e9c14d0784153"
+    },
+    {
+      "language": "it",
+      "name": "Italiano",
+      "translated": 1388,
+      "bytes": 131105,
+      "machine": true,
+      "sum": "9739ce658e3055eac37dde20f92ac7cebf0a5b528320b4480037e972a937448f"
+    },
+    {
+      "language": "nl",
+      "name": "Nederlands",
+      "translated": 1388,
+      "bytes": 128739,
+      "machine": true,
+      "sum": "f09d6c6fbe7b680ed6a91c18cdeab58d7cbbad1a7c007c5c748150214904b74d"
+    },
+    {
+      "language": "pl",
+      "name": "Polski",
+      "translated": 1388,
+      "bytes": 128958,
+      "machine": true,
+      "sum": "4880140c08e01e0dfbe43c835beeb968e051c6e35332e1e47d914a8722b014b7"
+    },
+    {
+      "language": "pt",
+      "name": "Português",
+      "translated": 1388,
+      "bytes": 130965,
+      "machine": true,
+      "sum": "a0b9540f5b5a5aad213e3511704df259ef19a9220615e8ca82b8fcd8237593be"
+    },
+    {
+      "language": "ro",
+      "name": "Română",
+      "translated": 1388,
+      "bytes": 132776,
+      "machine": true,
+      "sum": "56431ffd19c206bac35460d83ea4aaed65c0c22581c46b9fa2b1a0e3490d1e02"
+    },
+    {
+      "language": "sv",
+      "name": "Svenska",
+      "translated": 1388,
+      "bytes": 126609,
+      "machine": true,
+      "sum": "9f64d09e2892524cfdcf47a1f6bb1513777e07180afef7432d3ac02f613bb155"
+    },
+    {
+      "language": "tr",
+      "name": "Türkçe",
+      "translated": 1386,
+      "bytes": 127356,
+      "machine": true,
+      "sum": "74248238d6a582c8cc3cb924ea2aa772044ff3d51abe16268777b2e2f39ebc9c"
+    }
+  ]
+}
