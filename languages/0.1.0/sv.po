@@ -204,6 +204,9 @@ msgstr "En uppdatering har installerats. Starta om appen för att använda den"
 msgid "An update was interrupted; recovery files remain beside the application"
 msgstr "En uppdatering avbröts; återställningsfiler ligger kvar bredvid programmet"
 
+msgid "Android clears the caches of all applications. They make them again, and may open slower the first time. Data and settings stay."
+msgstr "Android rensar cacheminnet för alla appar. De skapar det på nytt och kan öppnas långsammare första gången. Data och inställningar finns kvar."
+
 msgid "Android did not open its page about this application."
 msgstr "Android öppnade inte sin sida om det här programmet."
 
@@ -215,6 +218,15 @@ msgstr "Android erbjuder inte detta för tjänsten i ett program."
 
 msgid "Android lets only its own application stop this service. End the application to stop it."
 msgstr "Android låter bara sitt eget program stoppa den här tjänsten. Avsluta programmet för att stoppa den."
+
+msgid "Android refused to clear the caches."
+msgstr "Android nekade rensning av cacheminnena."
+
+msgid "Android refused to disable this application."
+msgstr "Android nekade inaktivering av appen."
+
+msgid "Android refused to enable this application."
+msgstr "Android nekade aktivering av appen."
 
 msgid "Android refused to stop this application."
 msgstr "Android vägrade stoppa den här appen."
@@ -348,6 +360,9 @@ msgstr "Tillbaka till tilläggen"
 msgid "Back to live"
 msgstr "Tillbaka till live"
 
+msgid "Back to the list"
+msgstr "Tillbaka till listan"
+
 msgid "Background operations are unavailable in this session."
 msgstr "Bakgrundsåtgärder är inte tillgängliga i den här sessionen."
 
@@ -393,6 +408,18 @@ msgstr "Byggnummer"
 msgid "Busiest processes kept every few seconds"
 msgstr "Mest belastade processer sparas med några sekunders mellanrum"
 
+msgid "By cache"
+msgstr "Efter cache"
+
+msgid "By name"
+msgstr "Efter namn"
+
+msgid "By size"
+msgstr "Efter storlek"
+
+msgid "By update"
+msgstr "Efter uppdatering"
+
 msgid "CPU %"
 msgstr "CPU %"
 
@@ -407,6 +434,9 @@ msgstr "CPU · maskin"
 
 msgid "CPU —"
 msgstr "CPU —"
+
+msgid "Cache"
+msgstr "Cache"
 
 msgid "Cancel"
 msgstr "Avbryt"
@@ -474,6 +504,15 @@ msgstr "Rensa"
 msgid "Clear all"
 msgstr "Rensa alla"
 
+msgid "Clear all caches"
+msgstr "Rensa alla cacheminnen"
+
+msgid "Clear all caches?"
+msgstr "Rensa alla cacheminnen?"
+
+msgid "Clear cache"
+msgstr "Rensa cache"
+
 msgid "Clear filters"
 msgstr "Rensa filter"
 
@@ -485,6 +524,9 @@ msgstr "Rensa sökning"
 
 msgid "Clear search / deselect process"
 msgstr "Rensa sökning / avmarkera process"
+
+msgid "Clearing…"
+msgstr "Rensar…"
 
 msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
 msgstr "Klicka på ett fönster. På det här skrivbordet kan bara fönster från X11-program namnges; högerklick avbryter."
@@ -510,6 +552,9 @@ msgstr "Klicka på fönstret som ska identifieras"
 msgid "Clock speed"
 msgstr "Klockfrekvens"
 
+msgid "Close"
+msgstr "Stäng"
+
 msgid "Close container properties"
 msgstr "Stäng containeregenskaper"
 
@@ -521,6 +566,9 @@ msgstr "Stäng tjänsteegenskaper"
 
 msgid "Close settings"
 msgstr "Stäng inställningar"
+
+msgid "Close the application before clearing its cache."
+msgstr "Stäng appen innan du rensar dess cache."
 
 msgid "Close window"
 msgstr "Stäng fönstret"
@@ -624,6 +672,12 @@ msgstr "Kopiera diagnostiksammanfattningen"
 msgid "Could not attach system operations to the desktop owner"
 msgstr "Kunde inte koppla systemåtgärder till skrivbordsägaren"
 
+msgid "Could not check whether the application is running."
+msgstr "Det gick inte att kontrollera om appen körs."
+
+msgid "Could not clear the application cache."
+msgstr "Det gick inte att rensa appens cache."
+
 msgid "Could not connect to the adjacent desktop owner. No local collector was started."
 msgstr "Kunde inte ansluta till den intilliggande skrivbordsägaren. Ingen lokal insamlare startades."
 
@@ -644,6 +698,9 @@ msgstr "Kunde inte koda inställningarna"
 
 msgid "Could not load services"
 msgstr "Kunde inte läsa in tjänsterna"
+
+msgid "Could not move the AppImage to the trash."
+msgstr "Det gick inte att flytta AppImage-filen till papperskorgen."
 
 msgid "Could not open a browser. You can open {KO_FI_URL} manually."
 msgstr "Kunde inte öppna en webbläsare. Du kan öppna {KO_FI_URL} manuellt."
@@ -746,6 +803,9 @@ msgstr "Anpassa högerklicksmenyn"
 
 msgid "Dark theme"
 msgstr "Mörkt tema"
+
+msgid "Data"
+msgstr "Data"
 
 msgid "Days kept"
 msgstr "Dagar att behålla"
@@ -917,6 +977,9 @@ msgstr "Redigera eller rensa sökningen för att se mer av den här sidan."
 
 msgid "Edit or clear the search to see other settings."
 msgstr "Redigera eller rensa sökningen för att se andra inställningar."
+
+msgid "Edit or clear the search, or choose another filter."
+msgstr "Ändra eller rensa sökningen, eller välj ett annat filter."
 
 msgid "Edit or clear the service filter."
 msgstr "Redigera eller rensa tjänstefiltret."
@@ -1097,6 +1160,9 @@ msgstr "Sök…"
 
 msgid "Firmware"
 msgstr "Fast programvara"
+
+msgid "Flatpak could not uninstall this application."
+msgstr "Flatpak kunde inte avinstallera appen."
 
 msgid "Float in the middle"
 msgstr "Flytande i mitten"
@@ -1353,8 +1419,20 @@ msgstr "Installera uppdatering"
 msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
 msgstr "Installera, aktivera, inaktivera eller avinstallera paket. Behörigheter hanteras i Inställningar → Behörigheter."
 
+msgid "Installed"
+msgstr "Installerat"
+
 msgid "Installed application metadata · not a signature verification"
 msgstr "Metadata för installerad app · inte en signaturverifiering"
+
+msgid "Installed applications position"
+msgstr "Position för installerade appar"
+
+msgid "Installed applications unavailable"
+msgstr "Installerade appar är inte tillgängliga"
+
+msgid "Installed by you"
+msgstr "Installerade av dig"
 
 msgid "Installed package vendor · not a signature verification"
 msgstr "Leverantör av installerat paket · inte en signaturverifiering"
@@ -1439,6 +1517,9 @@ msgstr "Ogiltiga flikpositioner på arbetsytan"
 
 msgid "It comes forward. "
 msgstr "Det hamnar i förgrunden. "
+
+msgid "It stops, and does not start again until you enable it. Its data stays."
+msgstr "Den stoppas och startar inte igen förrän du aktiverar den. Dess data finns kvar."
 
 msgid "Its process is named here and shown in Apps."
 msgstr "Dess process namnges här och visas i Appar."
@@ -1749,6 +1830,9 @@ msgstr "Inga installerade tillägg"
 msgid "No local Docker or Podman engine is reachable."
 msgstr "Ingen lokal Docker- eller Podman-motor är nåbar."
 
+msgid "No matching applications"
+msgstr "Inga matchande appar"
+
 msgid "No matching containers"
 msgstr "Inga matchande containrar"
 
@@ -1935,6 +2019,9 @@ msgstr "Endast Heresia visas. De andra apparna behöver ditt tillstånd."
 msgid "Only the native Settings control changes a workspace option."
 msgstr "Endast den inbyggda kontrollen i Inställningar ändrar ett alternativ för arbetsytan."
 
+msgid "Only what it can make again is removed. Its data and settings stay."
+msgstr "Endast sådant som appen kan skapa på nytt tas bort. Dess data och inställningar finns kvar."
+
 msgid "Only {state}"
 msgstr "Endast {state}"
 
@@ -2045,6 +2132,9 @@ msgstr "Förälder-PID"
 
 msgid "Parent process"
 msgstr "Förälderprocess"
+
+msgid "Part of the system"
+msgstr "En del av systemet"
 
 msgid "Pause / resume sampling"
 msgstr "Pausa / återuppta mätning"
@@ -2178,6 +2268,9 @@ msgstr "Prioritet ändrad."
 msgid "Priority changes are not supported on this platform."
 msgstr "Prioritetsändringar stöds inte på den här plattformen."
 
+msgid "Privacy"
+msgstr "Integritet"
+
 msgid "Probably related (same name)"
 msgstr "Troligen relaterade (samma namn)"
 
@@ -2268,6 +2361,9 @@ msgstr "Processer registrerade från {value} till {value2}"
 msgid "Processor"
 msgstr "Processor"
 
+msgid "Profile"
+msgstr "Profil"
+
 msgid "Properties"
 msgstr "Egenskaper"
 
@@ -2339,6 +2435,9 @@ msgstr "Läser historiken…"
 
 msgid "Reading the interface glyphs from SVG."
 msgstr "Läser gränssnittets glyfer från SVG."
+
+msgid "Reading what is installed…"
+msgstr "Läser in vad som är installerat…"
 
 msgid "Reading…"
 msgstr "Läser…"
@@ -2646,6 +2745,9 @@ msgstr "Sampling"
 msgid "Sampling settings"
 msgstr "Samplingsinställningar"
 
+msgid "Save APK"
+msgstr "Spara APK"
+
 msgid "Save pending Performance changes before making more edits."
 msgstr "Spara väntande ändringar i Prestanda innan du gör fler redigeringar."
 
@@ -2835,6 +2937,9 @@ msgstr "Visa vid närmande"
 msgid "Show plugin workspace tabs"
 msgstr "Visa arbetsyteflikar för insticksprogram"
 
+msgid "Show processes"
+msgstr "Visa processer"
+
 msgid "Show service"
 msgstr "Visa tjänst"
 
@@ -2892,6 +2997,9 @@ msgstr "Sortera efter {title}"
 msgid "Sort descending"
 msgstr "Sortera fallande"
 
+msgid "Source"
+msgstr "Källa"
+
 msgid "Space between panels"
 msgstr "Avstånd mellan paneler"
 
@@ -2915,6 +3023,9 @@ msgstr "Standardkontroller: växlar, val och rullningslister."
 
 msgid "Start"
 msgstr "Starta"
+
+msgid "Start Athena or Shizuku, and allow Heresia there, to do this."
+msgstr "Starta Athena eller Shizuku och tillåt Heresia där för att göra detta."
 
 msgid "Start recording when you sign in"
 msgstr "Börja spela in när du loggar in"
@@ -3138,6 +3249,12 @@ msgstr "Fönstret tillhör processen {pid}, som inte finns i listan."
 msgid "That window belongs to {name} · PID {pid}."
 msgstr "Fönstret tillhör {name} · PID {pid}."
 
+msgid "The AppImage is in the trash, but its launcher could not be moved."
+msgstr "AppImage-filen ligger i papperskorgen, men dess programstartare kunde inte flyttas."
+
+msgid "The Flatpak installation is no longer available."
+msgstr "Flatpak-installationen är inte längre tillgänglig."
+
 msgid "The Heresia the system started is running."
 msgstr "Heresia som systemet startade körs."
 
@@ -3147,14 +3264,26 @@ msgstr "Operativsystemet tillåter inte att kommandoraden läses."
 msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
 msgstr "Kommandot Öppna Heresia har ingen genväg, så det finns inget att lägga på skrivbordet."
 
+msgid "The application and its data are removed from this profile. This cannot be undone."
+msgstr "Appen och dess data tas bort från den här profilen. Detta kan inte ångras."
+
 msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
 msgstr "Programmet tas bort från den här profilen tillsammans med alla dess data där. Det går inte att ångra. Samma program i en annan profil finns kvar."
+
+msgid "The application is removed. What it saved in your home folder stays."
+msgstr "Appen tas bort. Det den har sparat i din hemmapp finns kvar."
 
 msgid "The application was uninstalled."
 msgstr "Programmet avinstallerades."
 
 msgid "The author says: “{reason}”"
 msgstr "Författaren säger: “{reason}”"
+
+msgid "The cache of {name} was cleared."
+msgstr "Cacheminnet för {name} har rensats."
+
+msgid "The caches were cleared."
+msgstr "Cacheminnena har rensats."
 
 msgid "The container no longer exists."
 msgstr "Containern finns inte längre."
@@ -3315,6 +3444,9 @@ msgstr "Språken kunde inte hämtas. Engelska visas tills de kan hämtas."
 msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 msgstr "Bokstäverna i titlar, inbäddade i programmet. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 
+msgid "The list appears as soon as the system has answered."
+msgstr "Listan visas så snart systemet har svarat."
+
 msgid "The list will appear when the service manager responds."
 msgstr "Listan visas när tjänstehanteraren svarar."
 
@@ -3350,6 +3482,9 @@ msgstr "Operativsystemet nekade prioritetsändringen."
 
 msgid "The operating system refused the request (insufficient permissions)."
 msgstr "Operativsystemet nekade begäran (otillräckliga behörigheter)."
+
+msgid "The package could not be saved. Is there room in Downloads?"
+msgstr "Paketet kunde inte sparas. Finns det plats i Hämtade filer?"
 
 msgid "The package could not be unpacked"
 msgstr "Paketet kunde inte packas upp"
@@ -3552,6 +3687,9 @@ msgstr "Fönsterväljarens arbetare stoppades innan den svarade."
 msgid "The worker disconnected. Verify whether the process started before retrying."
 msgstr "Arbetaren kopplades från. Kontrollera om processen startade innan du försöker igen."
 
+msgid "The worker for installed applications is unavailable."
+msgstr "Bakgrundsprocessen för installerade appar är inte tillgänglig."
+
 msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
 msgstr "Arbetaren kommer att stoppas och dess bidrag försvinner. Paketet flyttas till en återställningsmapp och tilläggets privata lagring raderas. En ny installation måste granskas igen."
 
@@ -3570,11 +3708,20 @@ msgstr "Det finns ingen användardatakatalog för GNOME:s tillägg."
 msgid "This account has no home folder, so Heresia cannot be started with your session."
 msgstr "Det här kontot har ingen hemkatalog, så Heresia kan inte startas med din session."
 
+msgid "This application has changed. Refresh the list and try again."
+msgstr "Appen har ändrats. Uppdatera listan och försök igen."
+
 msgid "This application is a part of the phone. App info can turn it off."
 msgstr "Det här programmet är en del av telefonen. Appinfo kan stänga av det."
 
 msgid "This build is current"
 msgstr "Den här byggversionen är aktuell"
+
+msgid "This cannot be done on this system."
+msgstr "Detta kan inte göras på det här systemet."
+
+msgid "This cannot be done with this application here."
+msgstr "Detta kan inte göras med den här appen här."
 
 msgid "This desktop does not say whose window that is."
 msgstr "Det här skrivbordet anger inte vems fönster det är."
@@ -3765,6 +3912,9 @@ msgstr "Uppdatera automatiskt"
 msgid "Update installed; restart to use the new build"
 msgstr "Uppdatering installerad; starta om för att använda den nya versionen"
 
+msgid "Updated"
+msgstr "Uppdaterad"
+
 msgid "Updating reports…"
 msgstr "Uppdaterar rapporter…"
 
@@ -3864,6 +4014,9 @@ msgstr "WebAssembly ABI {abi} · {file}"
 msgid "WebAssembly interpreter for bounded guest processes."
 msgstr "WebAssembly-tolk för avgränsade gästprocesser."
 
+msgid "What Heresia reads stays on this device. An extension can send only what you allow it to, where it declared."
+msgstr "Det Heresia läser stannar på den här enheten. Ett tillägg kan bara skicka det du tillåter, och bara dit det har angett."
+
 msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
 msgstr "Det som mäts och de mest belastande processerna skrivs till historikmappen för den här profilen, endast som siffror och processnamn, och skickas aldrig någonstans. När det är avstängt behålls den senaste timmen av den här körningen i minnet."
 
@@ -3942,8 +4095,23 @@ msgstr "Skrivhastighet"
 msgid "Write · interval"
 msgstr "Skrivning · intervall"
 
+msgid "You do not have permission to uninstall this Flatpak."
+msgstr "Du har inte behörighet att avinstallera denna Flatpak."
+
+msgid "Yours"
+msgstr "Dina"
+
+msgid "application base"
+msgstr "appbas"
+
+msgid "cache {size}"
+msgstr "cache {size}"
+
 msgid "core/view/{view}"
 msgstr "core/view/{view}"
+
+msgid "disabled"
+msgstr "inaktiverad"
 
 msgid "just now"
 msgstr "just nu"
@@ -3959,6 +4127,15 @@ msgstr "insticksprogram:{id}"
 
 msgid "private · no allowed consumers"
 msgstr "privat · inga tillåtna konsumenter"
+
+msgid "reading sizes…"
+msgstr "läser in storlekar…"
+
+msgid "running"
+msgstr "körs"
+
+msgid "running · {memory}"
+msgstr "körs · {memory}"
 
 msgid "runs in this service"
 msgstr "körs i den här tjänsten"
@@ -3990,10 +4167,18 @@ msgstr "{capabilities} begärda · Ej godkänt"
 msgid "{caution}\n\nDemo preview: no processes will be changed."
 msgstr "{caution}\n\nDemoförhandsvisning: inga processer ändras."
 
+msgid "{count} application"
+msgid_plural "{count} applications"
+msgstr[0] "{count} program"
+msgstr[1] "{count} program"
+
 msgid "{count} process"
 msgid_plural "{count} processes"
 msgstr[0] "{count} process"
 msgstr[1] "{count} processer"
+
+msgid "{count} running"
+msgstr "{count} körs"
 
 msgid "{count} tags"
 msgstr "{count} taggar"
@@ -4063,6 +4248,9 @@ msgstr "{many} tjänster"
 msgid "{millis} ms"
 msgstr "{millis} ms"
 
+msgid "{name} has changed since. Nothing was done."
+msgstr "{name} har ändrats sedan dess. Ingenting gjordes."
+
 msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
 msgstr "{name} hanteras av {service} och kan startas om av den. Om tjänsten stoppas kommer den inte tillbaka.\n\n{caution}"
 
@@ -4071,6 +4259,18 @@ msgstr "{name} är inte längre en del av {name}."
 
 msgid "{name} now includes {name2}."
 msgstr "{name} innehåller nu {name2}."
+
+msgid "{name} was disabled."
+msgstr "{name} har inaktiverats."
+
+msgid "{name} was enabled."
+msgstr "{name} har aktiverats."
+
+msgid "{name} was saved as {file} in Downloads."
+msgstr "{name} har sparats som {file} i Hämtade filer."
+
+msgid "{name} was uninstalled."
+msgstr "{name} har avinstallerats."
 
 msgid "{name} width"
 msgstr "{name} bredd"

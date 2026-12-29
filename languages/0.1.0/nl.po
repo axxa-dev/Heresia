@@ -204,6 +204,9 @@ msgstr "Er is een update geïnstalleerd; start de app opnieuw om deze te gebruik
 msgid "An update was interrupted; recovery files remain beside the application"
 msgstr "Een update is onderbroken; er blijven herstelbestanden naast de toepassing achter."
 
+msgid "Android clears the caches of all applications. They make them again, and may open slower the first time. Data and settings stay."
+msgstr "Android wist de caches van alle apps. Ze maken die opnieuw aan en openen de eerste keer mogelijk trager. Gegevens en instellingen blijven behouden."
+
 msgid "Android did not open its page about this application."
 msgstr "Android heeft de pagina over deze toepassing niet geopend."
 
@@ -215,6 +218,15 @@ msgstr "Android biedt dit niet aan voor de service van een toepassing."
 
 msgid "Android lets only its own application stop this service. End the application to stop it."
 msgstr "Android staat alleen de eigen toepassing toe deze service te stoppen. Beëindig de toepassing om deze te stoppen."
+
+msgid "Android refused to clear the caches."
+msgstr "Android heeft geweigerd de caches te wissen."
+
+msgid "Android refused to disable this application."
+msgstr "Android heeft geweigerd deze app uit te schakelen."
+
+msgid "Android refused to enable this application."
+msgstr "Android heeft geweigerd deze app in te schakelen."
 
 msgid "Android refused to stop this application."
 msgstr "Android weigerde deze app te stoppen."
@@ -348,6 +360,9 @@ msgstr "Terug naar add-ons"
 msgid "Back to live"
 msgstr "Terug naar live"
 
+msgid "Back to the list"
+msgstr "Terug naar de lijst"
+
 msgid "Background operations are unavailable in this session."
 msgstr "Achtergrondbewerkingen zijn niet beschikbaar in deze sessie."
 
@@ -393,6 +408,18 @@ msgstr "Build"
 msgid "Busiest processes kept every few seconds"
 msgstr "Drukste processen elke paar seconden bewaard"
 
+msgid "By cache"
+msgstr "Op cache"
+
+msgid "By name"
+msgstr "Op naam"
+
+msgid "By size"
+msgstr "Op grootte"
+
+msgid "By update"
+msgstr "Op update"
+
 msgid "CPU %"
 msgstr "CPU %"
 
@@ -407,6 +434,9 @@ msgstr "CPU · machine"
 
 msgid "CPU —"
 msgstr "CPU —"
+
+msgid "Cache"
+msgstr "Cache"
 
 msgid "Cancel"
 msgstr "Annuleren"
@@ -474,6 +504,15 @@ msgstr "Wissen"
 msgid "Clear all"
 msgstr "Alles wissen"
 
+msgid "Clear all caches"
+msgstr "Alle caches wissen"
+
+msgid "Clear all caches?"
+msgstr "Alle caches wissen?"
+
+msgid "Clear cache"
+msgstr "Cache wissen"
+
 msgid "Clear filters"
 msgstr "Filters wissen"
 
@@ -485,6 +524,9 @@ msgstr "Zoekopdracht wissen"
 
 msgid "Clear search / deselect process"
 msgstr "Zoekopdracht wissen / proces deselecteren"
+
+msgid "Clearing…"
+msgstr "Wissen…"
 
 msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
 msgstr "Klik op een venster. Op dit bureaublad kunnen alleen vensters van X11-programma's worden benoemd; rechtsklikken annuleert."
@@ -510,6 +552,9 @@ msgstr "Klik op het venster om het te identificeren"
 msgid "Clock speed"
 msgstr "Kloksnelheid"
 
+msgid "Close"
+msgstr "Sluiten"
+
 msgid "Close container properties"
 msgstr "Containereigenschappen sluiten"
 
@@ -521,6 +566,9 @@ msgstr "Service-eigenschappen sluiten"
 
 msgid "Close settings"
 msgstr "Instellingen sluiten"
+
+msgid "Close the application before clearing its cache."
+msgstr "Sluit de app voordat je de cache wist."
 
 msgid "Close window"
 msgstr "Venster sluiten"
@@ -624,6 +672,12 @@ msgstr "Diagnostisch overzicht kopiëren"
 msgid "Could not attach system operations to the desktop owner"
 msgstr "Kon systeemacties niet aan de eigenaar van het bureaublad koppelen"
 
+msgid "Could not check whether the application is running."
+msgstr "Kan niet controleren of de app actief is."
+
+msgid "Could not clear the application cache."
+msgstr "Kan de cache van de app niet wissen."
+
 msgid "Could not connect to the adjacent desktop owner. No local collector was started."
 msgstr "Kon geen verbinding maken met de aangrenzende bureaubladeigenaar. Er is geen lokale collector gestart."
 
@@ -644,6 +698,9 @@ msgstr "Kon de instellingen niet coderen"
 
 msgid "Could not load services"
 msgstr "Kon services niet laden"
+
+msgid "Could not move the AppImage to the trash."
+msgstr "Kan de AppImage niet naar de prullenbak verplaatsen."
 
 msgid "Could not open a browser. You can open {KO_FI_URL} manually."
 msgstr "Kon geen browser openen. Je kunt {KO_FI_URL} handmatig openen."
@@ -746,6 +803,9 @@ msgstr "Rechtermuisknopmenu aanpassen"
 
 msgid "Dark theme"
 msgstr "Donker thema"
+
+msgid "Data"
+msgstr "Gegevens"
 
 msgid "Days kept"
 msgstr "Dagen bewaard"
@@ -917,6 +977,9 @@ msgstr "De zoekopdracht bewerken of wissen om meer van deze pagina te zien."
 
 msgid "Edit or clear the search to see other settings."
 msgstr "De zoekopdracht bewerken of wissen om andere instellingen te zien."
+
+msgid "Edit or clear the search, or choose another filter."
+msgstr "Pas de zoekopdracht aan of wis deze, of kies een ander filter."
 
 msgid "Edit or clear the service filter."
 msgstr "Het servicefilter bewerken of wissen."
@@ -1097,6 +1160,9 @@ msgstr "Zoeken…"
 
 msgid "Firmware"
 msgstr "Firmware"
+
+msgid "Flatpak could not uninstall this application."
+msgstr "Flatpak kan deze app niet verwijderen."
 
 msgid "Float in the middle"
 msgstr "Zweven in het midden"
@@ -1353,8 +1419,20 @@ msgstr "Update installeren"
 msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
 msgstr "Pakketten installeren, inschakelen, uitschakelen of verwijderen. Toegangsrechten beheer je in Instellingen → Rechten."
 
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
 msgid "Installed application metadata · not a signature verification"
 msgstr "Metadata van geïnstalleerde app · geen handtekeningverificatie"
+
+msgid "Installed applications position"
+msgstr "Positie van geïnstalleerde apps"
+
+msgid "Installed applications unavailable"
+msgstr "Geïnstalleerde apps niet beschikbaar"
+
+msgid "Installed by you"
+msgstr "Door jou geïnstalleerd"
 
 msgid "Installed package vendor · not a signature verification"
 msgstr "Leverancier van geïnstalleerd pakket · geen handtekeningverificatie"
@@ -1439,6 +1517,9 @@ msgstr "Ongeldige tabposities in de werkruimte"
 
 msgid "It comes forward. "
 msgstr "Het komt naar voren. "
+
+msgid "It stops, and does not start again until you enable it. Its data stays."
+msgstr "De app stopt en start pas weer als je deze inschakelt. De gegevens blijven behouden."
 
 msgid "Its process is named here and shown in Apps."
 msgstr "Het proces ervan wordt hier genoemd en getoond in Applicaties."
@@ -1749,6 +1830,9 @@ msgstr "Geen geïnstalleerde add-ons"
 msgid "No local Docker or Podman engine is reachable."
 msgstr "Geen lokale Docker- of Podman-engine is bereikbaar."
 
+msgid "No matching applications"
+msgstr "Geen overeenkomende apps"
+
 msgid "No matching containers"
 msgstr "Geen overeenkomende containers"
 
@@ -1935,6 +2019,9 @@ msgstr "Alleen Heresia zelf wordt getoond. Voor de andere toepassingen is uw toe
 msgid "Only the native Settings control changes a workspace option."
 msgstr "Alleen de systeemeigen bediening in Instellingen wijzigt een werkruimteoptie."
 
+msgid "Only what it can make again is removed. Its data and settings stay."
+msgstr "Alleen wat de app opnieuw kan aanmaken, wordt verwijderd. Gegevens en instellingen blijven behouden."
+
 msgid "Only {state}"
 msgstr "Alleen {state}"
 
@@ -2045,6 +2132,9 @@ msgstr "Bovenliggende PID"
 
 msgid "Parent process"
 msgstr "Bovenliggend proces"
+
+msgid "Part of the system"
+msgstr "Onderdeel van het systeem"
 
 msgid "Pause / resume sampling"
 msgstr "Bemonstering pauzeren / hervatten"
@@ -2178,6 +2268,9 @@ msgstr "Prioriteit gewijzigd."
 msgid "Priority changes are not supported on this platform."
 msgstr "Prioriteitswijzigingen worden niet ondersteund op dit platform."
 
+msgid "Privacy"
+msgstr "Privacy"
+
 msgid "Probably related (same name)"
 msgstr "Waarschijnlijk gerelateerd (zelfde naam)"
 
@@ -2268,6 +2361,9 @@ msgstr "Processen vastgelegd van {value} tot {value2}"
 msgid "Processor"
 msgstr "Processor"
 
+msgid "Profile"
+msgstr "Profiel"
+
 msgid "Properties"
 msgstr "Eigenschappen"
 
@@ -2339,6 +2435,9 @@ msgstr "Geschiedenis lezen…"
 
 msgid "Reading the interface glyphs from SVG."
 msgstr "Interfaceglyfen uit SVG lezen."
+
+msgid "Reading what is installed…"
+msgstr "Geïnstalleerde apps lezen…"
 
 msgid "Reading…"
 msgstr "Lezen…"
@@ -2646,6 +2745,9 @@ msgstr "Bemonstering"
 msgid "Sampling settings"
 msgstr "Bemonsteringsinstellingen"
 
+msgid "Save APK"
+msgstr "APK opslaan"
+
 msgid "Save pending Performance changes before making more edits."
 msgstr "Sla openstaande wijzigingen in Prestaties op voordat u verder wijzigt."
 
@@ -2835,6 +2937,9 @@ msgstr "Tonen bij nadering"
 msgid "Show plugin workspace tabs"
 msgstr "Werkruimtetabbladen van plug-ins tonen"
 
+msgid "Show processes"
+msgstr "Processen tonen"
+
 msgid "Show service"
 msgstr "Service tonen"
 
@@ -2892,6 +2997,9 @@ msgstr "Sorteren op {title}"
 msgid "Sort descending"
 msgstr "Aflopend sorteren"
 
+msgid "Source"
+msgstr "Bron"
+
 msgid "Space between panels"
 msgstr "Ruimte tussen panelen"
 
@@ -2915,6 +3023,9 @@ msgstr "Standaardbedieningselementen: schakelaars, keuzes en schuifbalken."
 
 msgid "Start"
 msgstr "Start"
+
+msgid "Start Athena or Shizuku, and allow Heresia there, to do this."
+msgstr "Start Athena of Shizuku en geef Heresia daar toestemming om dit te doen."
 
 msgid "Start recording when you sign in"
 msgstr "Opname starten bij aanmelden"
@@ -3138,6 +3249,12 @@ msgstr "Dat venster hoort bij proces {pid}, dat niet in de lijst staat."
 msgid "That window belongs to {name} · PID {pid}."
 msgstr "Dat venster hoort bij {name} · PID {pid}."
 
+msgid "The AppImage is in the trash, but its launcher could not be moved."
+msgstr "De AppImage staat in de prullenbak, maar de starter kan niet worden verplaatst."
+
+msgid "The Flatpak installation is no longer available."
+msgstr "De Flatpak-installatie is niet meer beschikbaar."
+
 msgid "The Heresia the system started is running."
 msgstr "De Heresia die het systeem heeft gestart, is actief."
 
@@ -3147,14 +3264,26 @@ msgstr "Het besturingssysteem laat niet toe dat deze opdrachtregel wordt gelezen
 msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
 msgstr "De opdracht Heresia openen heeft geen snelkoppeling, dus er is niets om op het bureaublad te zetten."
 
+msgid "The application and its data are removed from this profile. This cannot be undone."
+msgstr "De app en de bijbehorende gegevens worden uit dit profiel verwijderd. Dit kan niet ongedaan worden gemaakt."
+
 msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
 msgstr "De applicatie wordt uit dit profiel verwijderd, samen met alle gegevens daarin. Dit kan niet ongedaan worden gemaakt. Dezelfde applicatie in een ander profiel blijft staan."
+
+msgid "The application is removed. What it saved in your home folder stays."
+msgstr "De app wordt verwijderd. Wat de app in je persoonlijke map heeft opgeslagen, blijft behouden."
 
 msgid "The application was uninstalled."
 msgstr "De applicatie is verwijderd."
 
 msgid "The author says: “{reason}”"
 msgstr "De auteur zegt: “{reason}”"
+
+msgid "The cache of {name} was cleared."
+msgstr "De cache van {name} is gewist."
+
+msgid "The caches were cleared."
+msgstr "De caches zijn gewist."
 
 msgid "The container no longer exists."
 msgstr "De container bestaat niet meer."
@@ -3315,6 +3444,9 @@ msgstr "De talen konden niet worden opgehaald. Engels wordt getoond totdat ze we
 msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 msgstr "De letters van titels, ingebed in het programma. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 
+msgid "The list appears as soon as the system has answered."
+msgstr "De lijst verschijnt zodra het systeem heeft gereageerd."
+
 msgid "The list will appear when the service manager responds."
 msgstr "De lijst verschijnt zodra de servicebeheerder reageert."
 
@@ -3350,6 +3482,9 @@ msgstr "Het besturingssysteem weigerde de prioriteitswijziging."
 
 msgid "The operating system refused the request (insufficient permissions)."
 msgstr "Het besturingssysteem weigerde het verzoek (onvoldoende rechten)."
+
+msgid "The package could not be saved. Is there room in Downloads?"
+msgstr "Kan het pakket niet opslaan. Is er ruimte in Downloads?"
 
 msgid "The package could not be unpacked"
 msgstr "Het pakket kon niet worden uitgepakt"
@@ -3552,6 +3687,9 @@ msgstr "De vensterkiezer-worker is gestopt voordat deze antwoordde."
 msgid "The worker disconnected. Verify whether the process started before retrying."
 msgstr "De verbinding met de worker is verbroken. Controleer of het proces is gestart voordat je het opnieuw probeert."
 
+msgid "The worker for installed applications is unavailable."
+msgstr "Het achtergrondproces voor geïnstalleerde apps is niet beschikbaar."
+
 msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
 msgstr "De worker stopt en zijn bijdragen verdwijnen. Het pakket wordt naar een herstelmap verplaatst en de privéopslag van de add-on wordt verwijderd. Een nieuwe installatie moet opnieuw worden beoordeeld."
 
@@ -3570,11 +3708,20 @@ msgstr "Er is geen gebruikersgegevensmap voor de add-ons van GNOME."
 msgid "This account has no home folder, so Heresia cannot be started with your session."
 msgstr "Dit account heeft geen thuismap, dus Heresia kan niet met je sessie worden gestart."
 
+msgid "This application has changed. Refresh the list and try again."
+msgstr "Deze app is gewijzigd. Vernieuw de lijst en probeer het opnieuw."
+
 msgid "This application is a part of the phone. App info can turn it off."
 msgstr "Deze app maakt deel uit van de telefoon. App-info kan deze uitschakelen."
 
 msgid "This build is current"
 msgstr "Deze build is actueel"
+
+msgid "This cannot be done on this system."
+msgstr "Dit kan niet op dit systeem."
+
+msgid "This cannot be done with this application here."
+msgstr "Dit kan hier niet met deze app."
 
 msgid "This desktop does not say whose window that is."
 msgstr "Deze desktop laat niet zien van wie dat venster is."
@@ -3765,6 +3912,9 @@ msgstr "Automatisch bijwerken"
 msgid "Update installed; restart to use the new build"
 msgstr "Update geïnstalleerd; herstart om de nieuwe build te gebruiken"
 
+msgid "Updated"
+msgstr "Bijgewerkt"
+
 msgid "Updating reports…"
 msgstr "Rapporten bijwerken…"
 
@@ -3864,6 +4014,9 @@ msgstr "WebAssembly ABI {abi} · {file}"
 msgid "WebAssembly interpreter for bounded guest processes."
 msgstr "WebAssembly-interpreter voor begrensde gastprocessen."
 
+msgid "What Heresia reads stays on this device. An extension can send only what you allow it to, where it declared."
+msgstr "Wat Heresia leest, blijft op dit apparaat. Een extensie kan alleen verzenden wat je toestaat, en alleen naar de bestemmingen die de extensie heeft opgegeven."
+
 msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
 msgstr "Wat wordt gemeten en de drukste processen worden alleen als getallen en procesnamen naar de geschiedenismap van dit profiel geschreven en nooit ergens naartoe verzonden. Staat dit uit, dan blijft het laatste uur van deze run in het geheugen bewaard."
 
@@ -3942,8 +4095,23 @@ msgstr "Schrijfsnelheid"
 msgid "Write · interval"
 msgstr "Schrijven · interval"
 
+msgid "You do not have permission to uninstall this Flatpak."
+msgstr "Je hebt geen toestemming om deze Flatpak te verwijderen."
+
+msgid "Yours"
+msgstr "Van jou"
+
+msgid "application base"
+msgstr "app-basis"
+
+msgid "cache {size}"
+msgstr "cache {size}"
+
 msgid "core/view/{view}"
 msgstr "core/view/{view}"
+
+msgid "disabled"
+msgstr "uitgeschakeld"
 
 msgid "just now"
 msgstr "zojuist"
@@ -3959,6 +4127,15 @@ msgstr "plugin:{id}"
 
 msgid "private · no allowed consumers"
 msgstr "privé · geen toegestane afnemers"
+
+msgid "reading sizes…"
+msgstr "grootten lezen…"
+
+msgid "running"
+msgstr "actief"
+
+msgid "running · {memory}"
+msgstr "actief · {memory}"
 
 msgid "runs in this service"
 msgstr "draait in deze service"
@@ -3990,10 +4167,18 @@ msgstr "{capabilities} aangevraagd · Niet goedgekeurd"
 msgid "{caution}\n\nDemo preview: no processes will be changed."
 msgstr "{caution}\n\nDemovoorbeeld: er worden geen processen gewijzigd."
 
+msgid "{count} application"
+msgid_plural "{count} applications"
+msgstr[0] "{count} toepassing"
+msgstr[1] "{count} toepassingen"
+
 msgid "{count} process"
 msgid_plural "{count} processes"
 msgstr[0] "{count} proces"
 msgstr[1] "{count} processen"
+
+msgid "{count} running"
+msgstr "{count} actief"
 
 msgid "{count} tags"
 msgstr "{count} tags"
@@ -4063,6 +4248,9 @@ msgstr "{many} services"
 msgid "{millis} ms"
 msgstr "{millis} ms"
 
+msgid "{name} has changed since. Nothing was done."
+msgstr "{name} is intussen gewijzigd. Er is niets gedaan."
+
 msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
 msgstr "{name} wordt beheerd door {service} en kan daardoor opnieuw worden gestart. De service stoppen voorkomt terugkeer.\n\n{caution}"
 
@@ -4071,6 +4259,18 @@ msgstr "{name} maakt geen deel meer uit van {name}."
 
 msgid "{name} now includes {name2}."
 msgstr "{name} bevat nu {name2}."
+
+msgid "{name} was disabled."
+msgstr "{name} is uitgeschakeld."
+
+msgid "{name} was enabled."
+msgstr "{name} is ingeschakeld."
+
+msgid "{name} was saved as {file} in Downloads."
+msgstr "{name} is opgeslagen als {file} in Downloads."
+
+msgid "{name} was uninstalled."
+msgstr "{name} is verwijderd."
 
 msgid "{name} width"
 msgstr "Breedte van {name}"

@@ -203,6 +203,9 @@ msgstr "O actualizare a fost instalată; repornește aplicația ca să o folose�
 msgid "An update was interrupted; recovery files remain beside the application"
 msgstr "O actualizare a fost întreruptă; fișierele de recuperare rămân lângă aplicație"
 
+msgid "Android clears the caches of all applications. They make them again, and may open slower the first time. Data and settings stay."
+msgstr "Android golește memoria cache a tuturor aplicațiilor. Acestea o creează din nou și se pot deschide mai lent prima dată. Datele și setările rămân."
+
 msgid "Android did not open its page about this application."
 msgstr "Android nu a deschis pagina despre această aplicație."
 
@@ -214,6 +217,15 @@ msgstr "Android nu oferă această opțiune pentru serviciul unei aplicații."
 
 msgid "Android lets only its own application stop this service. End the application to stop it."
 msgstr "Android permite doar aplicației de care aparține serviciul să îl oprească. Încheie aplicația pentru a-l opri."
+
+msgid "Android refused to clear the caches."
+msgstr "Android a refuzat să golească memoria cache."
+
+msgid "Android refused to disable this application."
+msgstr "Android a refuzat să dezactiveze această aplicație."
+
+msgid "Android refused to enable this application."
+msgstr "Android a refuzat să activeze această aplicație."
 
 msgid "Android refused to stop this application."
 msgstr "Android a refuzat să oprească această aplicație."
@@ -347,6 +359,9 @@ msgstr "Înapoi la extensii"
 msgid "Back to live"
 msgstr "Înapoi la timp real"
 
+msgid "Back to the list"
+msgstr "Înapoi la listă"
+
 msgid "Background operations are unavailable in this session."
 msgstr "Operațiile în fundal nu sunt disponibile în această sesiune."
 
@@ -392,6 +407,18 @@ msgstr "Versiune compilată"
 msgid "Busiest processes kept every few seconds"
 msgstr "Cele mai active procese, salvate la fiecare câteva secunde"
 
+msgid "By cache"
+msgstr "După cache"
+
+msgid "By name"
+msgstr "După nume"
+
+msgid "By size"
+msgstr "După dimensiune"
+
+msgid "By update"
+msgstr "După actualizare"
+
 msgid "CPU %"
 msgstr "CPU %"
 
@@ -406,6 +433,9 @@ msgstr "CPU · computer"
 
 msgid "CPU —"
 msgstr "CPU —"
+
+msgid "Cache"
+msgstr "Cache"
 
 msgid "Cancel"
 msgstr "Anulează"
@@ -473,6 +503,15 @@ msgstr "Golește"
 msgid "Clear all"
 msgstr "Șterge tot"
 
+msgid "Clear all caches"
+msgstr "Golește tot cache-ul"
+
+msgid "Clear all caches?"
+msgstr "Golești tot cache-ul?"
+
+msgid "Clear cache"
+msgstr "Golește cache-ul"
+
 msgid "Clear filters"
 msgstr "Șterge filtrele"
 
@@ -484,6 +523,9 @@ msgstr "Șterge căutarea"
 
 msgid "Clear search / deselect process"
 msgstr "Șterge căutarea / deselectează procesul"
+
+msgid "Clearing…"
+msgstr "Se golește…"
 
 msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
 msgstr "Fă clic pe o fereastră. Pe acest desktop pot fi identificate doar ferestrele programelor X11; clic dreapta anulează."
@@ -509,6 +551,9 @@ msgstr "Fă clic pe fereastra de identificat"
 msgid "Clock speed"
 msgstr "Frecvență"
 
+msgid "Close"
+msgstr "Închide"
+
 msgid "Close container properties"
 msgstr "Închide proprietățile containerului"
 
@@ -520,6 +565,9 @@ msgstr "Închide proprietățile serviciului"
 
 msgid "Close settings"
 msgstr "Închide setările"
+
+msgid "Close the application before clearing its cache."
+msgstr "Închide aplicația înainte de a-i goli memoria cache."
 
 msgid "Close window"
 msgstr "Închide fereastra"
@@ -623,6 +671,12 @@ msgstr "Copiază rezumatul de diagnosticare"
 msgid "Could not attach system operations to the desktop owner"
 msgstr "Nu s-au putut atașa operațiile de sistem la procesul proprietar al desktopului"
 
+msgid "Could not check whether the application is running."
+msgstr "Nu s-a putut verifica dacă aplicația rulează."
+
+msgid "Could not clear the application cache."
+msgstr "Nu s-a putut goli memoria cache a aplicației."
+
 msgid "Could not connect to the adjacent desktop owner. No local collector was started."
 msgstr "Nu s-a putut stabili conexiunea cu procesul proprietar adiacent al desktopului. Nu a fost pornit niciun colector local."
 
@@ -643,6 +697,9 @@ msgstr "Nu s-au putut codifica setările"
 
 msgid "Could not load services"
 msgstr "Nu s-au putut încărca serviciile"
+
+msgid "Could not move the AppImage to the trash."
+msgstr "Fișierul AppImage nu a putut fi mutat la gunoi."
 
 msgid "Could not open a browser. You can open {KO_FI_URL} manually."
 msgstr "Nu s-a putut deschide un browser. Poți deschide manual {KO_FI_URL}."
@@ -745,6 +802,9 @@ msgstr "Personalizare meniu clic dreapta"
 
 msgid "Dark theme"
 msgstr "Temă întunecată"
+
+msgid "Data"
+msgstr "Date"
 
 msgid "Days kept"
 msgstr "Zile păstrate"
@@ -916,6 +976,9 @@ msgstr "Modifică sau șterge căutarea pentru a vedea mai mult din această pag
 
 msgid "Edit or clear the search to see other settings."
 msgstr "Modifică sau golește căutarea ca să vezi alte setări."
+
+msgid "Edit or clear the search, or choose another filter."
+msgstr "Modifică sau șterge căutarea ori alege alt filtru."
 
 msgid "Edit or clear the service filter."
 msgstr "Modifică sau șterge filtrul de servicii."
@@ -1096,6 +1159,9 @@ msgstr "Căutare…"
 
 msgid "Firmware"
 msgstr "Firmware"
+
+msgid "Flatpak could not uninstall this application."
+msgstr "Flatpak nu a putut dezinstala această aplicație."
 
 msgid "Float in the middle"
 msgstr "Flotant în mijloc"
@@ -1352,8 +1418,20 @@ msgstr "Instalează actualizarea"
 msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
 msgstr "Instalează, activează, dezactivează sau dezinstalează pachete. Drepturile de acces se gestionează în Setări → Permisiuni."
 
+msgid "Installed"
+msgstr "Instalată"
+
 msgid "Installed application metadata · not a signature verification"
 msgstr "Metadatele aplicației instalate · nu reprezintă o verificare a semnăturii"
+
+msgid "Installed applications position"
+msgstr "Poziția aplicațiilor instalate"
+
+msgid "Installed applications unavailable"
+msgstr "Aplicațiile instalate nu sunt disponibile"
+
+msgid "Installed by you"
+msgstr "Instalată de tine"
 
 msgid "Installed package vendor · not a signature verification"
 msgstr "Furnizorul pachetului instalat · nu reprezintă o verificare a semnăturii"
@@ -1439,6 +1517,9 @@ msgstr "Poziții nevalide ale filelor din spațiul de lucru"
 msgid "It comes forward. "
 msgstr "Aceasta este adusă în prim-plan. "
 
+msgid "It stops, and does not start again until you enable it. Its data stays."
+msgstr "Se oprește și nu mai pornește până când nu o activezi. Datele ei rămân."
+
 msgid "Its process is named here and shown in Apps."
 msgstr "Procesul ei este indicat aici și afișat în Aplicații."
 
@@ -1518,7 +1599,7 @@ msgid "Left panel"
 msgstr "Panoul din stânga"
 
 msgid "Let go to agree"
-msgstr "Eliberați pentru a accepta"
+msgstr "Dă drumul ca să accepți"
 
 msgid "Let go: a window over the others"
 msgstr "Eliberează: o fereastră peste celelalte"
@@ -1748,6 +1829,9 @@ msgstr "Nicio extensie instalată"
 msgid "No local Docker or Podman engine is reachable."
 msgstr "Niciun motor Docker sau Podman local nu este accesibil."
 
+msgid "No matching applications"
+msgstr "Nicio aplicație găsită"
+
 msgid "No matching containers"
 msgstr "Niciun container corespunzător"
 
@@ -1934,6 +2018,9 @@ msgstr "Se vede doar Heresia. Celelalte aplicații au nevoie de acordul tău."
 msgid "Only the native Settings control changes a workspace option."
 msgstr "Doar controlul nativ din Setări modifică o opțiune a spațiului de lucru."
 
+msgid "Only what it can make again is removed. Its data and settings stay."
+msgstr "Se elimină doar ce poate crea din nou. Datele și setările ei rămân."
+
 msgid "Only {state}"
 msgstr "Doar {state}"
 
@@ -2044,6 +2131,9 @@ msgstr "PID părinte"
 
 msgid "Parent process"
 msgstr "Proces părinte"
+
+msgid "Part of the system"
+msgstr "Parte din sistem"
 
 msgid "Pause / resume sampling"
 msgstr "Întrerupe / reia eșantionarea"
@@ -2163,7 +2253,7 @@ msgid "Press a moment for its processes, drag for an interval."
 msgstr "Apasă pe un moment pentru procesele lui, trage pentru un interval."
 
 msgid "Press again to agree"
-msgstr "Apăsați din nou pentru a accepta"
+msgstr "Apasă din nou ca să accepți"
 
 msgid "Press keys…"
 msgstr "Apasă tastele…"
@@ -2176,6 +2266,9 @@ msgstr "Prioritatea a fost modificată."
 
 msgid "Priority changes are not supported on this platform."
 msgstr "Modificarea priorității nu este acceptată pe această platformă."
+
+msgid "Privacy"
+msgstr "Confidențialitate"
 
 msgid "Probably related (same name)"
 msgstr "Probabil înrudit (același nume)"
@@ -2267,6 +2360,9 @@ msgstr "Procese înregistrate de la {value} până la {value2}"
 msgid "Processor"
 msgstr "Procesor"
 
+msgid "Profile"
+msgstr "Profil"
+
 msgid "Properties"
 msgstr "Proprietăți"
 
@@ -2338,6 +2434,9 @@ msgstr "Se citește istoricul…"
 
 msgid "Reading the interface glyphs from SVG."
 msgstr "Se citesc simbolurile interfeței din SVG."
+
+msgid "Reading what is installed…"
+msgstr "Se citesc aplicațiile instalate…"
 
 msgid "Reading…"
 msgstr "Se citește…"
@@ -2645,6 +2744,9 @@ msgstr "Eșantionare"
 msgid "Sampling settings"
 msgstr "Setări de eșantionare"
 
+msgid "Save APK"
+msgstr "Salvează APK-ul"
+
 msgid "Save pending Performance changes before making more edits."
 msgstr "Salvează modificările în așteptare din Performanță înainte de a face altele."
 
@@ -2834,6 +2936,9 @@ msgstr "Afișate la apropiere"
 msgid "Show plugin workspace tabs"
 msgstr "Afișează filele spațiului de lucru ale pluginurilor"
 
+msgid "Show processes"
+msgstr "Afișează procesele"
+
 msgid "Show service"
 msgstr "Afișează serviciul"
 
@@ -2891,6 +2996,9 @@ msgstr "Sortează după {title}"
 msgid "Sort descending"
 msgstr "Sortează descrescător"
 
+msgid "Source"
+msgstr "Sursă"
+
 msgid "Space between panels"
 msgstr "Spațiu între panouri"
 
@@ -2914,6 +3022,9 @@ msgstr "Controale standard: comutatoare, opțiuni și bare de derulare."
 
 msgid "Start"
 msgstr "Pornește"
+
+msgid "Start Athena or Shizuku, and allow Heresia there, to do this."
+msgstr "Pornește Athena sau Shizuku și permite accesul pentru Heresia acolo, ca să poți face asta."
 
 msgid "Start recording when you sign in"
 msgstr "Pornește înregistrarea când te conectezi"
@@ -3137,6 +3248,12 @@ msgstr "Fereastra aparține procesului {pid}, care nu este în listă."
 msgid "That window belongs to {name} · PID {pid}."
 msgstr "Fereastra aparține {name} · PID {pid}."
 
+msgid "The AppImage is in the trash, but its launcher could not be moved."
+msgstr "Fișierul AppImage este la gunoi, dar lansatorul său nu a putut fi mutat."
+
+msgid "The Flatpak installation is no longer available."
+msgstr "Instalarea Flatpak nu mai este disponibilă."
+
 msgid "The Heresia the system started is running."
 msgstr "Rulează instanța Heresia pornită de sistem."
 
@@ -3146,14 +3263,26 @@ msgstr "Sistemul de operare nu permite citirea acestei linii de comandă."
 msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
 msgstr "Comanda Deschide Heresia nu are nicio scurtătură, deci nu este nimic de înregistrat în mediul desktop."
 
+msgid "The application and its data are removed from this profile. This cannot be undone."
+msgstr "Aplicația și datele ei sunt eliminate din acest profil. Acțiunea nu poate fi anulată."
+
 msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
 msgstr "Aplicația este eliminată din acest profil împreună cu toate datele ei de acolo. Acțiunea nu poate fi anulată. Aceeași aplicație din alt profil rămâne."
+
+msgid "The application is removed. What it saved in your home folder stays."
+msgstr "Aplicația este eliminată. Ce a salvat în dosarul tău personal rămâne."
 
 msgid "The application was uninstalled."
 msgstr "Aplicația a fost dezinstalată."
 
 msgid "The author says: “{reason}”"
 msgstr "Autorul spune: „{reason}”"
+
+msgid "The cache of {name} was cleared."
+msgstr "Memoria cache pentru {name} a fost golită."
+
+msgid "The caches were cleared."
+msgstr "Memoria cache a aplicațiilor a fost golită."
 
 msgid "The container no longer exists."
 msgstr "Containerul nu mai există."
@@ -3314,6 +3443,9 @@ msgstr "Limbile nu au putut fi preluate. Până la preluarea lor, se afișează 
 msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 msgstr "Literele titlurilor, încorporate în program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 
+msgid "The list appears as soon as the system has answered."
+msgstr "Lista apare imediat ce sistemul răspunde."
+
 msgid "The list will appear when the service manager responds."
 msgstr "Lista va apărea când răspunde managerul de servicii."
 
@@ -3349,6 +3481,9 @@ msgstr "Sistemul de operare a refuzat modificarea priorității."
 
 msgid "The operating system refused the request (insufficient permissions)."
 msgstr "Sistemul de operare a refuzat solicitarea (permisiuni insuficiente)."
+
+msgid "The package could not be saved. Is there room in Downloads?"
+msgstr "Pachetul nu a putut fi salvat. Este loc în Descărcări?"
 
 msgid "The package could not be unpacked"
 msgstr "Pachetul nu a putut fi despachetat"
@@ -3551,6 +3686,9 @@ msgstr "Procesul de lucru al selectorului de ferestre s-a oprit înainte de a r�
 msgid "The worker disconnected. Verify whether the process started before retrying."
 msgstr "Procesul de lucru s-a deconectat. Verifică dacă procesul a pornit înainte de a reîncerca."
 
+msgid "The worker for installed applications is unavailable."
+msgstr "Procesul auxiliar pentru aplicațiile instalate nu este disponibil."
+
 msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
 msgstr "Procesul de lucru se va opri, iar elementele adăugate de acesta vor dispărea. Pachetul va fi mutat într-un dosar de recuperare, iar spațiul de stocare privat al extensiei va fi șters. O nouă instalare va trebui verificată din nou."
 
@@ -3569,11 +3707,20 @@ msgstr "Nu există un director de date al utilizatorului pentru extensiile GNOME
 msgid "This account has no home folder, so Heresia cannot be started with your session."
 msgstr "Acest cont nu are un dosar personal, așa că Heresia nu poate fi pornit odată cu sesiunea ta."
 
+msgid "This application has changed. Refresh the list and try again."
+msgstr "Această aplicație s-a modificat. Reîmprospătează lista și încearcă din nou."
+
 msgid "This application is a part of the phone. App info can turn it off."
 msgstr "Această aplicație face parte din telefon. O poți dezactiva din Informații despre aplicație."
 
 msgid "This build is current"
 msgstr "Această versiune este actualizată"
+
+msgid "This cannot be done on this system."
+msgstr "Acest lucru nu se poate face pe acest sistem."
+
+msgid "This cannot be done with this application here."
+msgstr "Acest lucru nu se poate face aici cu această aplicație."
 
 msgid "This desktop does not say whose window that is."
 msgstr "Acest mediu desktop nu indică cui aparține fereastra."
@@ -3764,6 +3911,9 @@ msgstr "Actualizează automat"
 msgid "Update installed; restart to use the new build"
 msgstr "Actualizare instalată; repornește pentru a folosi noua versiune"
 
+msgid "Updated"
+msgstr "Actualizată"
+
 msgid "Updating reports…"
 msgstr "Se actualizează rapoartele…"
 
@@ -3863,6 +4013,9 @@ msgstr "WebAssembly ABI {abi} · {file}"
 msgid "WebAssembly interpreter for bounded guest processes."
 msgstr "Interpretor WebAssembly pentru procese găzduite cu resurse limitate."
 
+msgid "What Heresia reads stays on this device. An extension can send only what you allow it to, where it declared."
+msgstr "Ce citește Heresia rămâne pe acest dispozitiv. O extensie poate trimite doar ce îi permiți tu și doar acolo unde a declarat."
+
 msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
 msgstr "Valorile măsurate și cele mai active procese sunt scrise în folderul de istoric al acestui profil, doar ca numere și nume de procese, și nu sunt trimise niciodată nicăieri. Când opțiunea este dezactivată, ultima oră a acestei rulări este păstrată în memorie."
 
@@ -3941,8 +4094,23 @@ msgstr "Viteză de scriere"
 msgid "Write · interval"
 msgstr "Scriere · interval"
 
+msgid "You do not have permission to uninstall this Flatpak."
+msgstr "Nu ai permisiunea de a dezinstala acest Flatpak."
+
+msgid "Yours"
+msgstr "Ale tale"
+
+msgid "application base"
+msgstr "baza aplicației"
+
+msgid "cache {size}"
+msgstr "cache {size}"
+
 msgid "core/view/{view}"
 msgstr "core/view/{view}"
+
+msgid "disabled"
+msgstr "dezactivată"
 
 msgid "just now"
 msgstr "chiar acum"
@@ -3958,6 +4126,15 @@ msgstr "plugin:{id}"
 
 msgid "private · no allowed consumers"
 msgstr "privat · niciun consumator permis"
+
+msgid "reading sizes…"
+msgstr "se citesc dimensiunile…"
+
+msgid "running"
+msgstr "rulează"
+
+msgid "running · {memory}"
+msgstr "rulează · {memory}"
 
 msgid "runs in this service"
 msgstr "rulează în acest serviciu"
@@ -3989,11 +4166,20 @@ msgstr "{capabilities} solicitate · Neaprobate"
 msgid "{caution}\n\nDemo preview: no processes will be changed."
 msgstr "{caution}\n\nPrevizualizare demonstrativă: niciun proces nu va fi modificat."
 
+msgid "{count} application"
+msgid_plural "{count} applications"
+msgstr[0] "{count} aplicație"
+msgstr[1] "{count} aplicații"
+msgstr[2] "{count} de aplicații"
+
 msgid "{count} process"
 msgid_plural "{count} processes"
 msgstr[0] "{count} proces"
 msgstr[1] "{count} procese"
 msgstr[2] "{count} de procese"
+
+msgid "{count} running"
+msgstr "{count} în rulare"
 
 msgid "{count} tags"
 msgstr "Etichete: {count}"
@@ -4064,6 +4250,9 @@ msgstr "Servicii: {many}"
 msgid "{millis} ms"
 msgstr "{millis} ms"
 
+msgid "{name} has changed since. Nothing was done."
+msgstr "{name} s-a modificat între timp. Nu s-a efectuat nicio acțiune."
+
 msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
 msgstr "{name} este gestionat de {service} și poate fi repornit de acesta. Oprirea serviciului împiedică repornirea.\n\n{caution}"
 
@@ -4072,6 +4261,18 @@ msgstr "{name} nu mai face parte din {name}."
 
 msgid "{name} now includes {name2}."
 msgstr "{name} include acum {name2}."
+
+msgid "{name} was disabled."
+msgstr "Aplicația {name} a fost dezactivată."
+
+msgid "{name} was enabled."
+msgstr "Aplicația {name} a fost activată."
+
+msgid "{name} was saved as {file} in Downloads."
+msgstr "Aplicația {name} a fost salvată ca {file} în Descărcări."
+
+msgid "{name} was uninstalled."
+msgstr "Aplicația {name} a fost dezinstalată."
 
 msgid "{name} width"
 msgstr "Lățime {name}"

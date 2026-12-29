@@ -204,6 +204,9 @@ msgstr "Bir güncelleme yüklendi; kullanmak için uygulamayı yeniden başlat"
 msgid "An update was interrupted; recovery files remain beside the application"
 msgstr "Bir güncelleme kesintiye uğradı; kurtarma dosyaları uygulamanın yanında kaldı"
 
+msgid "Android clears the caches of all applications. They make them again, and may open slower the first time. Data and settings stay."
+msgstr "Android tüm uygulamaların önbelleğini temizler. Uygulamalar önbelleklerini yeniden oluşturur ve ilk açılışta yavaş olabilir. Veriler ve ayarlar korunur."
+
 msgid "Android did not open its page about this application."
 msgstr "Android bu uygulamayla ilgili sayfasını açmadı."
 
@@ -215,6 +218,15 @@ msgstr "Android bunu bir uygulamanın hizmeti için sunmuyor."
 
 msgid "Android lets only its own application stop this service. End the application to stop it."
 msgstr "Android bu hizmeti yalnızca kendi uygulamasının durdurmasına izin verir. Durdurmak için uygulamayı sonlandırın."
+
+msgid "Android refused to clear the caches."
+msgstr "Android önbellekleri temizlemeyi reddetti."
+
+msgid "Android refused to disable this application."
+msgstr "Android bu uygulamayı devre dışı bırakmayı reddetti."
+
+msgid "Android refused to enable this application."
+msgstr "Android bu uygulamayı etkinleştirmeyi reddetti."
 
 msgid "Android refused to stop this application."
 msgstr "Android bu uygulamayı durdurmayı reddetti."
@@ -348,6 +360,9 @@ msgstr "Eklentilere dön"
 msgid "Back to live"
 msgstr "Canlıya dön"
 
+msgid "Back to the list"
+msgstr "Listeye dön"
+
 msgid "Background operations are unavailable in this session."
 msgstr "Bu oturumda arka plan işlemleri kullanılamıyor."
 
@@ -393,6 +408,18 @@ msgstr "Yapı"
 msgid "Busiest processes kept every few seconds"
 msgstr "En yoğun işlemler birkaç saniyede bir saklanır"
 
+msgid "By cache"
+msgstr "Önbelleğe göre"
+
+msgid "By name"
+msgstr "Ada göre"
+
+msgid "By size"
+msgstr "Boyuta göre"
+
+msgid "By update"
+msgstr "Güncellemeye göre"
+
 msgid "CPU %"
 msgstr "CPU %"
 
@@ -407,6 +434,9 @@ msgstr "CPU · makine"
 
 msgid "CPU —"
 msgstr "CPU —"
+
+msgid "Cache"
+msgstr "Önbellek"
 
 msgid "Cancel"
 msgstr "İptal"
@@ -474,6 +504,15 @@ msgstr "Temizle"
 msgid "Clear all"
 msgstr "Tümünü temizle"
 
+msgid "Clear all caches"
+msgstr "Tüm önbellekleri temizle"
+
+msgid "Clear all caches?"
+msgstr "Tüm önbellekler temizlensin mi?"
+
+msgid "Clear cache"
+msgstr "Önbelleği temizle"
+
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
 
@@ -485,6 +524,9 @@ msgstr "Aramayı temizle"
 
 msgid "Clear search / deselect process"
 msgstr "Aramayı temizle / süreç seçimini kaldır"
+
+msgid "Clearing…"
+msgstr "Temizleniyor…"
 
 msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
 msgstr "Pencereye tıklayın. Bu masaüstünde yalnızca X11 programlarının pencereleri adlandırılabilir; sağ tıklama iptal eder."
@@ -510,6 +552,9 @@ msgstr "Tanımlamak için pencereye tıklayın"
 msgid "Clock speed"
 msgstr "Saat hızı"
 
+msgid "Close"
+msgstr "Kapat"
+
 msgid "Close container properties"
 msgstr "Konteyner özelliklerini kapat"
 
@@ -521,6 +566,9 @@ msgstr "Hizmet özelliklerini kapat"
 
 msgid "Close settings"
 msgstr "Ayarları kapat"
+
+msgid "Close the application before clearing its cache."
+msgstr "Önbelleğini temizlemeden önce uygulamayı kapatın."
 
 msgid "Close window"
 msgstr "Pencereyi kapat"
@@ -624,6 +672,12 @@ msgstr "Tanılama özetini kopyala"
 msgid "Could not attach system operations to the desktop owner"
 msgstr "Sistem işlemleri masaüstü sahibine bağlanamadı"
 
+msgid "Could not check whether the application is running."
+msgstr "Uygulamanın çalışıp çalışmadığı denetlenemedi."
+
+msgid "Could not clear the application cache."
+msgstr "Uygulama önbelleği temizlenemedi."
+
 msgid "Could not connect to the adjacent desktop owner. No local collector was started."
 msgstr "Komşu masaüstü sahibine bağlanılamadı. Yerel toplayıcı başlatılmadı."
 
@@ -644,6 +698,9 @@ msgstr "Ayarlar kodlanamadı"
 
 msgid "Could not load services"
 msgstr "Hizmetler yüklenemedi"
+
+msgid "Could not move the AppImage to the trash."
+msgstr "AppImage çöp kutusuna taşınamadı."
 
 msgid "Could not open a browser. You can open {KO_FI_URL} manually."
 msgstr "Tarayıcı açılamadı. {KO_FI_URL} adresini el ile açabilirsiniz."
@@ -746,6 +803,9 @@ msgstr "Sağ tıklama menüsünü özelleştir"
 
 msgid "Dark theme"
 msgstr "Koyu tema"
+
+msgid "Data"
+msgstr "Veriler"
 
 msgid "Days kept"
 msgstr "Saklanan gün sayısı"
@@ -917,6 +977,9 @@ msgstr "Bu sayfanın daha fazlasını görmek için aramayı düzenleyin veya te
 
 msgid "Edit or clear the search to see other settings."
 msgstr "Diğer ayarları görmek için aramayı düzenleyin veya temizleyin."
+
+msgid "Edit or clear the search, or choose another filter."
+msgstr "Aramayı düzenleyin veya temizleyin ya da başka bir filtre seçin."
 
 msgid "Edit or clear the service filter."
 msgstr "Hizmet filtresini düzenleyin veya temizleyin."
@@ -1097,6 +1160,9 @@ msgstr "Bul…"
 
 msgid "Firmware"
 msgstr "Donanım yazılımı"
+
+msgid "Flatpak could not uninstall this application."
+msgstr "Flatpak bu uygulamayı kaldıramadı."
 
 msgid "Float in the middle"
 msgstr "Ortada yüzdür"
@@ -1353,8 +1419,20 @@ msgstr "Güncellemeyi yükle"
 msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
 msgstr "Paketleri yükleyin, etkinleştirin, devre dışı bırakın veya kaldırın. Erişim izinleri Ayarlar → İzinler bölümünden yönetilir."
 
+msgid "Installed"
+msgstr "Yüklü"
+
 msgid "Installed application metadata · not a signature verification"
 msgstr "Yüklü uygulama meta verileri · imza doğrulaması değildir"
+
+msgid "Installed applications position"
+msgstr "Yüklü uygulamalar konumu"
+
+msgid "Installed applications unavailable"
+msgstr "Yüklü uygulamalar kullanılamıyor"
+
+msgid "Installed by you"
+msgstr "Sizin yükledikleriniz"
 
 msgid "Installed package vendor · not a signature verification"
 msgstr "Yüklü paket sağlayıcısı · imza doğrulaması değildir"
@@ -1439,6 +1517,9 @@ msgstr "Geçersiz çalışma alanı sekme konumları"
 
 msgid "It comes forward. "
 msgstr "Öne gelir. "
+
+msgid "It stops, and does not start again until you enable it. Its data stays."
+msgstr "Uygulama durur ve siz etkinleştirene kadar yeniden başlamaz. Verileri korunur."
 
 msgid "Its process is named here and shown in Apps."
 msgstr "Süreci burada adlandırılır ve Uygulamalar bölümünde gösterilir."
@@ -1749,6 +1830,9 @@ msgstr "Yüklü eklenti yok"
 msgid "No local Docker or Podman engine is reachable."
 msgstr "Yerel Docker veya Podman motoruna ulaşılamıyor."
 
+msgid "No matching applications"
+msgstr "Eşleşen uygulama yok"
+
 msgid "No matching containers"
 msgstr "Eşleşen kapsayıcı yok"
 
@@ -1935,6 +2019,9 @@ msgstr "Yalnızca Heresia'nın kendisi gösteriliyor. Diğer uygulamalar için i
 msgid "Only the native Settings control changes a workspace option."
 msgstr "Bir çalışma alanı seçeneğini yalnızca yerel Ayarlar denetimi değiştirir."
 
+msgid "Only what it can make again is removed. Its data and settings stay."
+msgstr "Yalnızca uygulamanın yeniden oluşturabileceği öğeler silinir. Verileri ve ayarları korunur."
+
 msgid "Only {state}"
 msgstr "Yalnızca {state}"
 
@@ -2045,6 +2132,9 @@ msgstr "Üst PID"
 
 msgid "Parent process"
 msgstr "Üst süreç"
+
+msgid "Part of the system"
+msgstr "Sistemin parçası"
 
 msgid "Pause / resume sampling"
 msgstr "Örneklemeyi duraklat / sürdür"
@@ -2178,6 +2268,9 @@ msgstr "Öncelik değiştirildi."
 msgid "Priority changes are not supported on this platform."
 msgstr "Bu platformda öncelik değişiklikleri desteklenmiyor."
 
+msgid "Privacy"
+msgstr "Gizlilik"
+
 msgid "Probably related (same name)"
 msgstr "Muhtemelen ilişkili (aynı ad)"
 
@@ -2268,6 +2361,9 @@ msgstr "Süreçler {value} ile {value2} arasında kaydedildi"
 msgid "Processor"
 msgstr "İşlemci"
 
+msgid "Profile"
+msgstr "Profil"
+
 msgid "Properties"
 msgstr "Özellikler"
 
@@ -2339,6 +2435,9 @@ msgstr "Geçmiş okunuyor…"
 
 msgid "Reading the interface glyphs from SVG."
 msgstr "Arayüz glifleri SVG'den okunuyor."
+
+msgid "Reading what is installed…"
+msgstr "Yüklü uygulamalar okunuyor…"
 
 msgid "Reading…"
 msgstr "Okunuyor…"
@@ -2646,6 +2745,9 @@ msgstr "Örnekleme"
 msgid "Sampling settings"
 msgstr "Örnekleme ayarları"
 
+msgid "Save APK"
+msgstr "APK'yı kaydet"
+
 msgid "Save pending Performance changes before making more edits."
 msgstr "Daha fazla düzenleme yapmadan önce bekleyen Performans değişikliklerini kaydedin."
 
@@ -2835,6 +2937,9 @@ msgstr "Yaklaşınca göster"
 msgid "Show plugin workspace tabs"
 msgstr "Eklenti çalışma alanı sekmelerini göster"
 
+msgid "Show processes"
+msgstr "Süreçleri göster"
+
 msgid "Show service"
 msgstr "Hizmeti göster"
 
@@ -2892,6 +2997,9 @@ msgstr "{title} ölçütüne göre sırala"
 msgid "Sort descending"
 msgstr "Azalan sırala"
 
+msgid "Source"
+msgstr "Kaynak"
+
 msgid "Space between panels"
 msgstr "Paneller arası boşluk"
 
@@ -2915,6 +3023,9 @@ msgstr "Standart denetimler: anahtarlar, seçimler ve kaydırma çubukları."
 
 msgid "Start"
 msgstr "Başlat"
+
+msgid "Start Athena or Shizuku, and allow Heresia there, to do this."
+msgstr "Bunu yapmak için Athena ya da Shizuku'yu başlatın ve orada Heresia'ya izin verin."
 
 msgid "Start recording when you sign in"
 msgstr "Oturum açtığınızda kaydı başlat"
@@ -3138,6 +3249,12 @@ msgstr "Bu pencere, listede bulunmayan {pid} sürecine ait."
 msgid "That window belongs to {name} · PID {pid}."
 msgstr "Bu pencere {name} · PID {pid} sürecine ait."
 
+msgid "The AppImage is in the trash, but its launcher could not be moved."
+msgstr "AppImage çöp kutusunda, ancak başlatıcısı taşınamadı."
+
+msgid "The Flatpak installation is no longer available."
+msgstr "Flatpak kurulumu artık mevcut değil."
+
 msgid "The Heresia the system started is running."
 msgstr "Sistemin başlattığı Heresia çalışıyor."
 
@@ -3147,14 +3264,26 @@ msgstr "İşletim sistemi bu komut satırının okunmasına izin vermiyor."
 msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
 msgstr "Heresia'yı Aç komutunun kısayolu yok, bu yüzden masaüstüne konacak bir şey yok."
 
+msgid "The application and its data are removed from this profile. This cannot be undone."
+msgstr "Uygulama ve verileri bu profilden kaldırılır. Bu işlem geri alınamaz."
+
 msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
 msgstr "Uygulama, oradaki tüm verileriyle birlikte bu profilden kaldırılır. Bu işlem geri alınamaz. Aynı uygulama başka bir profilde kalır."
+
+msgid "The application is removed. What it saved in your home folder stays."
+msgstr "Uygulama kaldırılır. Ev klasörünüze kaydettikleri korunur."
 
 msgid "The application was uninstalled."
 msgstr "Uygulama kaldırıldı."
 
 msgid "The author says: “{reason}”"
 msgstr "Yazar şöyle diyor: “{reason}”"
+
+msgid "The cache of {name} was cleared."
+msgstr "{name} önbelleği temizlendi."
+
+msgid "The caches were cleared."
+msgstr "Önbellekler temizlendi."
 
 msgid "The container no longer exists."
 msgstr "Kapsayıcı artık mevcut değil."
@@ -3315,6 +3444,9 @@ msgstr "Diller alınamadı. Alınana dek İngilizce gösterilir."
 msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 msgstr "Başlık harfleri programa gömülü. Telif hakkı 2012 Brian J. Bonislawsky DBA Astigmatic."
 
+msgid "The list appears as soon as the system has answered."
+msgstr "Sistem yanıt verir vermez liste görünür."
+
 msgid "The list will appear when the service manager responds."
 msgstr "Liste, hizmet yöneticisi yanıt verdiğinde görünecek."
 
@@ -3350,6 +3482,9 @@ msgstr "İşletim sistemi öncelik değişikliğini reddetti."
 
 msgid "The operating system refused the request (insufficient permissions)."
 msgstr "İşletim sistemi isteği reddetti (izinler yetersiz)."
+
+msgid "The package could not be saved. Is there room in Downloads?"
+msgstr "Paket kaydedilemedi. İndirilenler klasöründe yeterli yer var mı?"
 
 msgid "The package could not be unpacked"
 msgstr "Paket açılamadı"
@@ -3552,6 +3687,9 @@ msgstr "Pencere seçici çalışanı yanıt vermeden durdu."
 msgid "The worker disconnected. Verify whether the process started before retrying."
 msgstr "Çalışanın bağlantısı kesildi. Yeniden denemeden önce sürecin başlayıp başlamadığını doğrulayın."
 
+msgid "The worker for installed applications is unavailable."
+msgstr "Yüklü uygulamalar için çalışan arka plan işlemi kullanılamıyor."
+
 msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
 msgstr "Çalışan duracak ve katkıları kaybolacak. Paket bir kurtarma klasörüne taşınacak ve eklentinin özel depolama alanı silinecek. Yeni bir kurulum yeniden incelenmelidir."
 
@@ -3570,11 +3708,20 @@ msgstr "GNOME eklentileri için kullanıcı veri dizini yok."
 msgid "This account has no home folder, so Heresia cannot be started with your session."
 msgstr "Bu hesabın ana klasörü yok, bu nedenle Heresia oturumunuzla başlatılamaz."
 
+msgid "This application has changed. Refresh the list and try again."
+msgstr "Bu uygulama değişti. Listeyi yenileyip tekrar deneyin."
+
 msgid "This application is a part of the phone. App info can turn it off."
 msgstr "Bu uygulama telefonun bir parçasıdır. Uygulama bilgileri onu kapatabilir."
 
 msgid "This build is current"
 msgstr "Bu derleme güncel"
+
+msgid "This cannot be done on this system."
+msgstr "Bu işlem bu sistemde yapılamaz."
+
+msgid "This cannot be done with this application here."
+msgstr "Bu işlem burada bu uygulamayla yapılamaz."
 
 msgid "This desktop does not say whose window that is."
 msgstr "Bu masaüstü o pencerenin kime ait olduğunu söylemiyor."
@@ -3765,6 +3912,9 @@ msgstr "Otomatik güncelle"
 msgid "Update installed; restart to use the new build"
 msgstr "Güncelleme yüklendi; yeni derlemeyi kullanmak için yeniden başlatın"
 
+msgid "Updated"
+msgstr "Güncellendi"
+
 msgid "Updating reports…"
 msgstr "Raporlar güncelleniyor…"
 
@@ -3864,6 +4014,9 @@ msgstr "WebAssembly ABI {abi} · {file}"
 msgid "WebAssembly interpreter for bounded guest processes."
 msgstr "Sınırlandırılmış konuk süreçler için WebAssembly yorumlayıcısı."
 
+msgid "What Heresia reads stays on this device. An extension can send only what you allow it to, where it declared."
+msgstr "Heresia'nın okuduğu veriler bu cihazda kalır. Bir uzantı yalnızca izin verdiğiniz verileri, yalnızca beyan ettiği yerlere gönderebilir."
+
 msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
 msgstr "Ölçülen değerler ve en yoğun süreçler, yalnızca sayılar ve süreç adları olarak bu profilin geçmiş klasörüne yazılır ve hiçbir yere gönderilmez. Kapalıyken bu çalıştırmanın son bir saati bellekte tutulur."
 
@@ -3942,8 +4095,23 @@ msgstr "Yazma hızı"
 msgid "Write · interval"
 msgstr "Yazma · aralık"
 
+msgid "You do not have permission to uninstall this Flatpak."
+msgstr "Bu Flatpak'i kaldırma izniniz yok."
+
+msgid "Yours"
+msgstr "Sizin"
+
+msgid "application base"
+msgstr "uygulama tabanı"
+
+msgid "cache {size}"
+msgstr "önbellek {size}"
+
 msgid "core/view/{view}"
 msgstr "core/view/{view}"
+
+msgid "disabled"
+msgstr "devre dışı"
 
 msgid "just now"
 msgstr "az önce"
@@ -3959,6 +4127,15 @@ msgstr "plugin:{id}"
 
 msgid "private · no allowed consumers"
 msgstr "özel · izin verilen tüketici yok"
+
+msgid "reading sizes…"
+msgstr "boyutlar okunuyor…"
+
+msgid "running"
+msgstr "çalışıyor"
+
+msgid "running · {memory}"
+msgstr "çalışıyor · {memory}"
 
 msgid "runs in this service"
 msgstr "bu hizmette çalışır"
@@ -3990,16 +4167,23 @@ msgstr "{capabilities} istendi · Onaylanmadı"
 msgid "{caution}\n\nDemo preview: no processes will be changed."
 msgstr "{caution}\n\nDemo önizleme: hiçbir işlem değiştirilmeyecek."
 
+msgid "{count} application"
+msgid_plural "{count} applications"
+msgstr[0] "{count} uygulama"
+
 msgid "{count} process"
 msgid_plural "{count} processes"
-msgstr[0] ""
+msgstr[0] "{count} süreç"
+
+msgid "{count} running"
+msgstr "{count} çalışıyor"
 
 msgid "{count} tags"
 msgstr "{count} etiket"
 
 msgid "{count} window"
 msgid_plural "{count} windows"
-msgstr[0] ""
+msgstr[0] "{count} pencere"
 
 msgid "{count} {unit}{value} ago"
 msgstr "{count} {unit}{value} önce"
@@ -4061,6 +4245,9 @@ msgstr "{many} hizmet"
 msgid "{millis} ms"
 msgstr "{millis} ms"
 
+msgid "{name} has changed since. Nothing was done."
+msgstr "{name} bu arada değişti. Hiçbir işlem yapılmadı."
+
 msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
 msgstr "{name}, {service} tarafından yönetiliyor ve onun tarafından yeniden başlatılabilir. Hizmeti durdurmak, geri dönmesini önler.\n\n{caution}"
 
@@ -4069,6 +4256,18 @@ msgstr "{name} artık {name} parçası değil."
 
 msgid "{name} now includes {name2}."
 msgstr "{name} artık {name2} içeriyor."
+
+msgid "{name} was disabled."
+msgstr "{name} devre dışı bırakıldı."
+
+msgid "{name} was enabled."
+msgstr "{name} etkinleştirildi."
+
+msgid "{name} was saved as {file} in Downloads."
+msgstr "{name}, İndirilenler klasörüne {file} adıyla kaydedildi."
+
+msgid "{name} was uninstalled."
+msgstr "{name} kaldırıldı."
 
 msgid "{name} width"
 msgstr "{name} genişliği"

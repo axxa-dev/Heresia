@@ -204,6 +204,9 @@ msgstr "Aktualizace byla nainstalována; pro její použití restartuj aplikaci"
 msgid "An update was interrupted; recovery files remain beside the application"
 msgstr "Aktualizace byla přerušena; vedle aplikace zůstaly soubory pro obnovení"
 
+msgid "Android clears the caches of all applications. They make them again, and may open slower the first time. Data and settings stay."
+msgstr "Android vymaže mezipaměť všech aplikací. Aplikace si ji znovu vytvoří a napoprvé se mohou otevírat pomaleji. Data a nastavení zůstanou."
+
 msgid "Android did not open its page about this application."
 msgstr "Android neotevřel svou stránku o této aplikaci."
 
@@ -215,6 +218,15 @@ msgstr "Android to u služby aplikace nenabízí."
 
 msgid "Android lets only its own application stop this service. End the application to stop it."
 msgstr "Android dovolí zastavit tuto službu jen vlastní aplikaci. Chcete-li ji zastavit, ukončete aplikaci."
+
+msgid "Android refused to clear the caches."
+msgstr "Android odmítl vymazat mezipaměť."
+
+msgid "Android refused to disable this application."
+msgstr "Android odmítl tuto aplikaci zakázat."
+
+msgid "Android refused to enable this application."
+msgstr "Android odmítl tuto aplikaci povolit."
 
 msgid "Android refused to stop this application."
 msgstr "Android odmítl zastavit tuto aplikaci."
@@ -348,6 +360,9 @@ msgstr "Zpět k doplňkům"
 msgid "Back to live"
 msgstr "Zpět na živá data"
 
+msgid "Back to the list"
+msgstr "Zpět na seznam"
+
 msgid "Background operations are unavailable in this session."
 msgstr "Operace na pozadí nejsou v této relaci dostupné."
 
@@ -393,6 +408,18 @@ msgstr "Sestavení"
 msgid "Busiest processes kept every few seconds"
 msgstr "Nejvytíženější procesy se zaznamenávají každých několik sekund"
 
+msgid "By cache"
+msgstr "Podle mezipaměti"
+
+msgid "By name"
+msgstr "Podle názvu"
+
+msgid "By size"
+msgstr "Podle velikosti"
+
+msgid "By update"
+msgstr "Podle aktualizace"
+
 msgid "CPU %"
 msgstr "CPU %"
 
@@ -407,6 +434,9 @@ msgstr "CPU · počítač"
 
 msgid "CPU —"
 msgstr "CPU —"
+
+msgid "Cache"
+msgstr "Mezipaměť"
 
 msgid "Cancel"
 msgstr "Zrušit"
@@ -474,6 +504,15 @@ msgstr "Vymazat"
 msgid "Clear all"
 msgstr "Vymazat vše"
 
+msgid "Clear all caches"
+msgstr "Vymazat veškerou mezipaměť"
+
+msgid "Clear all caches?"
+msgstr "Vymazat veškerou mezipaměť?"
+
+msgid "Clear cache"
+msgstr "Vymazat mezipaměť"
+
 msgid "Clear filters"
 msgstr "Vymazat filtry"
 
@@ -485,6 +524,9 @@ msgstr "Vymazat vyhledávání"
 
 msgid "Clear search / deselect process"
 msgstr "Vymazat vyhledávání / zrušit výběr procesu"
+
+msgid "Clearing…"
+msgstr "Mazání…"
 
 msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
 msgstr "Klikněte na okno. Na této ploše lze pojmenovat jen okna programů X11; kliknutí pravým tlačítkem akci zruší."
@@ -510,6 +552,9 @@ msgstr "Klikněte na okno, které chcete identifikovat"
 msgid "Clock speed"
 msgstr "Frekvence"
 
+msgid "Close"
+msgstr "Zavřít"
+
 msgid "Close container properties"
 msgstr "Zavřít vlastnosti kontejneru"
 
@@ -521,6 +566,9 @@ msgstr "Zavřít vlastnosti služby"
 
 msgid "Close settings"
 msgstr "Zavřít nastavení"
+
+msgid "Close the application before clearing its cache."
+msgstr "Před vymazáním mezipaměti aplikaci zavřete."
 
 msgid "Close window"
 msgstr "Zavřít okno"
@@ -624,6 +672,12 @@ msgstr "Zkopírovat souhrn diagnostiky"
 msgid "Could not attach system operations to the desktop owner"
 msgstr "Nepodařilo se připojit systémové operace k vlastníkovi plochy"
 
+msgid "Could not check whether the application is running."
+msgstr "Nepodařilo se ověřit, zda je aplikace spuštěná."
+
+msgid "Could not clear the application cache."
+msgstr "Mezipaměť aplikace se nepodařilo vymazat."
+
 msgid "Could not connect to the adjacent desktop owner. No local collector was started."
 msgstr "Nepodařilo se připojit k sousednímu vlastníkovi plochy. Nebyl spuštěn žádný místní sběrač."
 
@@ -644,6 +698,9 @@ msgstr "Nepodařilo se zakódovat nastavení"
 
 msgid "Could not load services"
 msgstr "Nepodařilo se načíst služby"
+
+msgid "Could not move the AppImage to the trash."
+msgstr "AppImage se nepodařilo přesunout do koše."
 
 msgid "Could not open a browser. You can open {KO_FI_URL} manually."
 msgstr "Nepodařilo se otevřít prohlížeč. {KO_FI_URL} můžete otevřít ručně."
@@ -746,6 +803,9 @@ msgstr "Přizpůsobit kontextovou nabídku"
 
 msgid "Dark theme"
 msgstr "Tmavé téma"
+
+msgid "Data"
+msgstr "Data"
 
 msgid "Days kept"
 msgstr "Počet uchovávaných dnů"
@@ -917,6 +977,9 @@ msgstr "Upravte nebo vymažte hledání, abyste viděli více z této stránky."
 
 msgid "Edit or clear the search to see other settings."
 msgstr "Upravte nebo vymažte hledání, abyste viděli další nastavení."
+
+msgid "Edit or clear the search, or choose another filter."
+msgstr "Upravte nebo vymažte hledaný výraz, případně zvolte jiný filtr."
 
 msgid "Edit or clear the service filter."
 msgstr "Upravte nebo vymažte filtr služeb."
@@ -1097,6 +1160,9 @@ msgstr "Najít…"
 
 msgid "Firmware"
 msgstr "Firmware"
+
+msgid "Flatpak could not uninstall this application."
+msgstr "Flatpaku se nepodařilo tuto aplikaci odinstalovat."
 
 msgid "Float in the middle"
 msgstr "Plovoucí uprostřed"
@@ -1353,8 +1419,20 @@ msgstr "Nainstalovat aktualizaci"
 msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
 msgstr "Instalujte, zapínejte, vypínejte nebo odinstalovávejte balíčky. Oprávnění přístupu spravujete v Nastavení → Oprávnění."
 
+msgid "Installed"
+msgstr "Nainstalováno"
+
 msgid "Installed application metadata · not a signature verification"
 msgstr "Metadata nainstalované aplikace · nejde o ověření podpisu"
+
+msgid "Installed applications position"
+msgstr "Umístění nainstalovaných aplikací"
+
+msgid "Installed applications unavailable"
+msgstr "Nainstalované aplikace nejsou k dispozici"
+
+msgid "Installed by you"
+msgstr "Nainstalované vámi"
 
 msgid "Installed package vendor · not a signature verification"
 msgstr "Dodavatel nainstalovaného balíčku · nejde o ověření podpisu"
@@ -1439,6 +1517,9 @@ msgstr "Neplatné pozice karet pracovního prostoru"
 
 msgid "It comes forward. "
 msgstr "Přesune se do popředí. "
+
+msgid "It stops, and does not start again until you enable it. Its data stays."
+msgstr "Aplikace se zastaví a znovu se spustí, až ji povolíte. Její data zůstanou."
 
 msgid "Its process is named here and shown in Apps."
 msgstr "Jeho proces je zde pojmenován a zobrazen v Aplikacích."
@@ -1749,6 +1830,9 @@ msgstr "Žádné nainstalované doplňky"
 msgid "No local Docker or Podman engine is reachable."
 msgstr "Není dostupný žádný místní engine Docker ani Podman."
 
+msgid "No matching applications"
+msgstr "Žádné odpovídající aplikace"
+
 msgid "No matching containers"
 msgstr "Žádné odpovídající kontejnery"
 
@@ -1935,6 +2019,9 @@ msgstr "Zobrazuje se jen samotná Heresia. Ostatní aplikace vyžadují vaše op
 msgid "Only the native Settings control changes a workspace option."
 msgstr "Možnost pracovního prostoru mění jen nativní ovládací prvek Nastavení."
 
+msgid "Only what it can make again is removed. Its data and settings stay."
+msgstr "Odstraní se jen to, co si aplikace může znovu vytvořit. Její data a nastavení zůstanou."
+
 msgid "Only {state}"
 msgstr "Pouze {state}"
 
@@ -2045,6 +2132,9 @@ msgstr "PID rodiče"
 
 msgid "Parent process"
 msgstr "Rodičovský proces"
+
+msgid "Part of the system"
+msgstr "Součást systému"
 
 msgid "Pause / resume sampling"
 msgstr "Pozastavit / obnovit vzorkování"
@@ -2178,6 +2268,9 @@ msgstr "Priorita změněna."
 msgid "Priority changes are not supported on this platform."
 msgstr "Změny priority nejsou na této platformě podporovány."
 
+msgid "Privacy"
+msgstr "Soukromí"
+
 msgid "Probably related (same name)"
 msgstr "Pravděpodobně související (stejný název)"
 
@@ -2268,6 +2361,9 @@ msgstr "Procesy zaznamenané od {value} do {value2}"
 msgid "Processor"
 msgstr "Procesor"
 
+msgid "Profile"
+msgstr "Profil"
+
 msgid "Properties"
 msgstr "Vlastnosti"
 
@@ -2339,6 +2435,9 @@ msgstr "Načítání historie…"
 
 msgid "Reading the interface glyphs from SVG."
 msgstr "Načítání glyfů rozhraní ze SVG."
+
+msgid "Reading what is installed…"
+msgstr "Načítání nainstalovaných aplikací…"
 
 msgid "Reading…"
 msgstr "Načítání…"
@@ -2646,6 +2745,9 @@ msgstr "Vzorkování"
 msgid "Sampling settings"
 msgstr "Nastavení vzorkování"
 
+msgid "Save APK"
+msgstr "Uložit APK"
+
 msgid "Save pending Performance changes before making more edits."
 msgstr "Před dalšími úpravami uložte čekající změny v části Výkon."
 
@@ -2835,6 +2937,9 @@ msgstr "Zobrazit při přiblížení"
 msgid "Show plugin workspace tabs"
 msgstr "Zobrazit karty pracovního prostoru pluginu"
 
+msgid "Show processes"
+msgstr "Zobrazit procesy"
+
 msgid "Show service"
 msgstr "Zobrazit službu"
 
@@ -2892,6 +2997,9 @@ msgstr "Seřadit podle {title}"
 msgid "Sort descending"
 msgstr "Seřadit sestupně"
 
+msgid "Source"
+msgstr "Zdroj"
+
 msgid "Space between panels"
 msgstr "Mezera mezi panely"
 
@@ -2915,6 +3023,9 @@ msgstr "Standardní ovládací prvky: přepínače, volby a posuvníky."
 
 msgid "Start"
 msgstr "Spustit"
+
+msgid "Start Athena or Shizuku, and allow Heresia there, to do this."
+msgstr "K provedení této akce spusťte Athena nebo Shizuku a povolte tam Heresia."
 
 msgid "Start recording when you sign in"
 msgstr "Spustit záznam při přihlášení"
@@ -3138,6 +3249,12 @@ msgstr "To okno patří procesu {pid}, který není v seznamu."
 msgid "That window belongs to {name} · PID {pid}."
 msgstr "To okno patří {name} · PID {pid}."
 
+msgid "The AppImage is in the trash, but its launcher could not be moved."
+msgstr "AppImage je v koši, ale jeho spouštěč se nepodařilo přesunout."
+
+msgid "The Flatpak installation is no longer available."
+msgstr "Instalace Flatpaku již není k dispozici."
+
 msgid "The Heresia the system started is running."
 msgstr "Heresia spuštěná systémem běží."
 
@@ -3147,14 +3264,26 @@ msgstr "Operační systém nedovoluje přečíst tento příkazový řádek."
 msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
 msgstr "Příkaz Otevřít Heresii nemá zkratku, takže na plochu není co umístit."
 
+msgid "The application and its data are removed from this profile. This cannot be undone."
+msgstr "Aplikace a její data budou z tohoto profilu odstraněny. Tuto akci nelze vrátit zpět."
+
 msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
 msgstr "Aplikace se z tohoto profilu odstraní spolu se všemi svými daty v něm. Toto nelze vrátit zpět. Stejná aplikace v jiném profilu zůstane."
+
+msgid "The application is removed. What it saved in your home folder stays."
+msgstr "Aplikace bude odstraněna. Co uložila do vaší domovské složky, zůstane."
 
 msgid "The application was uninstalled."
 msgstr "Aplikace byla odinstalována."
 
 msgid "The author says: “{reason}”"
 msgstr "Autor říká: “{reason}”"
+
+msgid "The cache of {name} was cleared."
+msgstr "Mezipaměť aplikace {name} byla vymazána."
+
+msgid "The caches were cleared."
+msgstr "Mezipaměť byla vymazána."
 
 msgid "The container no longer exists."
 msgstr "Kontejner už neexistuje."
@@ -3315,6 +3444,9 @@ msgstr "Jazyky se nepodařilo stáhnout. Dokud to nebude možné, zobrazuje se a
 msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 msgstr "Písmo nadpisů, vložené do programu. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 
+msgid "The list appears as soon as the system has answered."
+msgstr "Seznam se zobrazí, jakmile systém odpoví."
+
 msgid "The list will appear when the service manager responds."
 msgstr "Seznam se zobrazí, jakmile správce služeb odpoví."
 
@@ -3350,6 +3482,9 @@ msgstr "Operační systém změnu priority odmítl."
 
 msgid "The operating system refused the request (insufficient permissions)."
 msgstr "Operační systém požadavek odmítl (nedostatečná oprávnění)."
+
+msgid "The package could not be saved. Is there room in Downloads?"
+msgstr "Balíček se nepodařilo uložit. Je ve složce Stažené dost místa?"
 
 msgid "The package could not be unpacked"
 msgstr "Balíček se nepodařilo rozbalit"
@@ -3552,6 +3687,9 @@ msgstr "Pracovní proces výběru oken se zastavil před odpovědí."
 msgid "The worker disconnected. Verify whether the process started before retrying."
 msgstr "Pracovní proces se odpojil. Ověřte, zda se proces spustil, a pak to zkuste znovu."
 
+msgid "The worker for installed applications is unavailable."
+msgstr "Služba pro nainstalované aplikace není k dispozici."
+
 msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
 msgstr "Pracovní proces se zastaví a jeho příspěvky zmizí. Balíček bude přesunut do složky pro obnovu a soukromé úložiště doplňku bude smazáno. Čistá instalace musí být znovu zkontrolována."
 
@@ -3570,11 +3708,20 @@ msgstr "Chybí adresář uživatelských dat pro doplňky GNOME."
 msgid "This account has no home folder, so Heresia cannot be started with your session."
 msgstr "Tento účet nemá domovskou složku, takže Heresii nelze spustit s vaší relací."
 
+msgid "This application has changed. Refresh the list and try again."
+msgstr "Tato aplikace se změnila. Obnovte seznam a zkuste to znovu."
+
 msgid "This application is a part of the phone. App info can turn it off."
 msgstr "Tato aplikace je součástí telefonu. V informacích o aplikaci ji můžete vypnout."
 
 msgid "This build is current"
 msgstr "Toto sestavení je aktuální"
+
+msgid "This cannot be done on this system."
+msgstr "V tomto systému to nelze provést."
+
+msgid "This cannot be done with this application here."
+msgstr "S touto aplikací to zde nelze provést."
 
 msgid "This desktop does not say whose window that is."
 msgstr "Tato pracovní plocha neuvádí, čí je to okno."
@@ -3765,6 +3912,9 @@ msgstr "Aktualizovat automaticky"
 msgid "Update installed; restart to use the new build"
 msgstr "Aktualizace nainstalována; restartujte pro použití nového sestavení"
 
+msgid "Updated"
+msgstr "Aktualizováno"
+
 msgid "Updating reports…"
 msgstr "Aktualizují se reporty…"
 
@@ -3864,6 +4014,9 @@ msgstr "WebAssembly ABI {abi} · {file}"
 msgid "WebAssembly interpreter for bounded guest processes."
 msgstr "Interpret WebAssembly pro omezené procesy hosta."
 
+msgid "What Heresia reads stays on this device. An extension can send only what you allow it to, where it declared."
+msgstr "Co Heresia načte, zůstává v tomto zařízení. Rozšíření může odesílat jen to, co mu povolíte, a jen tam, kam uvedlo."
+
 msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
 msgstr "Naměřené údaje a nejvytíženější procesy se zapisují do složky historie tohoto profilu, pouze jako čísla a názvy procesů, a nikam se neodesílají. Je-li vypnuto, uchovává se v paměti poslední hodina tohoto běhu."
 
@@ -3942,8 +4095,23 @@ msgstr "Rychlost zápisu"
 msgid "Write · interval"
 msgstr "Zápis · interval"
 
+msgid "You do not have permission to uninstall this Flatpak."
+msgstr "Nemáte oprávnění odinstalovat tento Flatpak."
+
+msgid "Yours"
+msgstr "Vaše"
+
+msgid "application base"
+msgstr "základ aplikace"
+
+msgid "cache {size}"
+msgstr "mezipaměť {size}"
+
 msgid "core/view/{view}"
 msgstr "core/view/{view}"
+
+msgid "disabled"
+msgstr "zakázáno"
 
 msgid "just now"
 msgstr "právě teď"
@@ -3959,6 +4127,15 @@ msgstr "plugin:{id}"
 
 msgid "private · no allowed consumers"
 msgstr "soukromé · žádní povolení konzumenti"
+
+msgid "reading sizes…"
+msgstr "načítání velikostí…"
+
+msgid "running"
+msgstr "spuštěno"
+
+msgid "running · {memory}"
+msgstr "spuštěno · {memory}"
 
 msgid "runs in this service"
 msgstr "běží v této službě"
@@ -3990,11 +4167,20 @@ msgstr "{capabilities} vyžadováno · Neschváleno"
 msgid "{caution}\n\nDemo preview: no processes will be changed."
 msgstr "{caution}\n\nNáhled ukázky: žádné procesy nebudou změněny."
 
+msgid "{count} application"
+msgid_plural "{count} applications"
+msgstr[0] "{count} aplikace"
+msgstr[1] "{count} aplikace"
+msgstr[2] "{count} aplikací"
+
 msgid "{count} process"
 msgid_plural "{count} processes"
 msgstr[0] "{count} proces"
 msgstr[1] "{count} procesy"
 msgstr[2] "{count} procesů"
+
+msgid "{count} running"
+msgstr "Spuštěno: {count}"
 
 msgid "{count} tags"
 msgstr "{count} štítků"
@@ -4065,6 +4251,9 @@ msgstr "{many} služeb"
 msgid "{millis} ms"
 msgstr "{millis} ms"
 
+msgid "{name} has changed since. Nothing was done."
+msgstr "Aplikace {name} se mezitím změnila. Nic nebylo provedeno."
+
 msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
 msgstr "{name} spravuje {service} a může ho restartovat. Zastavením služby zabráníte jeho návratu.\n\n{caution}"
 
@@ -4073,6 +4262,18 @@ msgstr "{name} už není součástí {name}."
 
 msgid "{name} now includes {name2}."
 msgstr "{name} nyní zahrnuje {name2}."
+
+msgid "{name} was disabled."
+msgstr "Aplikace {name} byla zakázána."
+
+msgid "{name} was enabled."
+msgstr "Aplikace {name} byla povolena."
+
+msgid "{name} was saved as {file} in Downloads."
+msgstr "Aplikace {name} byla uložena jako {file} do složky Stažené."
+
+msgid "{name} was uninstalled."
+msgstr "Aplikace {name} byla odinstalována."
 
 msgid "{name} width"
 msgstr "šířka {name}"

@@ -204,6 +204,9 @@ msgstr "Se instaló una actualización; reinicia la aplicación para usarla"
 msgid "An update was interrupted; recovery files remain beside the application"
 msgstr "Se interrumpió una actualización; quedan archivos de recuperación junto a la aplicación"
 
+msgid "Android clears the caches of all applications. They make them again, and may open slower the first time. Data and settings stay."
+msgstr "Android borra la caché de todas las aplicaciones. Estas la vuelven a crear y pueden tardar más en abrirse la primera vez. Los datos y los ajustes se conservan."
+
 msgid "Android did not open its page about this application."
 msgstr "Android no abrió su página sobre esta aplicación."
 
@@ -215,6 +218,15 @@ msgstr "Android no ofrece esto para el servicio de una aplicación."
 
 msgid "Android lets only its own application stop this service. End the application to stop it."
 msgstr "Android solo permite que su propia aplicación detenga este servicio. Finaliza la aplicación para detenerlo."
+
+msgid "Android refused to clear the caches."
+msgstr "Android no ha permitido borrar las cachés."
+
+msgid "Android refused to disable this application."
+msgstr "Android no ha permitido deshabilitar esta aplicación."
+
+msgid "Android refused to enable this application."
+msgstr "Android no ha permitido habilitar esta aplicación."
 
 msgid "Android refused to stop this application."
 msgstr "Android se negó a detener esta aplicación."
@@ -348,6 +360,9 @@ msgstr "Volver a las extensiones"
 msgid "Back to live"
 msgstr "Volver a la vista en directo"
 
+msgid "Back to the list"
+msgstr "Volver a la lista"
+
 msgid "Background operations are unavailable in this session."
 msgstr "Las operaciones en segundo plano no están disponibles en esta sesión."
 
@@ -393,6 +408,18 @@ msgstr "Compilación"
 msgid "Busiest processes kept every few seconds"
 msgstr "Procesos de mayor actividad guardados cada pocos segundos"
 
+msgid "By cache"
+msgstr "Por caché"
+
+msgid "By name"
+msgstr "Por nombre"
+
+msgid "By size"
+msgstr "Por tamaño"
+
+msgid "By update"
+msgstr "Por actualización"
+
 msgid "CPU %"
 msgstr "CPU %"
 
@@ -407,6 +434,9 @@ msgstr "CPU · máquina"
 
 msgid "CPU —"
 msgstr "CPU —"
+
+msgid "Cache"
+msgstr "Caché"
 
 msgid "Cancel"
 msgstr "Cancelar"
@@ -474,6 +504,15 @@ msgstr "Borrar"
 msgid "Clear all"
 msgstr "Borrar todo"
 
+msgid "Clear all caches"
+msgstr "Borrar todas las cachés"
+
+msgid "Clear all caches?"
+msgstr "¿Borrar todas las cachés?"
+
+msgid "Clear cache"
+msgstr "Borrar caché"
+
 msgid "Clear filters"
 msgstr "Borrar filtros"
 
@@ -485,6 +524,9 @@ msgstr "Borrar búsqueda"
 
 msgid "Clear search / deselect process"
 msgstr "Borrar búsqueda / deseleccionar proceso"
+
+msgid "Clearing…"
+msgstr "Borrando…"
 
 msgid "Click a window. On this desktop only the windows of X11 programs can be named; right click cancels."
 msgstr "Haz clic en una ventana. En este escritorio solo se pueden nombrar las ventanas de programas X11; el clic derecho cancela."
@@ -510,6 +552,9 @@ msgstr "Haz clic en la ventana para identificarla"
 msgid "Clock speed"
 msgstr "Velocidad de reloj"
 
+msgid "Close"
+msgstr "Cerrar"
+
 msgid "Close container properties"
 msgstr "Cerrar propiedades del contenedor"
 
@@ -521,6 +566,9 @@ msgstr "Cerrar propiedades del servicio"
 
 msgid "Close settings"
 msgstr "Cerrar configuración"
+
+msgid "Close the application before clearing its cache."
+msgstr "Cierre la aplicación antes de borrar su caché."
 
 msgid "Close window"
 msgstr "Cerrar ventana"
@@ -624,6 +672,12 @@ msgstr "Copiar resumen de diagnóstico"
 msgid "Could not attach system operations to the desktop owner"
 msgstr "No se pudieron vincular las operaciones del sistema al propietario del escritorio"
 
+msgid "Could not check whether the application is running."
+msgstr "No se pudo comprobar si la aplicación está en ejecución."
+
+msgid "Could not clear the application cache."
+msgstr "No se pudo borrar la caché de la aplicación."
+
 msgid "Could not connect to the adjacent desktop owner. No local collector was started."
 msgstr "No se pudo conectar con el propietario del escritorio adyacente. No se inició ningún recopilador local."
 
@@ -644,6 +698,9 @@ msgstr "No se pudo codificar la configuración"
 
 msgid "Could not load services"
 msgstr "No se pudieron cargar los servicios"
+
+msgid "Could not move the AppImage to the trash."
+msgstr "No se pudo mover la AppImage a la papelera."
 
 msgid "Could not open a browser. You can open {KO_FI_URL} manually."
 msgstr "No se pudo abrir un navegador. Puedes abrir {KO_FI_URL} manualmente."
@@ -746,6 +803,9 @@ msgstr "Personalizar menú contextual"
 
 msgid "Dark theme"
 msgstr "Tema oscuro"
+
+msgid "Data"
+msgstr "Datos"
 
 msgid "Days kept"
 msgstr "Días conservados"
@@ -917,6 +977,9 @@ msgstr "Edita o borra la búsqueda para ver más de esta página."
 
 msgid "Edit or clear the search to see other settings."
 msgstr "Edita o borra la búsqueda para ver otros ajustes."
+
+msgid "Edit or clear the search, or choose another filter."
+msgstr "Modifique o borre la búsqueda, o elija otro filtro."
 
 msgid "Edit or clear the service filter."
 msgstr "Edita o borra el filtro de servicios."
@@ -1097,6 +1160,9 @@ msgstr "Buscar…"
 
 msgid "Firmware"
 msgstr "Firmware"
+
+msgid "Flatpak could not uninstall this application."
+msgstr "Flatpak no pudo desinstalar esta aplicación."
 
 msgid "Float in the middle"
 msgstr "Flotar en el centro"
@@ -1353,8 +1419,20 @@ msgstr "Instalar actualización"
 msgid "Install, enable, disable or uninstall packages. Access grants are managed in Settings → Permissions."
 msgstr "Instala, activa, desactiva o desinstala paquetes. Los permisos de acceso se gestionan en Ajustes → Permisos."
 
+msgid "Installed"
+msgstr "Instalado"
+
 msgid "Installed application metadata · not a signature verification"
 msgstr "Metadatos de la aplicación instalada · no es una verificación de firma"
+
+msgid "Installed applications position"
+msgstr "Posición de las aplicaciones instaladas"
+
+msgid "Installed applications unavailable"
+msgstr "Aplicaciones instaladas no disponibles"
+
+msgid "Installed by you"
+msgstr "Instaladas por usted"
 
 msgid "Installed package vendor · not a signature verification"
 msgstr "Proveedor del paquete instalado · no es una verificación de firma"
@@ -1439,6 +1517,9 @@ msgstr "Posiciones de pestañas del espacio de trabajo no válidas"
 
 msgid "It comes forward. "
 msgstr "Pasa al frente. "
+
+msgid "It stops, and does not start again until you enable it. Its data stays."
+msgstr "Se detiene y no vuelve a iniciarse hasta que la habilite. Sus datos se conservan."
 
 msgid "Its process is named here and shown in Apps."
 msgstr "Su proceso se nombra aquí y se muestra en Aplicaciones."
@@ -1749,6 +1830,9 @@ msgstr "No hay complementos instalados"
 msgid "No local Docker or Podman engine is reachable."
 msgstr "No se puede acceder a ningún motor local de Docker o Podman."
 
+msgid "No matching applications"
+msgstr "No hay aplicaciones que coincidan"
+
 msgid "No matching containers"
 msgstr "Ningún contenedor coincide"
 
@@ -1935,6 +2019,9 @@ msgstr "Solo se muestra Heresia. Las demás aplicaciones necesitan tu permiso."
 msgid "Only the native Settings control changes a workspace option."
 msgstr "Solo el control nativo de Configuración cambia una opción del espacio de trabajo."
 
+msgid "Only what it can make again is removed. Its data and settings stay."
+msgstr "Solo se elimina lo que puede volver a crear. Sus datos y ajustes se conservan."
+
 msgid "Only {state}"
 msgstr "Solo {state}"
 
@@ -2045,6 +2132,9 @@ msgstr "PID padre"
 
 msgid "Parent process"
 msgstr "Proceso padre"
+
+msgid "Part of the system"
+msgstr "Parte del sistema"
 
 msgid "Pause / resume sampling"
 msgstr "Pausar / reanudar el muestreo"
@@ -2178,6 +2268,9 @@ msgstr "Prioridad cambiada."
 msgid "Priority changes are not supported on this platform."
 msgstr "Los cambios de prioridad no se admiten en esta plataforma."
 
+msgid "Privacy"
+msgstr "Privacidad"
+
 msgid "Probably related (same name)"
 msgstr "Probablemente relacionado (mismo nombre)"
 
@@ -2268,6 +2361,9 @@ msgstr "Procesos registrados de {value} a {value2}"
 msgid "Processor"
 msgstr "Procesador"
 
+msgid "Profile"
+msgstr "Perfil"
+
 msgid "Properties"
 msgstr "Propiedades"
 
@@ -2339,6 +2435,9 @@ msgstr "Leyendo el historial…"
 
 msgid "Reading the interface glyphs from SVG."
 msgstr "Leyendo los glifos de la interfaz desde SVG."
+
+msgid "Reading what is installed…"
+msgstr "Leyendo lo que está instalado…"
 
 msgid "Reading…"
 msgstr "Leyendo…"
@@ -2646,6 +2745,9 @@ msgstr "Muestreo"
 msgid "Sampling settings"
 msgstr "Ajustes de muestreo"
 
+msgid "Save APK"
+msgstr "Guardar APK"
+
 msgid "Save pending Performance changes before making more edits."
 msgstr "Guarde los cambios pendientes de Rendimiento antes de seguir editando."
 
@@ -2835,6 +2937,9 @@ msgstr "Mostrar al acercarse"
 msgid "Show plugin workspace tabs"
 msgstr "Mostrar pestañas del espacio de trabajo de complementos"
 
+msgid "Show processes"
+msgstr "Mostrar procesos"
+
 msgid "Show service"
 msgstr "Mostrar servicio"
 
@@ -2892,6 +2997,9 @@ msgstr "Ordenar por {title}"
 msgid "Sort descending"
 msgstr "Orden descendente"
 
+msgid "Source"
+msgstr "Origen"
+
 msgid "Space between panels"
 msgstr "Espacio entre paneles"
 
@@ -2915,6 +3023,9 @@ msgstr "Controles estándar: interruptores, opciones y barras de desplazamiento.
 
 msgid "Start"
 msgstr "Iniciar"
+
+msgid "Start Athena or Shizuku, and allow Heresia there, to do this."
+msgstr "Inicie Athena o Shizuku y autorice a Heresia allí para hacer esto."
 
 msgid "Start recording when you sign in"
 msgstr "Iniciar la grabación al iniciar sesión"
@@ -3138,6 +3249,12 @@ msgstr "Esa ventana pertenece al proceso {pid}, que no está en la lista."
 msgid "That window belongs to {name} · PID {pid}."
 msgstr "Esa ventana pertenece a {name} · PID {pid}."
 
+msgid "The AppImage is in the trash, but its launcher could not be moved."
+msgstr "La AppImage está en la papelera, pero no se pudo mover su lanzador."
+
+msgid "The Flatpak installation is no longer available."
+msgstr "La instalación de Flatpak ya no está disponible."
+
 msgid "The Heresia the system started is running."
 msgstr "La instancia de Heresia que inició el sistema está en ejecución."
 
@@ -3147,14 +3264,26 @@ msgstr "El sistema operativo no permite leer esta línea de comandos."
 msgid "The Open Heresia command has no shortcut, so there is nothing to put on the desktop."
 msgstr "El comando Abrir Heresia no tiene acceso directo, así que no hay nada que poner en el escritorio."
 
+msgid "The application and its data are removed from this profile. This cannot be undone."
+msgstr "La aplicación y sus datos se eliminan de este perfil. Esta acción no se puede deshacer."
+
 msgid "The application is removed from this profile together with all of its data there. This cannot be undone. The same application in another profile stays."
 msgstr "La aplicación se quita de este perfil junto con todos sus datos en él. Esto no se puede deshacer. La misma aplicación en otro perfil se conserva."
+
+msgid "The application is removed. What it saved in your home folder stays."
+msgstr "La aplicación se elimina. Lo que haya guardado en su carpeta personal se conserva."
 
 msgid "The application was uninstalled."
 msgstr "La aplicación se ha desinstalado."
 
 msgid "The author says: “{reason}”"
 msgstr "El autor dice: “{reason}”"
+
+msgid "The cache of {name} was cleared."
+msgstr "Se ha borrado la caché de {name}."
+
+msgid "The caches were cleared."
+msgstr "Se han borrado las cachés."
 
 msgid "The container no longer exists."
 msgstr "El contenedor ya no existe."
@@ -3315,6 +3444,9 @@ msgstr "No se pudieron obtener los idiomas. Se muestra en inglés hasta que se p
 msgid "The letters of titles, embedded in the program. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 msgstr "Las letras de los títulos, integradas en el programa. Copyright 2012 Brian J. Bonislawsky DBA Astigmatic."
 
+msgid "The list appears as soon as the system has answered."
+msgstr "La lista aparecerá en cuanto el sistema responda."
+
 msgid "The list will appear when the service manager responds."
 msgstr "La lista aparecerá cuando responda el gestor de servicios."
 
@@ -3350,6 +3482,9 @@ msgstr "El sistema operativo rechazó el cambio de prioridad."
 
 msgid "The operating system refused the request (insufficient permissions)."
 msgstr "El sistema operativo rechazó la solicitud (permisos insuficientes)."
+
+msgid "The package could not be saved. Is there room in Downloads?"
+msgstr "No se pudo guardar el paquete. ¿Hay espacio en Descargas?"
 
 msgid "The package could not be unpacked"
 msgstr "No se pudo desempaquetar el paquete"
@@ -3552,6 +3687,9 @@ msgstr "El trabajador del selector de ventanas se detuvo antes de responder."
 msgid "The worker disconnected. Verify whether the process started before retrying."
 msgstr "El trabajador se desconectó. Comprueba si el proceso se inició antes de volver a intentarlo."
 
+msgid "The worker for installed applications is unavailable."
+msgstr "El proceso auxiliar de aplicaciones instaladas no está disponible."
+
 msgid "The worker will stop and its contributions will disappear. The package will be moved to a recovery folder and the extension’s private storage will be deleted. A fresh install must be reviewed again."
 msgstr "El trabajador se detendrá y sus contribuciones desaparecerán. El paquete se moverá a una carpeta de recuperación y el almacenamiento privado del complemento se eliminará. Una instalación nueva deberá revisarse de nuevo."
 
@@ -3570,11 +3708,20 @@ msgstr "No hay un directorio de datos de usuario para los complementos de GNOME.
 msgid "This account has no home folder, so Heresia cannot be started with your session."
 msgstr "Esta cuenta no tiene carpeta personal, por lo que Heresia no puede iniciarse con tu sesión."
 
+msgid "This application has changed. Refresh the list and try again."
+msgstr "Esta aplicación ha cambiado. Actualice la lista e inténtelo de nuevo."
+
 msgid "This application is a part of the phone. App info can turn it off."
 msgstr "Esta aplicación forma parte del teléfono. La información de la aplicación puede desactivarla."
 
 msgid "This build is current"
 msgstr "Esta compilación está actualizada"
+
+msgid "This cannot be done on this system."
+msgstr "Esto no se puede hacer en este sistema."
+
+msgid "This cannot be done with this application here."
+msgstr "Esto no se puede hacer aquí con esta aplicación."
 
 msgid "This desktop does not say whose window that is."
 msgstr "Este escritorio no indica de quién es esa ventana."
@@ -3765,6 +3912,9 @@ msgstr "Actualizar automáticamente"
 msgid "Update installed; restart to use the new build"
 msgstr "Actualización instalada; reinicia para usar la nueva compilación"
 
+msgid "Updated"
+msgstr "Actualizada"
+
 msgid "Updating reports…"
 msgstr "Actualizando informes…"
 
@@ -3864,6 +4014,9 @@ msgstr "WebAssembly ABI {abi} · {file}"
 msgid "WebAssembly interpreter for bounded guest processes."
 msgstr "Intérprete de WebAssembly para procesos invitados acotados."
 
+msgid "What Heresia reads stays on this device. An extension can send only what you allow it to, where it declared."
+msgstr "Lo que Heresia lee se queda en este dispositivo. Una extensión solo puede enviar lo que le permitas, y solo a donde haya declarado."
+
 msgid "What is measured and the busiest processes are written to the history folder of this profile, as numbers and process names only, and are never sent anywhere. Switched off, the last hour of this run is kept in memory."
 msgstr "Lo que se mide y los procesos con más actividad se escriben en la carpeta de historial de este perfil, solo como números y nombres de procesos, y nunca se envían a ninguna parte. Si está desactivado, la última hora de esta ejecución se guarda en memoria."
 
@@ -3942,8 +4095,23 @@ msgstr "Velocidad de escritura"
 msgid "Write · interval"
 msgstr "Escritura · intervalo"
 
+msgid "You do not have permission to uninstall this Flatpak."
+msgstr "No tiene permiso para desinstalar este Flatpak."
+
+msgid "Yours"
+msgstr "Suyas"
+
+msgid "application base"
+msgstr "base de la aplicación"
+
+msgid "cache {size}"
+msgstr "caché {size}"
+
 msgid "core/view/{view}"
 msgstr "core/view/{view}"
+
+msgid "disabled"
+msgstr "deshabilitada"
 
 msgid "just now"
 msgstr "ahora mismo"
@@ -3959,6 +4127,15 @@ msgstr "complemento:{id}"
 
 msgid "private · no allowed consumers"
 msgstr "privado · sin consumidores permitidos"
+
+msgid "reading sizes…"
+msgstr "leyendo tamaños…"
+
+msgid "running"
+msgstr "en ejecución"
+
+msgid "running · {memory}"
+msgstr "en ejecución · {memory}"
 
 msgid "runs in this service"
 msgstr "se ejecuta en este servicio"
@@ -3990,10 +4167,18 @@ msgstr "Solicitado: {capabilities} · No aprobado"
 msgid "{caution}\n\nDemo preview: no processes will be changed."
 msgstr "{caution}\n\nVista previa de demostración: no se cambiará ningún proceso."
 
+msgid "{count} application"
+msgid_plural "{count} applications"
+msgstr[0] "{count} aplicación"
+msgstr[1] "{count} aplicaciones"
+
 msgid "{count} process"
 msgid_plural "{count} processes"
 msgstr[0] "{count} proceso"
 msgstr[1] "{count} procesos"
+
+msgid "{count} running"
+msgstr "{count} en ejecución"
 
 msgid "{count} tags"
 msgstr "{count} etiquetas"
@@ -4063,6 +4248,9 @@ msgstr "{many} servicios"
 msgid "{millis} ms"
 msgstr "{millis} ms"
 
+msgid "{name} has changed since. Nothing was done."
+msgstr "{name} ha cambiado desde entonces. No se ha hecho nada."
+
 msgid "{name} is managed by {service} and may be restarted by it. Stopping the service keeps it from coming back.\n\n{caution}"
 msgstr "{name} está gestionado por {service} y puede ser reiniciado por este. Detener el servicio impide que vuelva a aparecer.\n\n{caution}"
 
@@ -4071,6 +4259,18 @@ msgstr "{name} ya no forma parte de {name}."
 
 msgid "{name} now includes {name2}."
 msgstr "{name} ahora incluye {name2}."
+
+msgid "{name} was disabled."
+msgstr "Se ha deshabilitado {name}."
+
+msgid "{name} was enabled."
+msgstr "Se ha habilitado {name}."
+
+msgid "{name} was saved as {file} in Downloads."
+msgstr "{name} se ha guardado como {file} en Descargas."
+
+msgid "{name} was uninstalled."
+msgstr "Se ha desinstalado {name}."
 
 msgid "{name} width"
 msgstr "ancho de {name}"
