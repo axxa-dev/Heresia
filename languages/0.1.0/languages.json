@@ -70,9 +70,9 @@
       "language": "ro",
       "name": "Română",
       "translated": 1388,
-      "bytes": 132776,
-      "machine": true,
-      "sum": "56431ffd19c206bac35460d83ea4aaed65c0c22581c46b9fa2b1a0e3490d1e02"
+      "bytes": 132754,
+      "machine": false,
+      "sum": "179ce6ca7595240e228d8e45b2c4dea896aa24742bbaa83b0b9d2480956a06bb"
     },
     {
       "language": "sv",
