@@ -1,0 +1,129 @@
+<main id="main">
+<section class="hero" aria-labelledby="intro">
+<div class="art" aria-hidden="true"><div class="painting">
+<i class="halo"></i>
+<img class="motes" src="art/motes.webp" width="1500" height="1000" alt="">
+<img class="ring" src="art/ring.webp" width="840" height="840" alt="">
+<img class="light" src="art/light.webp" width="840" height="840" alt="">
+<img class="woman" id="woman" data-sway="art/sway.webp" src="art/woman.webp" width="932" height="943" alt="" fetchpriority="high">
+<img class="beat" src="art/beat.webp" width="131" height="233" alt="">
+</div></div>
+<div class="wrap">
+<div class="eyebrow"><i></i> Process monitor <span aria-hidden="true">/</span> Open source</div>
+<h1 id="intro">Watch<br>what runs.<br><em>Question it.</em></h1>
+<p>Heresia shows what your computer is doing: every process under the application it belongs to, graphs of its devices, services and containers. What it cannot read, it calls unknown, never zero.</p>
+<div class="actions"><a class="primary" href="install.html">How to run it <span aria-hidden="true">→</span></a><a class="ghost" href="#try">Try it here</a></div>
+<p class="fine">For Linux, Windows and macOS. In development, built from source: <a href="#disclaimer">what to expect</a>.</p>
+</div>
+<div class="horizon wrap"><b></b><span>Scroll to explore ↓</span><button id="motion" type="button" aria-label="Pause background animation" title="Pause background animation"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M5 2v12M11 2v12"/></svg></button></div>
+</section>
+<section id="try" class="wrap chapter" aria-labelledby="try-title">
+<div class="head"><div><div class="eyebrow"><i></i> Try it</div>
+<h2 id="try-title">The window,<br><em>in this page</em></h2></div>
+<p>Press anything in it, or choose a screen here. The processes and devices are made up, and nothing here reads your computer.</p></div>
+{{demo}}
+</section>
+<section id="apps" class="wrap chapter split" aria-labelledby="apps-title">
+<div>
+<div class="eyebrow"><i></i> Apps</div>
+<h2 id="apps-title">Processes, under <em>their app</em></h2>
+<p>Each active application is a named row above its own process trees, the ones that only sit in the tray included. A process that cannot be tied to an application is never guessed into one.</p>
+<ul class="facts">
+<li><strong>Totals that say what they are</strong> An application's row sums its live members even when they are collapsed or filtered out. A + after a GPU total marks a missing reading.</li>
+<li><strong>A process is its PID and its start time</strong> A reused PID is reported, not mistaken for the process that had the number before.</li>
+<li><strong>Everything about one, in one panel</strong> Double-click a process for its resources, command line, modules, threads and handles. The listings are read only while they are open.</li>
+</ul>
+</div>
+<div class="figures">{{shot apps}}{{shot search}}</div>
+</section>
+<section id="performance" class="wrap chapter split flip" aria-labelledby="performance-title">
+<div>
+<div class="eyebrow"><i></i> Performance</div>
+<h2 id="performance-title">Graphs that admit <em>what is missing</em></h2>
+<p>Every device has a page with a minute of history, and a gap where a reading was not there. No GPU figure is made up on a system that does not give one.</p>
+<ul class="facts">
+<li><strong>Sensors sit with their device</strong> Where the system says which device owns them. Series in different units get their own labelled axes.</li>
+<li><strong>Quick graphs beside any view</strong> Pin a measurement and drag it to its place; the others move aside before you let go.</li>
+<li><strong>GPU per process, honestly</strong> The share is of the busiest engine, not of the whole device. Shared buffers can overlap between processes.</li>
+</ul>
+</div>
+<div class="figures">{{shot performance}}{{shot devices}}</div>
+</section>
+<section id="services" class="wrap chapter" aria-labelledby="services-title">
+<div class="head"><div><div class="eyebrow"><i></i> Services and containers</div>
+<h2 id="services-title">What runs <em>behind the apps</em></h2></div>
+<p>System and user services, and the containers of Docker and Podman through their local sockets. Every action names its exact target and asks first, and the destructive choice is never the default.</p></div>
+<div class="shot-pair">{{shot containers}}{{shot confirm}}</div>
+</section>
+<section id="evidence" class="wrap chapter split" aria-labelledby="evidence-title">
+<div>
+<div class="eyebrow"><i></i> Evidence</div>
+<h2 id="evidence-title">Shows what it saw, <em>not a verdict</em></h2>
+<p>A missing finding is not a clean bill of health, and Heresia does not say it is.</p>
+<ul class="facts">
+<li><strong>Read, never run</strong> <code>inspect</code> parses the structure of an executable without running or uploading it. An import is a declaration, not a call that was seen.</li>
+<li><strong>Command lines on request</strong> Read when you ask for them, bounded in size, with sensitive option values masked.</li>
+<li><strong>A publisher is where it came from</strong> It is read from the installed package. It is not a verified signature.</li>
+</ul>
+</div>
+<figure class="term"><figcaption class="term-bar">Command line</figcaption><pre><code>heresia snapshot                    <span class="c"># two samples as JSON, kept here</span>
+heresia services --user             <span class="c"># your services, read-only</span>
+heresia inspect path/to/executable  <span class="c"># its structure; it is never run</span>
+heresia hash path/to/executable     <span class="c"># its checksum</span>
+heresia details 1234 --kind general <span class="c"># what the panel shows</span></code></pre></figure>
+</section>
+<section id="next" class="wrap chapter" aria-labelledby="next-title">
+<div class="eyebrow"><i></i> Around the app</div>
+<h2 id="next-title">Add what you need, <em>grant what it asks</em></h2>
+<p class="lead">Heresia comes with no extension. Installing one starts nothing and grants nothing: you read what it asks for, in Heresia's words, and choose.</p>
+<div class="steps">
+<article><span>Store</span><h3>Extensions to choose from</h3><p>What each one adds, what it asks for and how large it is, before you install it.</p><a class="text-link" href="store.html">Open the store →</a></article>
+<article><span>Install</span><h3>Built from source</h3><p>There is no download yet. What you need, the commands, and a demo that only reads.</p><a class="text-link" href="install.html">How to run it →</a></article>
+<article><span>Extension API</span><h3>Write your own</h3><p>Pages, columns, panels and menu entries, in a process of their own that cannot stop the window.</p><a class="text-link" href="extensions.html">Read how it works →</a></article>
+</div>
+</section>
+<section id="platforms" class="wrap chapter" aria-labelledby="platforms-title">
+<div class="eyebrow"><i></i> Where it runs</div>
+<h2 id="platforms-title">Three systems, <em>not equally tested</em></h2>
+<ul class="platforms">
+<li class="platform"><span class="status is-native">Tested on real hardware</span><h3>Linux</h3><p>Wayland and X11. The window is tested with a real renderer, in sessions of its own.</p></li>
+<li class="platform"><span class="status is-ci">Tested in a virtual machine</span><h3>Windows</h3><p>The window and the sign-in shortcut have run there with Software rendering. Graphics drivers are not verified.</p></li>
+<li class="platform"><span class="status is-none">In development</span><h3>macOS</h3><p>The application bundle has passed its command-line checks. The window is not verified.</p></li>
+</ul>
+</section>
+<section id="disclaimer" class="wrap chapter" aria-labelledby="disclaimer-title">
+<div class="eyebrow"><i></i> Before you use it</div>
+<h2 id="disclaimer-title">Early software. <em>Read this first</em></h2>
+<ul class="limits">
+<li><h3>It is not released</h3><p>Version 0.1.0 is a build from source. Interfaces and formats can still change.</p></li>
+<li><h3>Ending things ends things</h3><p>Ending or suspending a process can lose unsaved work. Stopping a container can end the processes inside it. Each of these asks first.</p></li>
+<li><h3>It is not an antivirus</h3><p>It gives no clean verdict when it finds nothing, and it does not scan the memory of what is running.</p></li>
+<li><h3>Extensions can send data</h3><p>One that you allow to use the network and read executables can send data to the addresses it declares. Read what it asks for.</p></li>
+<li><h3>The system decides what is shown</h3><p>Heresia does not ask for administrator or root rights. What the system does not show stays marked as unavailable.</p></li>
+<li><h3>If it breaks, nobody is liable</h3><p>It is free software under the Apache-2.0 licence, provided as is, without warranty of any kind.</p></li>
+</ul>
+<p class="fine">The licence text is the binding statement; if anything here conflicts with it, the licence governs. More in the <a href="privacy.html">privacy and security notes</a>.</p>
+</section>
+<section id="privacy" class="wrap chapter split" aria-labelledby="privacy-title">
+<div>
+<div class="eyebrow"><i></i> Privacy</div>
+<h2 id="privacy-title">It watches the computer, <em>not you</em></h2>
+<p>No account, no telemetry, no ads. Monitoring never uploads a file.</p>
+<div><a class="text-link" href="privacy.html">Read the privacy notes →</a></div>
+</div>
+<div class="questions">
+<details open><summary>What does it not collect?</summary><p>Account names, the environment of processes and the text in windows. Preferences stay on your computer, and the secrets of extensions in the system's own credential store.</p></details>
+<details><summary>What can leave the computer?</summary><p>Configured builds fetch public store and release data. An extension with the network permission can reach only the addresses it declares, and uploading an executable asks separately.</p></details>
+<details><summary>What if it hangs or crashes?</summary><p>A hang leaves a short report in a folder only you can read. With crash capture switched on, a memory dump is written there too. Nothing is uploaded.</p></details>
+</div>
+</section>
+<section id="license" class="wrap chapter split" aria-labelledby="license-title">
+<div>
+<div class="eyebrow"><i></i> License</div>
+<h2 id="license-title">Free to use, <em>free to change</em></h2>
+<p>Heresia is open source under the Apache License 2.0. You may use it, change it and share it, also as part of something you sell.</p>
+<div><a class="text-link" href="licenses.html">Licenses and credits →</a></div>
+</div>
+<img class="license-sign" src="brand/heresia.svg" width="300" height="300" alt="The sign of Heresia: a green H whose bar is a white heartbeat" loading="lazy">
+</section>
+</main>

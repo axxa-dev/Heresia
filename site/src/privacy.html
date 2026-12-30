@@ -1,0 +1,92 @@
+<main id="main" class="document">
+<p class="eyebrow">Heresia privacy policy</p>
+<h1>It reads your system.<br>It does not report on you.</h1>
+<p class="intro">Heresia is a process and app manager. This policy explains what it reads on your phone or computer, what it keeps there, what can leave the device and how to remove your data. You do not need a Heresia account. Heresia has no ads or analytics.</p>
+<p class="notice"><strong>In active development.</strong> This page describes the project's documentation and source as they are. It is not a legal review or a certification, and nothing in it promises behavior the project has not demonstrated.</p>
+
+<section class="glance" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">At a glance</h2>
+<div class="glance-list">
+<article><h3>Monitoring is read-only</h3><p>Monitoring does not upload files or send telemetry. Heresia does not elevate privileges, install drivers or run an unapproved extension. An executable upload through an approved extension requires separate confirmation. Acting on a process, service or container is a separate step that asks first.</p></article>
+<article><h3>Reads are bounded and masked</h3><p>Command lines are read only when you ask, within fixed bounds, with sensitive values masked. No account names, process environments or window text are collected.</p></article>
+<article><h3>Network access is limited</h3><p>Translations can be fetched automatically from GitHub. A configured Store and desktop updater fetch public catalog and release data. An extension needs your permission to contact its declared destinations.</p></article>
+</div>
+</section>
+
+<section aria-labelledby="reads-title">
+<h2 id="reads-title">What it reads</h2>
+<ul>
+<li><strong>Process metadata visible to the current user.</strong> Names, identity (PID plus start time), resource use, executable path and, on Linux, desktop registrations, window ownership and GPU accounting from the system's own interfaces. Where the system withholds a field it stays unavailable.</li>
+<li><strong>Command lines, on request.</strong> Routine identification reads only the interpreter and the first script-path argument, never later ones. Choosing General details reads a command line bounded to 32 KiB and 128 arguments; sensitive option values and private positional arguments are masked before they are shown, and these details are not part of snapshot exports.</li>
+<li><strong>Files, only when you point it at one.</strong> <code>inspect</code> and <code>hash</code> read a local file you name, and hashing happens on explicit request, not on every refresh. Executable bytes on disk are not a scan of live process memory.</li>
+<li><strong>Publisher, from package metadata.</strong> Looked up in the background from installed application and package metadata, without selecting a process or reading its command line. It is provenance, not signature verification.</li>
+<li><strong>On Android, the list of installed applications.</strong> Heresia uses it on your phone to match running processes to app names and icons and to let you search installed apps, even those not running or without a launcher icon. It reads the package name, version, source, installation and update dates, profile, enabled state and storage use, including data and cache sizes, where Android makes them available. It does not upload this inventory, sell it or use it for advertising or analytics.</li>
+<li><strong>Containers and services, locally.</strong> Containers through the local sockets or named pipes of Docker and Podman; services through the system's own service manager. No registry credentials, remote endpoints, image pulls, exec or deletion are used.</li>
+</ul>
+</section>
+
+<section aria-labelledby="phone-title">
+<h2 id="phone-title">On your Android phone</h2>
+<p>Without Athena or Shizuku, you can still browse installed apps, but Heresia sees only itself in the running list. If you grant access, the service you chose starts Heresia's sampler with Android shell permissions. Heresia exchanges requests and results with that sampler on the phone to read other processes, measure storage and carry out actions you choose. You can revoke access in Athena or Shizuku. Heresia does not unlock private profiles.</p>
+<p>With that access, disabling or uninstalling an app asks you to confirm the exact app first, and so does having Android clear the caches of all apps. <strong>Save APK</strong> immediately copies the app's package files, not its private data, to <code>Downloads/Heresia</code>. A single package is saved as <code>.apk</code>, a split package as <code>.apks</code>. Delete these copies in your file manager. Heresia does not install APKs.</p>
+<p>If you add a home-screen widget, a foreground service measures available processor and memory use about every two seconds while the screen is on, even with Heresia's window closed. It keeps recent graph readings in memory. Sampling pauses with the screen off. After a restart Heresia tries to resume the graphs only if a widget remains. Removing the last widget stops the service.</p>
+<p>Settings, downloaded languages, extension decisions and local reports are kept in app storage. Heresia can write a short report of a hang or a crash on your phone. The separate Linux minidump recorder does not run on Android. No report is sent automatically. Clearing Heresia's storage in Android settings or uninstalling Heresia removes its private files, not copies you saved in Downloads or data held by a provider you contacted.</p>
+</section>
+
+<section aria-labelledby="keeps-title">
+<h2 id="keeps-title">What it keeps on your device</h2>
+<ul>
+<li><strong>Preferences</strong> in a settings file, saved automatically after a short pause.</li>
+<li><strong>Extension packages and your decisions about them:</strong> approvals bound to the package's digest, and the permissions you saved.</li>
+<li><strong>Secrets of extensions</strong> in the operating system's credential store (Secret Service on Linux, Credential Manager on Windows), never in preferences. An extension is told only whether a secret is set.</li>
+<li><strong>A history of what was measured.</strong> Every few seconds, the readings of each device and the busiest processes, as numbers and process names only (no command line, path or account), in the profile's owner-only <code>history</code> folder. On by default, 30 days and at most 1 GiB; Settings → Monitoring switches it off, sets how long and how much is kept, and removes it. It is written while Heresia is open; after the window closes only if you switch that on there. It is never sent anywhere.</li>
+<li><strong>A local trail of diagnostics:</strong> typed event names and elapsed times. Extension text, paths and process data never enter it.</li>
+<li><strong>Local diagnostics reports.</strong> The window can write a short text report if it panics or a frame stalls. On Linux, optional crash capture (off by default in Settings → Diagnostics) adds minidumps of crashes in the window or desktop backend and can capture a stalled window frame. A minidump says where every thread of the program was. Of its stacks and registers only addresses and small numbers are kept; what it was started with, its environment and the names of your files are written as [redacted]. Share one only with someone you trust. Reports stay in the profile's owner-only <code>diagnostics</code> folder. The Diagnostics page lists and deletes them. Nothing is uploaded automatically.</li>
+</ul>
+</section>
+
+<section aria-labelledby="leaves-title">
+<h2 id="leaves-title">What can leave your device</h2>
+<ul>
+<li><strong>Translations from GitHub.</strong> English is built in. For another language, Heresia can automatically check for translations at startup and once a day, and download the file it needs. You can also request a refresh. The requested file identifies the app version and can include a language or region code based on your device language or your choice.</li>
+<li><strong>Distribution requests.</strong> In configured builds, the extension Store fetches the catalog and packages from GitHub. The Store is disabled without its verification key; this does not disable translations. The desktop updater does not update the Android app. GitHub receives ordinary HTTPS request details, including the network address, time and requested resource, and may log them or infer a general location from the address. These requests do not include your app inventory, process list, search history or diagnostic files.</li>
+<li><strong>Extensions you allow.</strong> No extension is required. On Android only WebAssembly extensions can run. An extension with the Network grant can send data it has access to, such as process information you also let it read, to the exact HTTPS destinations it declares. The host adds any authorized credentials to the request without revealing them to the extension. An executable upload needs separate confirmation for that process and works once. Review the recipient and its privacy practices before granting access. You can withdraw grants in Settings; this cannot recall data already sent.</li>
+<li><strong>What you do yourself:</strong> sharing a snapshot you saved, or following a link on this site.</li>
+</ul>
+</section>
+
+<section aria-labelledby="control-title">
+<h2 id="control-title">The local control channel</h2>
+<p>On Linux the command line talks to a running desktop over a same-user local connection. It is not a network API, and another process running as the same user is inside that boundary. The live owner holds the settings profile for its lifetime, so offline edits are refused while it is held.</p>
+</section>
+
+<section aria-labelledby="site-title">
+<h2 id="site-title">This website</h2>
+<p>The site is static files. It has no analytics, advertising, tracking pixels, forms, embedded checkout or cookies, and it loads no code, fonts or images from anyone else: every file comes from the site itself. It keeps nothing in your browser.</p>
+<p>The links to Ko-fi and to the credits' home pages are followed only when you click them. The web host that serves this site, when one is chosen, receives ordinary requests and may log network addresses, times, requested files and browser details; none has been chosen for this preview, so no host-specific statement is made here.</p>
+<p>The <a href="architecture.html">architecture map</a> loads its bundled snapshot from this site. Only if you ask it to check for a newer map does it fetch public data from GitHub, without cookies or a referrer. A failed check leaves the bundled map available.</p>
+</section>
+
+<section aria-labelledby="support-title">
+<h2 id="support-title">Voluntary support and payment providers</h2>
+<p>The support link opens <a href="https://ko-fi.com/DarkPhilosophy" rel="external noopener noreferrer">Ko-fi</a> in your browser, and only after a deliberate press. Opening the application's About page does not contact Ko-fi or any payment provider. Heresia contains no payment SDK, account, secret, webhook, embedded widget, analytics or payment state, and it never handles card details; the provider handles payment under its own terms. See <a href="support.html">Support</a>.</p>
+</section>
+
+<section aria-labelledby="limits-title">
+<h2 id="limits-title">Limits of all of this</h2>
+<ul>
+<li>Nothing in the project's documentation claims an independent security audit, and none should be assumed.</li>
+<li>Declarations grant nothing, but grants limit only what the host does for an extension, not operating-system rights. Package identity, labels and a matching digest are not proof that code is safe.</li>
+<li>Native extension code is fenced by a sandbox on Linux only; there is none for native extensions on Windows. WebAssembly extensions have a separate bounded interpreter.</li>
+<li>The same-user channel is not isolation from other processes of the same user.</li>
+<li>Windows evidence is limited to CI checks and a disposable VM with Software rendering and the sign-in shortcut. It does not verify all the behavior on this page.</li>
+<li>The project's dependency audit (<code>cargo audit</code> and <code>cargo deny</code>) passes with no advisory suppressed. That is a statement about the lockfile on the day it was run, not a promise: a new advisory is found by running it again.</li>
+</ul>
+</section>
+
+<section aria-labelledby="report-title">
+<h2 id="report-title">Before sending a report</h2>
+<p>For privacy questions about the Android app, use the developer email under <strong>App support</strong> on Heresia's Google Play listing. Describe your question without sending a list of your apps, private files or credentials. For data you chose to send to a third party, contact that provider about its retention and deletion practices.</p>
+<p>No public channel for security reports has been published yet. The project's policy is to report privately, with the affected platform and revision and a synthetic example, and never to put credentials, keys, real process lists, command lines, private captures or unredacted logs and dumps in a public place.</p>
+</section>
+</main>

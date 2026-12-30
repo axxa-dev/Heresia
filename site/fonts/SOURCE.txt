@@ -1,0 +1,8 @@
+Marcellus: the letters of this website's headings; the application does not use them.
+
+File:      Marcellus.woff2
+Source:    https://github.com/google/fonts/tree/main/ofl/marcellus, Marcellus-Regular.ttf
+           (SHA-256 1cf0cd10b17d35e852729962cc1ffaffed94514895972458345e2df34abb2f81)
+Licence:   SIL Open Font License 1.1, Copyright (c) 2012 Brian J. Bonislawsky DBA Astigmatic. The full text is
+           OFL-Marcellus.txt beside this file.
+Made by:   fonttools ttLib.woff2 compress: the font as it was published, whole, in a smaller container.

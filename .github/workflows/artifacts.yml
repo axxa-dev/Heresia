@@ -1,0 +1,64 @@
+name: Desktop artifact preparation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner:
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/ci-runner.yml
+  windows:
+    uses: ./.github/workflows/windows.yml
+    with:
+      build: ${{ format('{0}', github.run_number) }}
+  desktop:
+    needs: runner
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            runner: ${{ needs.runner.outputs.heavy }}
+          - platform: macos
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      RUSTUP_AUTO_INSTALL: '1'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install Linux window-system prerequisites
+        if: matrix.platform == 'linux'
+        run: |
+          sh scripts/install-linux-deps.sh binutils zsh
+          mkdir -p "$HOME/.tmp"
+      - name: Stage the Linux development bundle
+        if: matrix.platform == 'linux'
+        run: |
+          ./dev.sh desktop --out target/ci-artifact
+          cp LICENSE NOTICE target/ci-artifact/
+      - name: Stage and verify the macOS bundle
+        if: matrix.platform == 'macos'
+        run: |
+          bash build.sh desktop
+          python3 scripts/stage-macos.py --programs target/release --out target/ci-artifact
+      - name: Archive the staged programs with metadata and execute bits intact
+        shell: bash
+        run: tar -C target/ci-artifact -czf "desktop-${{ matrix.platform }}.tar.gz" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-${{ matrix.platform }}
+          path: desktop-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
+          retention-days: 14

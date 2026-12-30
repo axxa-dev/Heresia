@@ -1,0 +1,92 @@
+{
+  "about": {
+    "bytes": 47816,
+    "capture": "about-top.png",
+    "capture_sha256": "dc551ea270accef5f23e53069622a1dfad2a4c133f0f95420cd6ea72e83df386",
+    "file": "about.webp",
+    "file_sha256": "03fbe2957bf5d4976aeee1672ef170c8438339f6560a0d47c74446b32cff414f",
+    "height": 638,
+    "width": 980
+  },
+  "apps": {
+    "bytes": 24432,
+    "capture": "demo-expanded.png",
+    "capture_sha256": "dd13883ebfa7b770cb249c85a3524c03259c9f888933953a3a32a1b76da4217f",
+    "file": "apps.webp",
+    "file_sha256": "768f7e3f46634043721a2ac21f2218b48eb92a609a460cd350cfeb072f607ea3",
+    "height": 780,
+    "width": 1180
+  },
+  "confirm": {
+    "bytes": 23804,
+    "capture": "container-confirmation.png",
+    "capture_sha256": "1d9bf293a90a40158327e77444510d1dfdb75c6c37370bacebb83c28e63639e3",
+    "file": "confirm.webp",
+    "file_sha256": "1606655a9ee6a33a14c8ae04870129967fefc026c4b1f2eb8f7c7962b7c58b87",
+    "height": 780,
+    "width": 1180
+  },
+  "containers": {
+    "bytes": 35220,
+    "capture": "demo-containers.png",
+    "capture_sha256": "fdf684b26957dcd0715e93dca3f42a777379593b3cca661a516cd407f9194030",
+    "file": "containers.webp",
+    "file_sha256": "a9a9a941faadc18190069507613d1edb936b526d166e6b6ca9fd44216c153a4b",
+    "height": 780,
+    "width": 1180
+  },
+  "devices": {
+    "bytes": 42322,
+    "capture": "demo-devices-quick.png",
+    "capture_sha256": "04ce4803a47f9c416b16f8b436b4b0727b56d292d96b313721ade8a5fd29c68a",
+    "file": "devices.webp",
+    "file_sha256": "170a55202c6dcd1f78b8dc4b1ce54c00970cb8bf2b69d4147e41575277e3b238",
+    "height": 780,
+    "width": 1180
+  },
+  "ext-card": {
+    "bytes": 36276,
+    "capture": "installed-awaiting-permissions.png",
+    "capture_sha256": "3ce04104f9cc13792905a5a1cc980b5b02f9afd15f84c49823665105d3f61786",
+    "file": "ext-card.webp",
+    "file_sha256": "b62e23331aa57476f6a35380358094bf7f7bab0e5c5b449f2b154f0808c77dad",
+    "height": 680,
+    "width": 980
+  },
+  "ext-install": {
+    "bytes": 21578,
+    "capture": "install-warning.png",
+    "capture_sha256": "6447868144db31f35a9a3d58b2e70d8fa3b8c3d26d2fc13e7b5fe7964eecdf3c",
+    "file": "ext-install.webp",
+    "file_sha256": "cbd5aab090a1eb77f8ebf89ddc215d439600e4e86471c402ccab4a08bb09b188",
+    "height": 680,
+    "width": 980
+  },
+  "ext-permissions": {
+    "bytes": 36612,
+    "capture": "permissions-expanded.png",
+    "capture_sha256": "9c121fe390e7dae43621c6adc1de02e7efe3416891348cc84fe2b91e3246f1c4",
+    "file": "ext-permissions.webp",
+    "file_sha256": "894a724560812f7046bcadd44e5abaee56420adb248bbd76d9e428925d74252c",
+    "height": 680,
+    "width": 980
+  },
+  "performance": {
+    "bytes": 58586,
+    "capture": "demo-device-selected.png",
+    "capture_sha256": "161781dc1466bb202e7771c490b45d24a92febf51fa68916051b0936a5cf8f69",
+    "file": "performance.webp",
+    "file_sha256": "86e7c8d9b8bed7d298c90f0a53b341ffeb1e46d9b50f9eadc9dca52e733876dd",
+    "height": 780,
+    "width": 1180
+  },
+  "search": {
+    "bytes": 32956,
+    "capture": "demo-search-open.png",
+    "capture_sha256": "28d1140f58076675335a73ffc1a148771527c4bb01f14d3fb2fb341f49b046e4",
+    "file": "search.webp",
+    "file_sha256": "e5c22f1ba01570c9b937a6619a2f8c7c7f631063b1982f7c4267cceb47a044d3",
+    "height": 780,
+    "width": 1180
+  }
+}

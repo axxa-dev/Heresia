@@ -1,0 +1,32 @@
+<svg class="diagram-narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" role="img" aria-labelledby="isn-title isn-desc" focusable="false">
+  <title id="isn-title">How an extension is kept apart from the application</title>
+  <desc id="isn-desc">A WebAssembly extension runs inside its own worker process with a bounded interpreter. Its messages cross a gate where Heresia checks them against the permissions you granted. Heresia then draws what was admitted in its window, or performs a host service on the extension's behalf.</desc>
+  <defs>
+    <marker id="isn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="d-arrow" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <rect class="d-box is-guest" x="6" y="6" width="348" height="150" rx="14"/>
+  <text class="d-tag" x="24" y="32">WORKER PROCESS · ITS OWN</text>
+  <rect class="d-box" x="24" y="46" width="312" height="52" rx="10"/>
+  <text class="d-text" x="40" y="68">Your extension</text>
+  <text class="d-sub" x="40" y="88">WebAssembly. receive and send only. No WASI.</text>
+  <text class="d-sub" x="24" y="124">Bounded interpreter: 8 MiB module,</text>
+  <text class="d-sub" x="24" y="142">64 MiB memory, fuel and stack limits</text>
+  <path class="d-line" d="M180 156V214" marker-end="url(#isn-arrow)"/>
+  <rect class="d-gate" x="150" y="176" width="60" height="22" rx="5"/>
+  <text class="d-gate-text" x="180" y="191" text-anchor="middle">GATE</text>
+  <text class="d-sub" x="224" y="187">grants checked</text>
+  <text class="d-sub" x="224" y="203">on every call</text>
+  <rect class="d-box is-host" x="6" y="214" width="348" height="196" rx="14"/>
+  <text class="d-tag" x="24" y="240">HERESIA · THE APPLICATION</text>
+  <rect class="d-box is-host" x="24" y="254" width="312" height="60" rx="10"/>
+  <text class="d-text" x="40" y="278">Supervisor and grants</text>
+  <text class="d-sub" x="40" y="298">your saved choices, not the manifest</text>
+  <rect class="d-box is-host" x="24" y="330" width="312" height="62" rx="10"/>
+  <text class="d-text" x="40" y="354">The window</text>
+  <text class="d-sub" x="40" y="374">draws what was admitted; loads no guest code</text>
+  <path class="d-line" d="M180 410V450" marker-end="url(#isn-arrow)"/>
+  <rect class="d-box is-service" x="6" y="450" width="348" height="104" rx="14"/>
+  <text class="d-tag" x="24" y="476">HOST SERVICES</text>
+  <text class="d-text" x="24" y="506">http · files · storage · time</text>
+  <text class="d-sub" x="24" y="530">origins, quotas and deadlines are enforced</text>
+</svg>

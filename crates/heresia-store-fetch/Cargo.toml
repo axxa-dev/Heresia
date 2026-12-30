@@ -1,0 +1,23 @@
+[package]
+name = "heresia-store-fetch"
+description = "Bounded HTTPS downloads for the extension store and application updates, kept out of the application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+url.workspace = true
+
+[target.'cfg(not(windows))'.dependencies]
+ureq = { workspace = true, features = ["rustls"] }
+
+[target.'cfg(windows)'.dependencies]
+ureq = { workspace = true, features = ["native-tls"] }
+
+[build-dependencies]
+winresource.workspace = true
+
+[lints]
+workspace = true

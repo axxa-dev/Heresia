@@ -1,0 +1,75 @@
+# Shared by Peersus, Heresia, Athena, Minerva and Attyx: the same text in each, down to the last section.
+# A rule belongs here only if it can hide no source in any of them; what one project needs goes at its end.
+
+# Build output. `target` has no slash after it because it may be a link to a shared build volume.
+target
+/dist/
+/result
+/result-*
+/benchmark-results/
+/.flatpak-builder/
+node_modules/
+.wrangler/
+.direnv/
+__pycache__/
+*.py[cod]
+*.profraw
+*.profdata
+*.rs.bk
+
+# Packages made for a release
+/*.tar.gz
+/*.tar.gz.sha256
+*.apk
+*.aab
+*.idsig
+
+# Android. Native libraries are staged under target/android/, never in the sources.
+.gradle/
+.kotlin/
+local.properties
+/android/build/
+/android/*/build/
+/android/app/src/*/jniLibs/
+
+# The website's local previews
+/site/dist/
+/site/.review/
+
+# Secrets and signing
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.pfx
+keystore.properties
+google-services.json
+service-account*.json
+
+# Local to one machine or one person. Raw captures can show people's names, pictures and devices.
+/.backup/
+/.shots/
+/shots/
+/vms/
+/WATCHDOG.yml
+*.serial
+.cargo-ok
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Published from their own branches (`extension`, `languages`); the application branch never tracks them. Only the
+# English template stays.
+/plugins/
+/languages/*
+!/languages/messages.pot
+
+# Private notes and copies of other projects kept for comparison; never published.
+/docs/user/
+/reference/

@@ -1,0 +1,57 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- The catalog of extensions and what an extension the person installed asks for. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- A task manager says which application a process belongs to: its name and its picture. -->
+  <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+  <!-- What runs in the person's private space, while it is open, is named like everything else. -->
+  <uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES" />
+  <!-- The graphs on the home screen, only for who puts them there. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <queries>
+    <provider android:authorities="ro.athena.api" />
+  </queries>
+  <application
+      android:label="@string/name"
+      android:icon="@mipmap/application"
+      android:theme="@style/Window"
+      android:allowBackup="false"
+      android:enableOnBackInvokedCallback="true"
+      android:extractNativeLibs="true"
+      android:hasCode="true">
+    <activity
+        android:name=".HeresiaActivity"
+        android:icon="@mipmap/launcher"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:configChanges="colorMode|density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode">
+      <meta-data android:name="android.app.lib_name" android:value="heresia_android" />
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <receiver android:name=".GraphWidget" android:exported="true" android:label="@string/name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/graphs" />
+    </receiver>
+    <service android:name=".GraphService" android:exported="false" android:foregroundServiceType="specialUse">
+      <property
+          android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          android:value="Draws the live processor and memory graphs of the home-screen widget the person added." />
+    </service>
+    <!-- Where Shizuku gives its service to the application. Only the shell may call it. -->
+    <provider
+        android:name="rikka.shizuku.ShizukuProvider"
+        android:authorities="${applicationId}.shizuku"
+        android:exported="true"
+        android:multiprocess="false"
+        android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+  </application>
+</manifest>

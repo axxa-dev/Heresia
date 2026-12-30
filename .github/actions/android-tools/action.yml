@@ -1,0 +1,26 @@
+name: Android build tools
+description: The declared Rust toolchain, the Linux libraries and the Android SDK, NDK and cargo-ndk a release job builds with.
+runs:
+  using: composite
+  steps:
+    - name: Install declared toolchain
+      shell: bash
+      run: |
+        version=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
+        rustup toolchain install "$version" --profile minimal
+        rustup default "$version"
+    - shell: bash
+      run: sh scripts/install-linux-deps.sh
+    - name: Android prerequisites
+      shell: bash
+      run: |
+        # A composite step runs with pipefail, and `yes` always ends by a closed pipe.
+        { yes || true; } 2> /dev/null | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.2.12479018' > /dev/null
+        rustup target add aarch64-linux-android x86_64-linux-android wasm32-unknown-unknown
+        sh scripts/install-ci-tools.sh cargo-ndk
+        echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+        echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+        echo "ANDROID_NDK=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+        test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+        echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar" >> "$GITHUB_ENV"
+        echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"

@@ -1,0 +1,1 @@
+Find and manage installed apps, see running processes and track CPU and memory.

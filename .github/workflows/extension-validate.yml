@@ -1,0 +1,95 @@
+name: Validate extension submission
+on:
+  pull_request:
+    branches: [extensions]
+permissions:
+  contents: read
+jobs:
+  package:
+    outputs:
+      plugin: ${{ steps.extension.outputs.id }}
+      sdk: ${{ steps.sdk.outputs.commit }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - id: sdk
+        run: printf 'commit=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          path: submitted
+          persist-credentials: false
+      - name: Find exactly the submitted extension
+        id: extension
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, subprocess
+          changed = subprocess.check_output(['git', '-C', 'submitted', 'diff', '--name-only', '--no-renames', '-z', 'HEAD^1', 'HEAD'])
+          paths = [part.decode('utf-8').split('/') for part in changed.split(b'\0') if part]
+          if not paths or any(len(path) < 3 or path[0] != 'extension' for path in paths):
+              raise SystemExit('A submission may only change one extension source directory')
+          ids = {path[1] for path in paths}
+          if len(ids) != 1:
+              raise SystemExit('Only one extension may be submitted')
+          (plugin,) = ids
+          if not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,95}', plugin) or plugin.lower() == 'heresia':
+              raise SystemExit('Invalid extension ID')
+          if not re.fullmatch(rf'submission/{re.escape(plugin)}-\d{{4}}-?\d{{2}}-?\d{{2}}', os.environ['HEAD_BRANCH']):
+              raise SystemExit('Use submission/<id>-<date>')
+          print(f'id={plugin}')
+          PY
+      - name: Install the pinned guest test runner
+        run: sh scripts/install-ci-tools.sh cargo-nextest
+      - name: Build the untrusted standalone WASM package without signing credentials
+        env:
+          PLUGIN: ${{ steps.extension.outputs.id }}
+          RUSTUP_AUTO_INSTALL: '1'
+        run: |
+          set -euo pipefail
+          git -C submitted archive HEAD -- "extension/$PLUGIN" | tar -xf -
+          python3 scripts/package-plugin.py "extension/$PLUGIN" --check --out "$RUNNER_TEMP/package"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension-validation
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 7
+
+  validate:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.package.outputs.sdk }}
+          persist-credentials: false
+      - run: sh scripts/install-linux-deps.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: extension-validation
+          path: ${{ runner.temp }}/package
+      - name: Validate package admission on a fresh runner without running guest code
+        env:
+          PLUGIN: ${{ needs.package.outputs.plugin }}
+          SDK: ${{ needs.package.outputs.sdk }}
+          RUSTUP_AUTO_INSTALL: '1'
+        run: |
+          set -euo pipefail
+          [[ $PLUGIN =~ ^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,95}$ && ${PLUGIN,,} != heresia ]]
+          [[ $SDK =~ ^[0-9a-f]{40}$ && $(git rev-parse HEAD) = "$SDK" ]]
+          cargo run --locked -p heresia-app --bin heresia -- plugin-install "$RUNNER_TEMP/package/$PLUGIN" > "$RUNNER_TEMP/review.json"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os, pathlib
+          review = json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / 'review.json').read_text())
+          if review['id'] != os.environ['PLUGIN'] or review['verified_store']:
+              raise SystemExit('The package does not match the submission')
+          print('Reviewed package digest:', review['accept'])
+          PY

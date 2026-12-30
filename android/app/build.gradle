@@ -1,0 +1,49 @@
+// What is written in Rust and the engine's activity are put into `target/android` by `cargo xtask android`, which calls this.
+plugins { id 'com.android.application' }
+def staged = rootProject.file('../target/android')
+android {
+    namespace = 'ro.heresia'
+    compileSdk = 36
+    enableKotlin = false
+    defaultConfig {
+        applicationId = 'ro.heresia'
+        minSdk = 30
+        targetSdk = 36
+        versionCode = Math.max(1, (providers.environmentVariable('HERESIA_BUILD_NUMBER').orNull ?: '1').toInteger())
+        versionName = providers.environmentVariable('HERESIA_VERSION').orNull ?: '0'
+    }
+    buildFeatures { aidl = true }
+    sourceSets {
+        main.java.srcDir(new File(staged, 'java'))
+        main.jniLibs.srcDirs = [new File(staged, 'jniLibs')]
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // The same, for the phones of whoever builds it: signed with the key that Android's tools make on every computer.
+        local {
+            initWith release
+            signingConfig = signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+        // The same again, to be tried in a work profile. A package is one for all profiles of a phone: under the same name
+        // it would take the place of the application that the owner of the phone uses.
+        trial {
+            initWith local
+            applicationIdSuffix = '.trial'
+            debuggable = true
+        }
+    }
+    ndkVersion = '27.2.12479018'
+    // The programs beside the window: Android starts one only from the folder where it unpacks libraries itself.
+    packaging { jniLibs { useLegacyPackaging = true } }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+}
+dependencies {
+    // Where Athena is not: the service of Shizuku (Apache-2.0).
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

@@ -1,0 +1,7 @@
+<resources>
+  <style name="Window" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowBackground">@color/page</item>
+    <item name="android:windowSplashScreenBackground">@color/page</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/sign</item>
+  </style>
+</resources>

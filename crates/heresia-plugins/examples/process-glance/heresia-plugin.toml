@@ -1,0 +1,16 @@
+# Example package. Build `cargo build -p heresia-plugins --bin heresia-plugin-example`,
+# copy this folder to <config>/Heresia/plugins/process-glance/ and put the binary next to
+# this file as `heresia-plugin-example` (`.exe` on Windows; adjust the command).
+api_version = 2
+id = "process-glance"
+name = "Process glance"
+version = "0.1.0"
+description = "Example: a side panel with a live process count, a small window attached to Heresia's, a status segment, and an action that replaces the host's Devices panel."
+capabilities = ["side-panel", "attached-window", "status", "process-data", "app-control"]
+
+[[actions]]
+id = "toggle-devices"
+label = "Replace or restore the Devices panel"
+
+[service]
+command = ["./heresia-plugin-example"]

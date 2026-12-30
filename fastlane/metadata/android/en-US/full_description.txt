@@ -1,0 +1,26 @@
+Heresia is a process and app manager. Search the apps installed on your phone, including those that are not running. See which app a process belongs to and how much memory and processor time it uses.
+
+WHAT WORKS WITHOUT SHIZUKU OR ATHENA
+You can browse the apps Android makes visible to Heresia. In the running list, Heresia can see only itself. To see other running apps, install and start Shizuku or Athena and allow Heresia to use it. You can take that permission back. Root is not required.
+
+INSTALLED APPS
+Search by name or package, including apps without a launcher icon. Look up an app's size, data, cache, version and source where Android makes them available. Some measurements need Shizuku or Athena.
+
+With Shizuku or Athena, you can uninstall an app you installed or disable an app, and clear the caches of all apps at once. Heresia asks before each of these, and names the exact app it is about.
+
+With the same access, Save APK copies the app to Downloads/Heresia as an .apk file, or an .apks archive if the app comes in several pieces. Saving starts when you tap it, without a second prompt. Heresia does not install APKs.
+
+RUNNING APPS
+See names and icons where Android can identify the apps. Open an app's row to see its processes. Search by name and sort by processor or memory use. Stopping an app asks for confirmation.
+
+PERFORMANCE
+Live graphs of the processor, memory and the other devices your phone lets it read. What could not be read is shown as not measured, never as zero.
+
+HOME SCREEN WIDGET
+Add the widget for live processor and memory graphs. Measurements pause when the screen is off. Remove the last widget to stop the service.
+
+NO ACCOUNT, NO TRACKING
+No sign-up, ads or analytics. Heresia does not upload your list of apps or processes. English is built in. Other translations can be fetched automatically from GitHub.
+
+EXTENSIONS
+No extension is required. In builds with the extension store enabled, the catalogue comes from GitHub. Extensions you install can send data to their declared destinations only if you grant network access.
