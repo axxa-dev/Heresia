@@ -19,10 +19,13 @@ on:
         type: boolean
         default: false
       google_play:
-        description: Google Play internal testing (choose your app signing key in Play Console first; draft until the first release is sent by hand, internal to send to testers)
-        type: choice
-        options: [none, draft, internal]
-        default: none
+        description: Google Play, internal and closed testing (a track that already holds this build is left alone)
+        type: boolean
+        default: true
+      google_play_open:
+        description: Google Play, open testing (beta) as well, which anybody may join; needs the box above
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -58,7 +61,6 @@ jobs:
         run: |
           set -euo pipefail
           case "$BUILD" in ''|*[!0-9]*|0*) echo "::error::build must be a whole number of at least 1"; exit 1 ;; esac
-          case "$TO_GOOGLE_PLAY" in none|draft|internal) ;; *) echo "::error::unknown Google Play destination"; exit 1 ;; esac
           # Only runs of the release build itself, dispatched on main: a pull request can make neither.
           found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&event=workflow_dispatch&per_page=100" \
             --jq '.workflow_runs[] | select(.display_title == "Release build " + env.CHANNEL + "." + env.BUILD)
@@ -101,7 +103,7 @@ jobs:
               echo "github=yes" >> "$GITHUB_OUTPUT"
             fi
           fi
-          if [ "$TO_GOOGLE_PLAY" != none ] && [ -z "$play" ]; then
+          if [ "$TO_GOOGLE_PLAY" = true ] && [ -z "$play" ]; then
             refuse "This build has no Google Play bundle. Select Google Play bundle in Release build."
           fi
           exit "$refused"
@@ -178,8 +180,8 @@ jobs:
           echo "Published $GITHUB_SERVER_URL/$GH_REPO/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
 
   google_play:
-    if: ${{ !cancelled() && inputs.google_play != 'none' && needs.build.outputs.play != '' }}
-    name: Google Play internal testing (${{ inputs.google_play }})
+    if: ${{ !cancelled() && inputs.google_play && needs.build.outputs.play != '' }}
+    name: Google Play
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -203,8 +205,18 @@ jobs:
       - name: Upload to Google Play
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          PLAY_RELEASE_STATUS: ${{ inputs.google_play == 'internal' && 'completed' || 'draft' }}
+          PLAY_RELEASE_STATUS: completed
           TAG: ${{ needs.build.outputs.tag }}
         run: |
           set -euo pipefail
-          python3 scripts/play-upload.py "play/heresia-${TAG#v}-play.aab" "${TAG#v}" internal | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/play-upload.py "play/heresia-${TAG#v}-play.aab" "${TAG#v}" internal alpha | tee -a "$GITHUB_STEP_SUMMARY"
+      # Apart from the tracks above: Google may refuse open testing, and they stay.
+      - name: Open testing
+        if: inputs.google_play_open
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_RELEASE_STATUS: completed
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          python3 scripts/play-upload.py "play/heresia-${TAG#v}-play.aab" "${TAG#v}" beta | tee -a "$GITHUB_STEP_SUMMARY"
