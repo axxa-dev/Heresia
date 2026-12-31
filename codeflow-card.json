@@ -1,0 +1,2147 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "at": "2026-12-13T20:44:39.142Z",
+      "sha": "d1123f2eac64ea595d9f5ab0cb30e85caf990325",
+      "pr": null,
+      "actor": null,
+      "files": 345,
+      "functions": 4061,
+      "loc": 121045,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 80,
+          "lines": 96377
+        },
+        {
+          "ext": "py",
+          "pct": 7,
+          "lines": 8132
+        },
+        {
+          "ext": "html",
+          "pct": 5,
+          "lines": 6244
+        },
+        {
+          "ext": "js",
+          "pct": 3,
+          "lines": 3299
+        },
+        {
+          "ext": "json",
+          "pct": 3,
+          "lines": 3198
+        }
+      ],
+      "dead": 37,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 70,
+      "avgCoupling": 12.5,
+      "securityIssues": 2,
+      "patterns": 8,
+      "duplicates": 14,
+      "layerViolations": 568,
+      "connections": 4308,
+      "avgFnLines": 15.3,
+      "longestFn": 16,
+      "testFiles": 15,
+      "testRatio": 4.3,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 224
+        },
+        {
+          "name": "scripts",
+          "count": 40
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": "docs",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "C",
+      "score": 71,
+      "topBlast": {
+        "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+        "direct": 170,
+        "transitive": 256,
+        "total": 426
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+          "direct": 170,
+          "transitive": 256,
+          "total": 426
+        },
+        {
+          "path": "assets/concept/task-manager.html",
+          "direct": 168,
+          "transitive": 256,
+          "total": 424
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 142,
+          "transitive": 256,
+          "total": 398
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T20:59:17.742Z",
+      "sha": "941a41e357b20fac6c7a8dc77b5a2e1dc5cb2a15",
+      "pr": null,
+      "actor": null,
+      "files": 345,
+      "functions": 4061,
+      "loc": 121045,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 80,
+          "lines": 96377
+        },
+        {
+          "ext": "py",
+          "pct": 7,
+          "lines": 8132
+        },
+        {
+          "ext": "html",
+          "pct": 5,
+          "lines": 6244
+        },
+        {
+          "ext": "js",
+          "pct": 3,
+          "lines": 3299
+        },
+        {
+          "ext": "json",
+          "pct": 3,
+          "lines": 3198
+        }
+      ],
+      "dead": 37,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 70,
+      "avgCoupling": 12.5,
+      "securityIssues": 2,
+      "patterns": 8,
+      "duplicates": 14,
+      "layerViolations": 568,
+      "connections": 4308,
+      "avgFnLines": 15.3,
+      "longestFn": 16,
+      "testFiles": 15,
+      "testRatio": 4.3,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 224
+        },
+        {
+          "name": "scripts",
+          "count": 40
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": "docs",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "C",
+      "score": 71,
+      "topBlast": {
+        "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+        "direct": 170,
+        "transitive": 256,
+        "total": 426
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+          "direct": 170,
+          "transitive": 256,
+          "total": 426
+        },
+        {
+          "path": "assets/concept/task-manager.html",
+          "direct": 168,
+          "transitive": 256,
+          "total": 424
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 142,
+          "transitive": 256,
+          "total": 398
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T10:29:02.371Z",
+      "sha": "caa7d033e5a0faa21b39b5ae34aed9d2dcfe805f",
+      "pr": null,
+      "actor": null,
+      "files": 353,
+      "functions": 4352,
+      "loc": 123973,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 80,
+          "lines": 98950
+        },
+        {
+          "ext": "py",
+          "pct": 7,
+          "lines": 8514
+        },
+        {
+          "ext": "html",
+          "pct": 5,
+          "lines": 6244
+        },
+        {
+          "ext": "js",
+          "pct": 3,
+          "lines": 3299
+        },
+        {
+          "ext": "json",
+          "pct": 3,
+          "lines": 3201
+        }
+      ],
+      "dead": 38,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 85,
+      "avgCoupling": 13.1,
+      "securityIssues": 4,
+      "patterns": 8,
+      "duplicates": 20,
+      "layerViolations": 431,
+      "connections": 4614,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 30,
+      "testRatio": 8.5,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 229
+        },
+        {
+          "name": "scripts",
+          "count": 43
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": "docs",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+        "direct": 170,
+        "transitive": 263,
+        "total": 433
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+          "direct": 170,
+          "transitive": 263,
+          "total": 433
+        },
+        {
+          "path": "assets/concept/task-manager.html",
+          "direct": 167,
+          "transitive": 263,
+          "total": 430
+        },
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 166,
+          "transitive": 263,
+          "total": 429
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T10:46:15.204Z",
+      "sha": "64dc0b4464951765e9772bf2a0a3d5cb6ace465e",
+      "pr": null,
+      "actor": null,
+      "files": 353,
+      "functions": 4352,
+      "loc": 123973,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 80,
+          "lines": 98950
+        },
+        {
+          "ext": "py",
+          "pct": 7,
+          "lines": 8514
+        },
+        {
+          "ext": "html",
+          "pct": 5,
+          "lines": 6244
+        },
+        {
+          "ext": "js",
+          "pct": 3,
+          "lines": 3299
+        },
+        {
+          "ext": "json",
+          "pct": 3,
+          "lines": 3201
+        }
+      ],
+      "dead": 38,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 85,
+      "avgCoupling": 13.1,
+      "securityIssues": 4,
+      "patterns": 8,
+      "duplicates": 20,
+      "layerViolations": 431,
+      "connections": 4614,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 30,
+      "testRatio": 8.5,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 229
+        },
+        {
+          "name": "scripts",
+          "count": 43
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": "docs",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+        "direct": 170,
+        "transitive": 263,
+        "total": 433
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-plugins/src/host/hash_cache.rs",
+          "direct": 170,
+          "transitive": 263,
+          "total": 433
+        },
+        {
+          "path": "assets/concept/task-manager.html",
+          "direct": 167,
+          "transitive": 263,
+          "total": 430
+        },
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 166,
+          "transitive": 263,
+          "total": 429
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T14:32:38.418Z",
+      "sha": "d0a68a5a501535a90c72768377c9f0ac4f36a7ea",
+      "pr": null,
+      "actor": null,
+      "files": 394,
+      "functions": 5287,
+      "loc": 148264,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 122094
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9216
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6245
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3542
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3236
+        }
+      ],
+      "dead": 46,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 104,
+      "avgCoupling": 14.3,
+      "securityIssues": 5,
+      "patterns": 8,
+      "duplicates": 30,
+      "layerViolations": 448,
+      "connections": 5644,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 33,
+      "testRatio": 8.4,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 264
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "docs",
+          "count": 14
+        },
+        {
+          "name": "root",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 197,
+        "transitive": 304,
+        "total": 501
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 197,
+          "transitive": 304,
+          "total": 501
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 182,
+          "transitive": 304,
+          "total": 486
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 182,
+          "transitive": 304,
+          "total": 486
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T14:55:24.979Z",
+      "sha": "abf56f79c995f5385b653ec656b625c888f277d8",
+      "pr": null,
+      "actor": null,
+      "files": 394,
+      "functions": 5287,
+      "loc": 148270,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 122096
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9216
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6245
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3542
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3236
+        }
+      ],
+      "dead": 46,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 104,
+      "avgCoupling": 14.3,
+      "securityIssues": 5,
+      "patterns": 8,
+      "duplicates": 30,
+      "layerViolations": 448,
+      "connections": 5644,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 33,
+      "testRatio": 8.4,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 264
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "docs",
+          "count": 14
+        },
+        {
+          "name": "root",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 197,
+        "transitive": 304,
+        "total": 501
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 197,
+          "transitive": 304,
+          "total": 501
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 182,
+          "transitive": 304,
+          "total": 486
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 182,
+          "transitive": 304,
+          "total": 486
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T15:37:06.214Z",
+      "sha": "aa329486c07974f4af6ca1934dd558b4be612c8d",
+      "pr": null,
+      "actor": null,
+      "files": 394,
+      "functions": 5288,
+      "loc": 148285,
+      "languages": 17,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 122111
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9216
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6245
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3542
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3236
+        }
+      ],
+      "dead": 46,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 104,
+      "avgCoupling": 14.3,
+      "securityIssues": 5,
+      "patterns": 8,
+      "duplicates": 30,
+      "layerViolations": 448,
+      "connections": 5644,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 33,
+      "testRatio": 8.4,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 264
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 31
+        },
+        {
+          "name": "docs",
+          "count": 14
+        },
+        {
+          "name": "root",
+          "count": 13
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 197,
+        "transitive": 304,
+        "total": 501
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 197,
+          "transitive": 304,
+          "total": 501
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 182,
+          "transitive": 304,
+          "total": 486
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 182,
+          "transitive": 304,
+          "total": 486
+        }
+      ]
+    },
+    {
+      "at": "2026-12-28T14:44:39.171Z",
+      "sha": "85281472b66b65d5279b395da3cdf686478c6d8d",
+      "pr": null,
+      "actor": null,
+      "files": 435,
+      "functions": 5594,
+      "loc": 154904,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 127615
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9099
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6216
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3613
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3322
+        }
+      ],
+      "dead": 49,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 113,
+      "avgCoupling": 13.9,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 27,
+      "layerViolations": 470,
+      "connections": 6056,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 35,
+      "testRatio": 8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 286
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 16
+        },
+        {
+          "name": "root",
+          "count": 14
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 201,
+        "transitive": 331,
+        "total": 532
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 201,
+          "transitive": 331,
+          "total": 532
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 196,
+          "transitive": 331,
+          "total": 527
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 190,
+          "transitive": 331,
+          "total": 521
+        }
+      ]
+    },
+    {
+      "at": "2026-12-28T15:04:09.308Z",
+      "sha": "f5e9b43a625b5069f63d13ed07ec631ce1bd05f7",
+      "pr": null,
+      "actor": null,
+      "files": 435,
+      "functions": 5594,
+      "loc": 154905,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 127616
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9099
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6216
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3613
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3322
+        }
+      ],
+      "dead": 49,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 113,
+      "avgCoupling": 13.9,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 27,
+      "layerViolations": 470,
+      "connections": 6056,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 35,
+      "testRatio": 8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 286
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 16
+        },
+        {
+          "name": "root",
+          "count": 14
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 201,
+        "transitive": 331,
+        "total": 532
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 201,
+          "transitive": 331,
+          "total": 532
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 196,
+          "transitive": 331,
+          "total": 527
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 190,
+          "transitive": 331,
+          "total": 521
+        }
+      ]
+    },
+    {
+      "at": "2026-12-28T15:37:36.877Z",
+      "sha": "6a73c384fd3b41702e2d0b7041f5f4c40eda5f80",
+      "pr": null,
+      "actor": null,
+      "files": 435,
+      "functions": 5594,
+      "loc": 154913,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 127624
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9099
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6216
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3613
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3322
+        }
+      ],
+      "dead": 49,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 113,
+      "avgCoupling": 13.9,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 27,
+      "layerViolations": 470,
+      "connections": 6056,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 35,
+      "testRatio": 8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 286
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 16
+        },
+        {
+          "name": "root",
+          "count": 14
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 201,
+        "transitive": 331,
+        "total": 532
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 201,
+          "transitive": 331,
+          "total": 532
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 196,
+          "transitive": 331,
+          "total": 527
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 190,
+          "transitive": 331,
+          "total": 521
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T04:26:42.710Z",
+      "sha": "87dba301a3b2e85934cea9ed80cec85a43e6fe95",
+      "pr": null,
+      "actor": null,
+      "files": 448,
+      "functions": 5710,
+      "loc": 158297,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 82,
+          "lines": 130432
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9049
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6216
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3344
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 119,
+      "avgCoupling": 13.8,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 28,
+      "layerViolations": 491,
+      "connections": 6195,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 36,
+      "testRatio": 8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 293
+        },
+        {
+          "name": "scripts",
+          "count": 46
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 23
+        },
+        {
+          "name": "root",
+          "count": 14
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 205,
+        "transitive": 340,
+        "total": 545
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 205,
+          "transitive": 340,
+          "total": 545
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 204,
+          "transitive": 340,
+          "total": 544
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 195,
+          "transitive": 340,
+          "total": 535
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T15:05:23.044Z",
+      "sha": "34798bd13d519f0bfad8a0473e664ac3b12ffc5d",
+      "pr": null,
+      "actor": null,
+      "files": 467,
+      "functions": 5891,
+      "loc": 162876,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 134394
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9224
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3346
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 122,
+      "avgCoupling": 13.7,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 29,
+      "layerViolations": 508,
+      "connections": 6408,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.9,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 305
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 25
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 216,
+        "transitive": 353,
+        "total": 569
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 216,
+          "transitive": 353,
+          "total": 569
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 212,
+          "transitive": 353,
+          "total": 565
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 204,
+          "transitive": 353,
+          "total": 557
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T15:11:34.467Z",
+      "sha": "04767d49126209649278c8ad3184b1fdee3fc2ba",
+      "pr": null,
+      "actor": null,
+      "files": 467,
+      "functions": 5891,
+      "loc": 162878,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 134396
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9224
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3346
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 122,
+      "avgCoupling": 13.7,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 29,
+      "layerViolations": 508,
+      "connections": 6408,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.9,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 305
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 25
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 216,
+        "transitive": 353,
+        "total": 569
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 216,
+          "transitive": 353,
+          "total": 569
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 212,
+          "transitive": 353,
+          "total": 565
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 204,
+          "transitive": 353,
+          "total": 557
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T21:13:51.072Z",
+      "sha": "26aa600eef307d1f4528e305f4038b257f64d12d",
+      "pr": null,
+      "actor": null,
+      "files": 476,
+      "functions": 6059,
+      "loc": 167928,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139056
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3365
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 126,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 520,
+      "connections": 6894,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 312
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 226,
+        "transitive": 360,
+        "total": 586
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 226,
+          "transitive": 360,
+          "total": 586
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 214,
+          "transitive": 360,
+          "total": 574
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 209,
+          "transitive": 360,
+          "total": 569
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T23:00:06.759Z",
+      "sha": "3f1cf4e77cfcac7ba5b92a0c0b57f3b62a31afa1",
+      "pr": null,
+      "actor": null,
+      "files": 476,
+      "functions": 6060,
+      "loc": 167978,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139105
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3366
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 126,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 520,
+      "connections": 6895,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 312
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 226,
+        "transitive": 360,
+        "total": 586
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 226,
+          "transitive": 360,
+          "total": 586
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 214,
+          "transitive": 360,
+          "total": 574
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 209,
+          "transitive": 360,
+          "total": 569
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T00:47:24.547Z",
+      "sha": "5ccc9e24937a73507b28fc3b4a80e7c7c4fa7d47",
+      "pr": null,
+      "actor": null,
+      "files": 477,
+      "functions": 6086,
+      "loc": 168482,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139604
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3367
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 127,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 521,
+      "connections": 6908,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 313
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 227,
+        "transitive": 361,
+        "total": 588
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 227,
+          "transitive": 361,
+          "total": 588
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 216,
+          "transitive": 361,
+          "total": 577
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 210,
+          "transitive": 361,
+          "total": 571
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T01:13:32.671Z",
+      "sha": "7c07b3320130ca76df636f60098717e8dc694d93",
+      "pr": null,
+      "actor": null,
+      "files": 477,
+      "functions": 6087,
+      "loc": 168500,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139621
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3368
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 127,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 521,
+      "connections": 6908,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 313
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 227,
+        "transitive": 361,
+        "total": 588
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 227,
+          "transitive": 361,
+          "total": 588
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 216,
+          "transitive": 361,
+          "total": 577
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 210,
+          "transitive": 361,
+          "total": 571
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T01:31:34.331Z",
+      "sha": "4f5f09bce8577b6b3ad361f42066c780771719aa",
+      "pr": null,
+      "actor": null,
+      "files": 477,
+      "functions": 6095,
+      "loc": 168707,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139827
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3369
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 127,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 521,
+      "connections": 6913,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 313
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 227,
+        "transitive": 361,
+        "total": 588
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 227,
+          "transitive": 361,
+          "total": 588
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 216,
+          "transitive": 361,
+          "total": 577
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 211,
+          "transitive": 361,
+          "total": 572
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T13:44:45.657Z",
+      "sha": "c207f2637da92ead6bfc9e9134a7517e240d9a04",
+      "pr": null,
+      "actor": null,
+      "files": 477,
+      "functions": 6095,
+      "loc": 168707,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139827
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3369
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 127,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 521,
+      "connections": 6913,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 313
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 227,
+        "transitive": 361,
+        "total": 588
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 227,
+          "transitive": 361,
+          "total": 588
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 216,
+          "transitive": 361,
+          "total": 577
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 211,
+          "transitive": 361,
+          "total": 572
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31T01:39:03.097Z",
+      "sha": "b45f04105d6cab11ea2a9ce1eecd62e2ecfefbfc",
+      "pr": null,
+      "actor": null,
+      "files": 477,
+      "functions": 6095,
+      "loc": 168708,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139827
+        },
+        {
+          "ext": "py",
+          "pct": 5,
+          "lines": 9236
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3370
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 127,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 521,
+      "connections": 6913,
+      "avgFnLines": 15.5,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.8,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 313
+        },
+        {
+          "name": "scripts",
+          "count": 47
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 227,
+        "transitive": 361,
+        "total": 588
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 227,
+          "transitive": 361,
+          "total": 588
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 216,
+          "transitive": 361,
+          "total": 577
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 211,
+          "transitive": 361,
+          "total": 572
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31T02:09:10.935Z",
+      "sha": "4a2314ad42a8d331c7b479da661bbe2a8768774d",
+      "pr": null,
+      "actor": null,
+      "files": 479,
+      "functions": 6113,
+      "loc": 168945,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "rs",
+          "pct": 83,
+          "lines": 139827
+        },
+        {
+          "ext": "py",
+          "pct": 6,
+          "lines": 9471
+        },
+        {
+          "ext": "html",
+          "pct": 4,
+          "lines": 6227
+        },
+        {
+          "ext": "js",
+          "pct": 2,
+          "lines": 3712
+        },
+        {
+          "ext": "json",
+          "pct": 2,
+          "lines": 3371
+        }
+      ],
+      "dead": 52,
+      "deadPct": 0.9,
+      "circular": 0,
+      "godObjects": 127,
+      "avgCoupling": 14.5,
+      "securityIssues": 7,
+      "patterns": 8,
+      "duplicates": 32,
+      "layerViolations": 522,
+      "connections": 6938,
+      "avgFnLines": 15.4,
+      "longestFn": 16,
+      "testFiles": 37,
+      "testRatio": 7.7,
+      "topFolders": [
+        {
+          "name": "crates",
+          "count": 313
+        },
+        {
+          "name": "scripts",
+          "count": 49
+        },
+        {
+          "name": "site",
+          "count": 32
+        },
+        {
+          "name": "android",
+          "count": 27
+        },
+        {
+          "name": "docs",
+          "count": 15
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 61,
+      "topBlast": {
+        "path": "crates/heresia-ui/src/window/menu.rs",
+        "direct": 228,
+        "transitive": 363,
+        "total": 591
+      },
+      "fragility": [
+        {
+          "path": "crates/heresia-ui/src/window/menu.rs",
+          "direct": 228,
+          "transitive": 363,
+          "total": 591
+        },
+        {
+          "path": "scripts/quality-gates.py",
+          "direct": 216,
+          "transitive": 363,
+          "total": 579
+        },
+        {
+          "path": "crates/heresia-store-fetch/src/lib.rs",
+          "direct": 213,
+          "transitive": 363,
+          "total": 576
+        }
+      ]
+    }
+  ]
+}
