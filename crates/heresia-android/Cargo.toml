@@ -1,0 +1,22 @@
+[package]
+name = "heresia-android"
+description = "Heresia as an application of Android: the window and its owner in one process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+heresia-app.workspace = true
+heresia-core.workspace = true
+heresia-ui.workspace = true
+jni = "0.22.5"
+tracing.workspace = true
+xen.workspace = true
+
+[lints]
+workspace = true

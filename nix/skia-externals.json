@@ -1,0 +1,102 @@
+{
+  "source": {
+    "rev": "0746a1afaf750159e1a6aef29992980f4e293585",
+    "archive": "https://codeload.github.com/rust-skia/skia/tar.gz/0746a1afaf750159e1a6aef29992980f4e293585",
+    "stripComponents": 1,
+    "hash": "sha256-ahqSduR4sCkcEmoo++PpxfcH0SZH4o6k/n8ZZmB1aA0="
+  },
+  "depsSha256": "b36e799b37ac611097d07446f8a45e461d9c16acae2439b1ca9db920abdc2e5c",
+  "externals": {
+    "third_party/externals/brotli": {
+      "url": "https://skia.googlesource.com/external/github.com/google/brotli.git",
+      "rev": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+      "archive": "https://skia.googlesource.com/external/github.com/google/brotli/+archive/cfa184a997ac19454d5a3ae97f6d600aac2445a6.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-ALailAPdnWTEenaA/L8An5gCoyGuWJ7H45BQb6IxtxA="
+    },
+    "third_party/externals/d3d12allocator": {
+      "url": "https://skia.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator.git",
+      "rev": "169895d529dfce00390a20e69c2f516066fe7a3b",
+      "archive": "https://skia.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator/+archive/169895d529dfce00390a20e69c2f516066fe7a3b.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-5DbR/3Lb0eMBpHNf7MtZOb1C0QrNlx/ZvPVbCxxF9eQ="
+    },
+    "third_party/externals/expat": {
+      "url": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git",
+      "rev": "a76b1174c1ea52abb639a4c69d52b630a8a106a2",
+      "archive": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat/+archive/a76b1174c1ea52abb639a4c69d52b630a8a106a2.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-SUOVmpMTFyM6APSGF3TaVMveJvkCPK5Kml9PGPoiKrc="
+    },
+    "third_party/externals/freetype": {
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
+      "rev": "891f904e2e7b4289f615598cd4b69832f87d2f3a",
+      "archive": "https://chromium.googlesource.com/chromium/src/third_party/freetype2/+archive/891f904e2e7b4289f615598cd4b69832f87d2f3a.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-DOFkN/P0RARCU0kxB8J2X7UOnogrlBl5asuATzWBc4w="
+    },
+    "third_party/externals/harfbuzz": {
+      "url": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git",
+      "rev": "f5efbbef3841bdcdc6427bde7c2971f62ac8c8f1",
+      "archive": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz/+archive/f5efbbef3841bdcdc6427bde7c2971f62ac8c8f1.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-wUQCb2VoZ/bD/as7SBg39XCgbMzhpBFcuNy/gZmq5V0="
+    },
+    "third_party/externals/icu": {
+      "url": "https://chromium.googlesource.com/chromium/deps/icu.git",
+      "rev": "2a51536dfb3b448bdf3dae70c782ea2879c90904",
+      "archive": "https://chromium.googlesource.com/chromium/deps/icu/+archive/2a51536dfb3b448bdf3dae70c782ea2879c90904.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-jMH5pspG5VdIjZDBtE4cVgsta4vWKIdzS3O0iTnPTyU="
+    },
+    "third_party/externals/libjpeg-turbo": {
+      "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git",
+      "rev": "640f254ad0fa03f6b1f29f89b7dd9366f2f6e533",
+      "archive": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo/+archive/640f254ad0fa03f6b1f29f89b7dd9366f2f6e533.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-wor4RTF3/5BFL9EWcGEofY+M4HN2+/KJUaOY+u86K5Q="
+    },
+    "third_party/externals/libpng": {
+      "url": "https://skia.googlesource.com/third_party/libpng.git",
+      "rev": "3061454d980de7d53608f594194cfac722721d2a",
+      "archive": "https://skia.googlesource.com/third_party/libpng/+archive/3061454d980de7d53608f594194cfac722721d2a.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-JSdzPsfRBjnk8DB/fkOCkaiUJ9/neQ2myIK5xnQuSsM="
+    },
+    "third_party/externals/libwebp": {
+      "url": "https://chromium.googlesource.com/webm/libwebp.git",
+      "rev": "b43b2caa710c0c997c066cb32c7fea1391fad70a",
+      "archive": "https://chromium.googlesource.com/webm/libwebp/+archive/b43b2caa710c0c997c066cb32c7fea1391fad70a.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-k+nEPxiBvfBKIBVHCCQUayhpiVPSScPHdTlUriCDDlQ="
+    },
+    "third_party/externals/vulkanmemoryallocator": {
+      "url": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator",
+      "rev": "eb744ea7a2b17040121b4bbb4d6f9e8a77e3cae7",
+      "archive": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/+archive/eb744ea7a2b17040121b4bbb4d6f9e8a77e3cae7.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-LBZJcom7G7maF9wpUVeVEJQAJwGy6365INk3VD0/0PM="
+    },
+    "third_party/externals/spirv-cross": {
+      "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross",
+      "rev": "b8fcf307f1f347089e3c46eb4451d27f32ebc8d3",
+      "archive": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross/+archive/b8fcf307f1f347089e3c46eb4451d27f32ebc8d3.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-H43M9DXfEuyKuvo6rjb5k0KEbYOSFodbPJh8ZKY4PQg="
+    },
+    "third_party/externals/wuffs": {
+      "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
+      "rev": "7411f488fe2e2c205c3d3b3d28638b7356522930",
+      "archive": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c/+archive/7411f488fe2e2c205c3d3b3d28638b7356522930.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-AMuAaCbNJYnSeac1B1IRSUh4rlE2KphT04/Ak4Pig5M="
+    },
+    "third_party/externals/zlib": {
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/zlib",
+      "rev": "456ae730017b9b4bd3371927abc82627fd51feef",
+      "archive": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+archive/456ae730017b9b4bd3371927abc82627fd51feef.tar.gz",
+      "stripComponents": 0,
+      "hash": "sha256-K07NY9DN6lsTNmKl7OK3xAZ1vdesSnQVVsN3ZdJG/WU="
+    }
+  }
+}

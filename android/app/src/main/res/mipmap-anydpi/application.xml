@@ -1,0 +1,7 @@
+<!-- What Android itself shows: its settings, its questions, its notifications. A picture that is not made of these layers it puts
+     on a light plate there, and makes it smaller. The home screen shows launcher.xml, which has nothing behind it. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@android:color/black" />
+  <foreground android:drawable="@drawable/sign" />
+  <monochrome android:drawable="@drawable/sign" />
+</adaptive-icon>

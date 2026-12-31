@@ -1,0 +1,38 @@
+# Local zbus 6 port; see PATCHES.md.
+[package]
+authors = ["Daniel Brotsky <dev@brotsky.com>"]
+description = "ZBus Secret Service credential store for keyring"
+homepage = "https://github.com/open-source-cooperative/keyring-rs/wiki/Keyring"
+keywords = ["zbus", "secret-service", "credential-store", "keyring"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/open-source-cooperative/zbus-secret-service-keyring-store.git"
+rust-version = "1.89"
+exclude = [".github/"]
+readme = "README.md"
+name = "zbus-secret-service-keyring-store"
+version = "1.0.1"
+edition = "2024"
+
+# secret-service 6 names its runtime features `rt-default` (the runtime that zbus brings along, which `rt-async-io`
+# selected before) and `rt-tokio`; the features below keep their names and what they select.
+[features]
+crypto-rust = ["secret-service/crypto-rust"]
+crypto-openssl = ["secret-service/crypto-openssl"]
+rt-async-io-crypto-rust = ["secret-service/rt-default", "secret-service/crypto-rust"]
+rt-async-io-crypto-openssl = ["secret-service/rt-default", "secret-service/crypto-openssl"]
+rt-tokio-crypto-rust = ["secret-service/rt-tokio", "secret-service/crypto-rust"]
+rt-tokio-crypto-openssl = ["secret-service/rt-tokio", "secret-service/crypto-openssl"]
+
+[dependencies]
+keyring-core = "1"
+secret-service = "6"
+zbus = "6"
+
+[dev-dependencies]
+fastrand = "2"
+regex = "1"
+sscanf = "0.5"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+features = ["crypto-rust"]

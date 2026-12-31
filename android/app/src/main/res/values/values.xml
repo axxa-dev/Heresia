@@ -1,0 +1,9 @@
+<resources>
+  <string name="name" translatable="false">Heresia</string>
+  <string name="graphs" translatable="false">The processor and the memory of the last minutes</string>
+  <!-- The application begins dark, whatever the phone does: no flash of white before its first frame. -->
+  <color name="page">#000000</color>
+  <style name="Window" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowBackground">@drawable/start</item>
+  </style>
+</resources>

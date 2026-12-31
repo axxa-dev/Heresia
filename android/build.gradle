@@ -1,0 +1,9 @@
+plugins {
+    id 'com.android.application' version '9.5.0' apply false
+}
+
+// What Gradle makes stays beside what Cargo makes, never among the sources.
+layout.buildDirectory.set(file('../target/android/gradle/root'))
+subprojects {
+    layout.buildDirectory.set(rootProject.file("../target/android/gradle/${project.name}"))
+}

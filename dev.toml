@@ -1,0 +1,22 @@
+# What `./dev.sh deploy` needs to know of Heresia. Where it goes is private: docs/user/deploy.toml here, else
+# ~/.config/dev/targets.toml.
+name = "Heresia"
+script = "scripts/devices.py"
+
+# One that is open is never ended unasked: it goes on with the files it was started from, unless --restart is given.
+[desktop]
+build = ["python3", "-B", "scripts/dev.py", "desktop", "--out", "{}"]
+folder = "lib/heresia"
+programs = ["heresia", "heresia-ui", "heresia-wasm-host", "heresia-wasm-canvas-host", "heresia-native-host", "heresia-diag", "heresia-store-fetch"]
+window = "heresia-ui"
+services = ["heresia"]
+help = "heresia"
+start = "always"
+keep = true
+
+[desktop.links]
+"bin/heresia" = "lib/heresia/heresia"
+
+[desktop.files]
+"share/applications/dev.axxa.Heresia.desktop" = "packaging/linux/dev.axxa.Heresia.desktop"
+"share/icons/hicolor/scalable/apps/dev.axxa.Heresia.svg" = "assets/icon/heresia.svg"

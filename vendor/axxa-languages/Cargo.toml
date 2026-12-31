@@ -1,0 +1,32 @@
+# The same folder in every project that has it: vendor/axxa-languages. Change it in site-kit and run `bun kit.js update`.
+[package]
+name = "axxa-languages"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+description = "The languages of an application: English in its code, every other one a gettext file that is fetched or added"
+publish = false
+
+[lib]
+name = "languages"
+
+[features]
+# The tags in messages, as `serde` writes them.
+serde = ["dep:serde"]
+# What is offered for a version, and the files on this device.
+kept = ["serde", "dep:serde_json", "dep:sha2"]
+# The tools: the template out of the code, files brought up to date with it, the offer.
+collect = ["kept"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+sha2 = { version = "0.11", optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

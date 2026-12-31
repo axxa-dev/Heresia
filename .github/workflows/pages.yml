@@ -1,0 +1,65 @@
+name: Website preview artifact
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'assets/**'
+      - 'website.sh'
+      - 'scripts/gen-architecture-map.py'
+      - 'scripts/test-site.py'
+      - '.github/README.md'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner:
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/ci-runner.yml
+  preview:
+    needs: runner
+    runs-on: ${{ needs.runner.outputs.heavy }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: sh scripts/install-linux-deps.sh
+      - name: Build the Store verifier and its separate downloader
+        env:
+          RUSTUP_AUTO_INSTALL: '1'
+        run: cargo build --locked -p heresia-app -p heresia-store-fetch --bin heresia --bin heresia-store-fetch
+      - name: Validate the factual claims and stage the website
+        run: |
+          set -euo pipefail
+          python3 -B site/build.py --claims
+          config="$RUNNER_TEMP/site-profile/settings.toml"
+          python3 -B scripts/test-site.py
+          mkdir -p "$RUNNER_TEMP/site-profile"
+          status=$(target/debug/heresia --config "$config" store | python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')
+          catalog=()
+          case "$status" in
+            verified)
+              target/debug/heresia --config "$config" store-refresh > "$RUNNER_TEMP/catalog.json"
+              catalog=(--catalog "$RUNNER_TEMP/catalog.json") ;;
+            not-configured) echo 'Preview only: Store verification is not configured.' ;;
+            *) exit 1 ;;
+          esac
+          ./website.sh --stage-live "$RUNNER_TEMP/website-preview" "${catalog[@]}"
+          python3 -B scripts/gen-architecture-map.py --check-data "$RUNNER_TEMP/website-preview/architecture/map.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website-preview
+          path: ${{ runner.temp }}/website-preview/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The graphs before there is anything to show, and in the list of widgets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp"
+    android:height="110dp"
+    android:viewportWidth="250"
+    android:viewportHeight="110">
+  <path android:fillColor="#F2050705" android:pathData="M20,0H230A20,20 0 0 1 250,20V90A20,20 0 0 1 230,110H20A20,20 0 0 1 0,90V20A20,20 0 0 1 20,0Z" />
+  <path android:pathData="M12,42L40,34L62,40L88,20L112,36L140,30L166,42L196,16L216,32L238,24" android:strokeColor="#A5DD62" android:strokeWidth="2" android:strokeLineJoin="round" />
+  <path android:pathData="M12,84L60,82L104,78L150,80L196,74L238,76" android:strokeColor="#7F9CF5" android:strokeWidth="2" android:strokeLineJoin="round" />
+</vector>

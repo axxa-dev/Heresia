@@ -1,0 +1,22 @@
+[package]
+name = "hello-guest"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "Apache-2.0"
+publish = false
+
+# A guest is not a member of the application's workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+heresia-api = { path = "../../crates/heresia-api" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true
