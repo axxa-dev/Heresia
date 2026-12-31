@@ -108,6 +108,7 @@ This changelog is generated from `docs/changes.json`. Edit that source and run `
 - The water in her ring rests while the processor and the memory hardly change, so an open window draws nothing between two measurements.
 - The warning before a package from outside a store is agreed to by holding the button and letting it go, so nothing happens under a finger that is still down. From the keyboard it is pressed twice. Until the warning was read to its end the button says so.
 - A phone does less while Heresia is open: disks and temperatures are read more rarely, a window that nobody touches measures every five seconds except on the page of graphs, and what moves around the ring rests after three seconds.
+- The Microsoft Store package is named Heresia: Process &amp; App Manager, as on Google Play; the Start menu still says Heresia.
 
 ### Interface
 

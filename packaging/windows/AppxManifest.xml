@@ -10,7 +10,7 @@
   IgnorableNamespaces="uap uap5 rescap">
   <Identity Name="@IDENTITY@" Publisher="@PUBLISHER@" Version="@VERSION@" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>Heresia</DisplayName>
+    <DisplayName>Heresia: Process &amp; App Manager</DisplayName>
     <PublisherDisplayName>@PUBLISHER_DISPLAY@</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>

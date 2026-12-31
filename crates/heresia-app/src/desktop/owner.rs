@@ -702,6 +702,6 @@ mod tests {
         );
         // The next window attaches to the same owner.
         let again = super::super::client::Session::open(&path, Arc::new(|| {}), Arc::new(|| {}));
-        assert!(again.is_ok());
+        assert!(again.is_ok(), "the next window: {:?}", again.err());
     }
 }
